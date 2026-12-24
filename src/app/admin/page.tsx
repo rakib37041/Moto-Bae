@@ -16,6 +16,7 @@ import { calculateProfitSummary, formatBdt } from "@/lib/money";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/shared/StatusBadge";
+import { RevertApprovalActions } from "@/components/admin/RevertApprovalActions";
 
 export const dynamic = "force-dynamic";
 
@@ -214,20 +215,19 @@ export default async function AdminHomePage() {
           </CardHeader>
           <CardContent className="space-y-2">
             {pendingReverts.map((r) => (
-              <Link
+              <div
                 key={r.id}
-                href={`/admin/jobs/${r.job.id}`}
-                className="flex items-center justify-between rounded-lg border border-amber-200 bg-white px-3.5 py-2.5 text-sm hover:border-amber-400"
+                className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-lg border border-amber-200 bg-white px-3.5 py-2.5 text-sm"
               >
-                <div>
+                <Link href={`/admin/jobs/${r.job.id}`} className="min-w-0 hover:underline">
                   <span className="font-semibold text-zinc-950">{r.job.jobNo}</span>
                   <span className="text-zinc-600">
                     {" "}• {r.fromStatus.replace("_", " ")} → {r.toStatus.replace("_", " ")} (by {r.requestedBy.name})
                   </span>
                   {r.note && <p className="text-xs text-zinc-500">Note: &ldquo;{r.note}&rdquo;</p>}
-                </div>
-                <span className="text-xs font-semibold text-orange-600 shrink-0">Review →</span>
-              </Link>
+                </Link>
+                <RevertApprovalActions requestId={r.id} />
+              </div>
             ))}
           </CardContent>
         </Card>

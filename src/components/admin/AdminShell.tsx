@@ -22,12 +22,17 @@ import {
   X,
   Bike,
   ExternalLink,
+  Bell,
+  AlertTriangle,
+  CalendarCheck2,
+  RotateCcw,
 } from "lucide-react";
 import { toast } from "sonner";
 import { signOut } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
 import { useLang } from "@/lib/i18n";
 import { LangToggle } from "@/components/shared/LangToggle";
+import { RevertApprovalActions } from "@/components/admin/RevertApprovalActions";
 import type { UserRole } from "@/generated/prisma/client";
 
 interface NavItem {
@@ -54,19 +59,41 @@ const NAV_ITEMS: NavItem[] = [
   { href: "/admin/settings", label: "Settings", labelBn: "সেটিংস", icon: Settings, roles: ["OWNER"] },
 ];
 
+interface AdminNotifications {
+  reverts: {
+    id: string;
+    jobId: string;
+    jobNo: string;
+    fromStatus: string;
+    toStatus: string;
+    note: string | null;
+    requestedByName: string;
+  }[];
+  bookings: { id: string; name: string; bikeModel: string }[];
+  lowStock: { id: string; name: string; quantity: number }[];
+}
+
 export function AdminShell({
   user,
   garageName,
+  notifications,
   children,
 }: {
   user: { id: string; name: string; email: string; role: UserRole };
   garageName: string;
+  notifications: AdminNotifications;
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
   const router = useRouter();
   const { lang } = useLang();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [notifOpen, setNotifOpen] = useState(false);
+
+  const totalNotifs =
+    notifications.reverts.length +
+    notifications.bookings.length +
+    notifications.lowStock.length;
 
   const allowedItems = NAV_ITEMS.filter((item) => item.roles.includes(user.role));
   const bottomItems = allowedItems.slice(0, 4);
@@ -82,14 +109,29 @@ export function AdminShell({
     <div className="min-h-screen w-full overflow-x-hidden bg-zinc-50 text-zinc-950 flex flex-col md:flex-row">
       {/* Desktop Sidebar */}
       <aside className="no-print hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 border-r border-zinc-200 bg-white">
-        <div className="flex h-16 items-center gap-3 px-5 border-b border-zinc-200">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-orange-500 text-white shadow-xs shadow-orange-500/25">
-            <Bike className="h-5 w-5" />
+        <div className="flex h-16 items-center justify-between gap-2 px-4 border-b border-zinc-200">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-orange-500 text-white shadow-xs shadow-orange-500/25 shrink-0">
+              <Bike className="h-5 w-5" />
+            </div>
+            <div className="min-w-0">
+              <p className="truncate text-sm font-bold text-zinc-950">{garageName}</p>
+              <p className="text-xs text-orange-600 font-semibold">{user.role}</p>
+            </div>
           </div>
-          <div className="min-w-0">
-            <p className="truncate text-sm font-bold text-zinc-950">{garageName}</p>
-            <p className="text-xs text-orange-600 font-semibold">{user.role}</p>
-          </div>
+          <button
+            type="button"
+            onClick={() => setNotifOpen(true)}
+            className="relative rounded-full border border-zinc-200 bg-zinc-50 p-2 text-zinc-700 hover:bg-zinc-100 cursor-pointer shrink-0"
+            title="Notifications & Approvals"
+          >
+            <Bell className="h-4 w-4" />
+            {totalNotifs > 0 && (
+              <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-orange-500 px-1 text-[10px] font-bold text-white">
+                {totalNotifs}
+              </span>
+            )}
+          </button>
         </div>
 
         <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-1">
@@ -158,8 +200,21 @@ export function AdminShell({
             {garageName}
           </span>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5">
           <LangToggle />
+          <button
+            type="button"
+            onClick={() => setNotifOpen(true)}
+            className="relative rounded-full border border-zinc-200 bg-zinc-50 p-1.5 text-zinc-800"
+            aria-label="Notifications"
+          >
+            <Bell className="h-4 w-4" />
+            {totalNotifs > 0 && (
+              <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-orange-500 px-1 text-[9px] font-bold text-white">
+                {totalNotifs}
+              </span>
+            )}
+          </button>
           <button
             onClick={() => setMobileMenuOpen(true)}
             className="rounded-full border border-zinc-200 bg-zinc-50 p-1.5 text-zinc-900"
@@ -268,6 +323,122 @@ export function AdminShell({
           <span>More</span>
         </button>
       </nav>
+
+      {/* Notifications & Approvals Drawer */}
+      {notifOpen && (
+        <div
+          className="no-print fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-xs"
+          onClick={() => setNotifOpen(false)}
+        >
+          <div
+            className="w-full max-w-md bg-white h-full shadow-2xl border-l border-zinc-200 flex flex-col"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between p-4 border-b border-zinc-200">
+              <div className="flex items-center gap-2">
+                <Bell className="h-5 w-5 text-orange-500" />
+                <h2 className="font-bold text-zinc-950">
+                  {lang === "bn" ? "নোটিফিকেশন ও অনুমোদন" : "Notifications & Approvals"}
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setNotifOpen(false)}
+                className="rounded-lg bg-zinc-100 p-1.5 text-zinc-600 hover:text-zinc-950"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto p-4 space-y-5">
+              {totalNotifs === 0 ? (
+                <p className="text-sm text-zinc-500 text-center py-12">
+                  {lang === "bn" ? "কোনো নতুন নোটিফিকেশন নেই।" : "All caught up! No pending notifications."}
+                </p>
+              ) : (
+                <>
+                  {notifications.reverts.length > 0 && (
+                    <div className="space-y-2.5">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-amber-700 flex items-center gap-1.5">
+                        <RotateCcw className="h-3.5 w-3.5" />
+                        Status Revert Approvals ({notifications.reverts.length})
+                      </p>
+                      {notifications.reverts.map((r) => (
+                        <div
+                          key={r.id}
+                          className="rounded-xl border border-amber-200 bg-amber-50/70 p-3 space-y-2.5"
+                        >
+                          <Link
+                            href={`/admin/jobs/${r.jobId}`}
+                            onClick={() => setNotifOpen(false)}
+                            className="block"
+                          >
+                            <p className="text-sm font-semibold text-zinc-950">
+                              {r.jobNo}: {r.fromStatus.replace("_", " ")} →{" "}
+                              {r.toStatus.replace("_", " ")}
+                            </p>
+                            <p className="text-xs text-zinc-600">
+                              By {r.requestedByName}
+                              {r.note ? ` • "${r.note}"` : ""}
+                            </p>
+                          </Link>
+                          <RevertApprovalActions requestId={r.id} compact />
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {notifications.bookings.length > 0 && (
+                    <div className="space-y-2">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-sky-700 flex items-center gap-1.5">
+                        <CalendarCheck2 className="h-3.5 w-3.5" />
+                        Pending Online Bookings ({notifications.bookings.length})
+                      </p>
+                      {notifications.bookings.map((b) => (
+                        <Link
+                          key={b.id}
+                          href="/admin/daily-service"
+                          onClick={() => setNotifOpen(false)}
+                          className="block rounded-xl border border-zinc-200 bg-zinc-50 p-3 hover:border-zinc-400"
+                        >
+                          <p className="text-sm font-medium text-zinc-950">
+                            {b.name} • {b.bikeModel}
+                          </p>
+                          <p className="text-xs text-zinc-500">Tap to review in Daily Service</p>
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+
+                  {notifications.lowStock.length > 0 && (
+                    <div className="space-y-2">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-red-700 flex items-center gap-1.5">
+                        <AlertTriangle className="h-3.5 w-3.5" />
+                        Low Stock Alerts ({notifications.lowStock.length})
+                      </p>
+                      {notifications.lowStock.map((p) => (
+                        <Link
+                          key={p.id}
+                          href={`/admin/inventory/${p.id}`}
+                          onClick={() => setNotifOpen(false)}
+                          className="flex items-center justify-between rounded-xl border border-zinc-200 bg-zinc-50 p-3 hover:border-zinc-400"
+                        >
+                          <span className="text-sm font-medium text-zinc-950 truncate">
+                            {p.name}
+                          </span>
+                          <span className="text-xs font-bold text-red-600 shrink-0 ml-2">
+                            {p.quantity} left
+                          </span>
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
