@@ -7,6 +7,8 @@ import { Bike, Lock, Mail, ArrowLeft, User, Phone } from "lucide-react";
 import { toast } from "sonner";
 import { signIn, signUp } from "@/lib/auth-client";
 import { loginSchema } from "@/lib/validations/auth";
+import { useLang } from "@/lib/i18n";
+import { LangToggle } from "@/components/shared/LangToggle";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -14,6 +16,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 
 export default function LoginPage() {
   const router = useRouter();
+  const { t } = useLang();
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -90,6 +93,9 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-zinc-50 text-zinc-950 p-4">
       <div className="w-full max-w-md space-y-6">
+        <div className="flex justify-end">
+          <LangToggle />
+        </div>
         <div className="flex flex-col items-center text-center">
           <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-500 text-white shadow-md shadow-orange-500/25 mb-3">
             <Bike className="h-7 w-7" />
@@ -98,7 +104,7 @@ export default function LoginPage() {
             Moto Bae Garage
           </h1>
           <p className="text-sm text-zinc-500 mt-1">
-            Customer Portal &amp; Staff Management
+            {t("Customer Portal & Staff Management", "কাস্টমার পোর্টাল ও স্টাফ ম্যানেজমেন্ট")}
           </p>
         </div>
 
@@ -114,7 +120,7 @@ export default function LoginPage() {
                     : "text-zinc-600 hover:text-zinc-950"
                 }`}
               >
-                Sign In
+                {t("Sign In", "সাইন ইন")}
               </button>
               <button
                 type="button"
@@ -125,16 +131,16 @@ export default function LoginPage() {
                     : "text-zinc-600 hover:text-zinc-950"
                 }`}
               >
-                Create Account
+                {t("Create Account", "অ্যাকাউন্ট খুলুন")}
               </button>
             </div>
             <CardTitle>
-              {mode === "signin" ? "Sign In" : "Create Customer Account"}
+              {mode === "signin" ? t("Sign In", "সাইন ইন") : t("Create Customer Account", "কাস্টমার অ্যাকাউন্ট খুলুন")}
             </CardTitle>
             <CardDescription>
               {mode === "signin"
-                ? "Sign in to view your portal or staff dashboard"
-                : "Track your bike service status, bookings & invoices"}
+                ? t("Sign in to view your portal or staff dashboard", "আপনার পোর্টাল বা ড্যাশবোর্ডে যেতে সাইন ইন করুন")
+                : t("Track your bike service status, bookings & invoices", "বাইকের সার্ভিস স্ট্যাটাস, বুকিং ও বিল দেখুন")}
             </CardDescription>
           </CardHeader>
           <CardContent>

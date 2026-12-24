@@ -15,6 +15,8 @@ import {
 import { toast } from "sonner";
 import { signOut } from "@/lib/auth-client";
 import { updateCustomerPhone } from "@/actions/portal";
+import { useLang } from "@/lib/i18n";
+import { LangToggle } from "@/components/shared/LangToggle";
 import { formatBdt } from "@/lib/money";
 import { formatDhakaDate, formatDhakaDateTime } from "@/lib/timezone";
 import { Button } from "@/components/ui/button";
@@ -64,6 +66,7 @@ export function PortalClient({
   bookings,
 }: PortalProps) {
   const router = useRouter();
+  const { t } = useLang();
   const [phone, setPhone] = useState(user.phone || "");
   const [saving, setSaving] = useState(false);
 
@@ -103,12 +106,13 @@ export function PortalClient({
           </Link>
 
           <div className="flex items-center gap-2">
+            <LangToggle />
             <Link href="/#book">
-              <Button size="sm">Book Service</Button>
+              <Button size="sm">{t("Book Service", "বুক করুন")}</Button>
             </Link>
             <Button size="sm" variant="outline" onClick={handleSignOut}>
               <LogOut className="h-4 w-4" />
-              <span className="hidden sm:inline">Sign Out</span>
+              <span className="hidden sm:inline">{t("Sign Out", "সাইন আউট")}</span>
             </Button>
           </div>
         </div>

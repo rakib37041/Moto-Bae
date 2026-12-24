@@ -276,12 +276,12 @@ export function LandingClient({
             <div className="pt-3 flex gap-2">
               <a href={telHref} className="flex-1">
                 <Button variant="outline" className="w-full rounded-full border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-100 gap-1.5">
-                  <Phone className="h-4 w-4" /> Call
+                  <Phone className="h-4 w-4" /> {t("Call", "কল করুন")}
                 </Button>
               </a>
               <a href="#book" onClick={() => setMenuOpen(false)} className="flex-1">
                 <Button className="w-full rounded-full bg-zinc-950 text-white hover:bg-zinc-800">
-                  Book Service
+                  {t("Book Service", "সার্ভিস বুক করুন")}
                 </Button>
               </a>
             </div>
@@ -294,15 +294,15 @@ export function LandingClient({
                   <Button variant="secondary" className="w-full rounded-full bg-zinc-100 text-zinc-900 hover:bg-zinc-200 gap-2">
                     <LayoutDashboard className="h-4 w-4" />
                     {currentUser.role === "CUSTOMER"
-                      ? "My Portal"
-                      : `Dashboard (${currentUser.role})`}
+                      ? t("My Portal", "আমার পোর্টাল")
+                      : `${t("Dashboard", "ড্যাশবোর্ড")} (${currentUser.role})`}
                   </Button>
                 </Link>
               ) : (
                 <Link href="/login" onClick={() => setMenuOpen(false)}>
                   <Button variant="secondary" className="w-full rounded-full bg-zinc-100 text-zinc-900 hover:bg-zinc-200 gap-2">
                     <UserCircle className="h-4 w-4" />
-                    Account / Sign In
+                    {t("Account / Sign In", "অ্যাকাউন্ট / সাইন ইন")}
                   </Button>
                 </Link>
               )}
@@ -373,7 +373,7 @@ export function LandingClient({
               <div className="hidden sm:flex absolute bottom-4 left-4 rounded-2xl border border-white/60 bg-white/90 backdrop-blur-md px-4 py-2 items-center gap-2.5 shadow-sm">
                 <div className="h-2 w-2 rounded-full bg-zinc-950 shrink-0" />
                 <p className="text-xs font-medium text-zinc-900">
-                  25-Point Inspection • Genuine OEM Parts
+                  {t("25-Point Inspection • Genuine OEM Parts", "২৫-পয়েন্ট চেকআপ • ১০০% জেনুইন পার্টস")}
                 </p>
               </div>
             </div>
@@ -393,10 +393,10 @@ export function LandingClient({
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
             <div className="absolute bottom-5 left-5 right-5 text-white">
               <p className="text-[11px] uppercase tracking-widest text-zinc-300 font-medium">
-                The Workshop
+                {t("The Workshop", "আমাদের ওয়ার্কশপ")}
               </p>
               <p className="text-lg sm:text-xl font-semibold tracking-tight mt-0.5">
-                Clean Bays. Precision Diagnostics.
+                {t("Clean Bays. Precision Diagnostics.", "পরিচ্ছন্ন বে ও নিখুঁত ডায়াগনস্টিকস।")}
               </p>
             </div>
           </div>
@@ -406,26 +406,26 @@ export function LandingClient({
               {
                 num: "01",
                 icon: ShieldCheck,
-                title: "100% Genuine Parts",
-                desc: "OEM & trusted aftermarket parts with clear billing.",
+                title: t("100% Genuine Parts", "১০০% জেনুইন পার্টস"),
+                desc: t("OEM & trusted aftermarket parts with clear billing.", "OEM ও বিশ্বস্ত ব্র্যান্ডের আসল পার্টস এবং স্বচ্ছ বিল।"),
               },
               {
                 num: "02",
                 icon: Wrench,
-                title: "Certified Mechanics",
-                desc: "Trained on commuter, sports, and EFI motorcycles.",
+                title: t("Certified Mechanics", "দক্ষ মেকানিক"),
+                desc: t("Trained on commuter, sports, and EFI motorcycles.", "কমিউটার, স্পোর্টস ও ইএফআই বাইকের অভিজ্ঞ টেকনিশিয়ান।"),
               },
               {
                 num: "03",
                 icon: Clock,
-                title: "Same-Day Service",
-                desc: "Scheduled bay slots with live job status tracking.",
+                title: t("Same-Day Service", "একই দিনে সার্ভিস"),
+                desc: t("Scheduled bay slots with live job status tracking.", "নির্ধারিত স্লটে দ্রুত সার্ভিসিং ও লাইভ স্ট্যাটাস ট্র্যাকিং।"),
               },
               {
                 num: "04",
                 icon: CheckCircle2,
-                title: "Transparent Bills",
-                desc: "Itemized digital & printed invoices for every job.",
+                title: t("Transparent Bills", "স্বচ্ছ ইনভয়েস"),
+                desc: t("Itemized digital & printed invoices for every job.", "প্রতিটি পার্টস ও সার্ভিস চার্জের পরিষ্কার প্রিন্টেড বিল।"),
               },
             ].map((item) => {
               const Icon = item.icon;
@@ -460,13 +460,15 @@ export function LandingClient({
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div className="space-y-1">
             <p className="text-xs font-semibold uppercase tracking-widest text-orange-600">
-              Workshop Services
+              {t("Workshop Services", "ওয়ার্কশপ সার্ভিস")}
             </p>
             <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-zinc-950">
-              Precision Care for Every Bike
+              {t("Precision Care for Every Bike", "প্রতিটি বাইকের জন্য নিখুঁত যত্ন")}
             </h2>
           </div>
-          <p className="text-xs text-zinc-500">Starting prices for standard motorcycles</p>
+          <p className="text-xs text-zinc-500">
+            {t("Starting prices for standard motorcycles", "স্ট্যান্ডার্ড মোটরসাইকেলের শুরুর মূল্য")}
+          </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -489,7 +491,7 @@ export function LandingClient({
                 </div>
                 <div className="text-right shrink-0 pl-2">
                   <span className="text-[10px] uppercase tracking-wider text-zinc-500 block">
-                    From
+                    {t("From", "শুরু")}
                   </span>
                   <span className="text-base sm:text-lg font-bold text-zinc-950 tabular-nums">
                     {formatBdt(s.startingPricePaisa)}
@@ -507,16 +509,16 @@ export function LandingClient({
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div className="space-y-1">
               <p className="text-xs font-semibold uppercase tracking-widest text-orange-600">
-                Genuine Store
+                {t("Genuine Store", "জেনুইন পার্টস স্টোর")}
               </p>
               <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-zinc-950">
-                Spare Parts &amp; Lubricants
+                {t("Spare Parts & Lubricants", "স্পেয়ার পার্টস ও লুব্রিক্যান্টস")}
               </h2>
             </div>
             <div className="relative w-full md:w-72">
               <Search className="absolute left-3.5 top-3 h-4 w-4 text-zinc-400" />
               <Input
-                placeholder="Search part or bike model..."
+                placeholder={t("Search part or bike model...", "পার্টস বা বাইকের মডেল খুঁজুন...")}
                 value={partSearch}
                 onChange={(e) => setPartSearch(e.target.value)}
                 className="pl-10 rounded-full border-zinc-300 bg-white h-10 text-sm text-zinc-950 placeholder:text-zinc-400 focus-visible:ring-black"
@@ -535,7 +537,7 @@ export function LandingClient({
                   : "border border-zinc-300 bg-white text-zinc-600 hover:text-black"
               }`}
             >
-              All
+              {t("All", "সবগুলো")}
             </button>
             {categories.map((c) => (
               <button
@@ -595,7 +597,7 @@ export function LandingClient({
                     </h3>
                     {p.compatibleModels.length > 0 && (
                       <p className="text-xs text-zinc-500 line-clamp-1">
-                        Fits: {p.compatibleModels.join(", ")}
+                        {t("Fits:", "উপযুক্ত বাইক:")} {p.compatibleModels.join(", ")}
                       </p>
                     )}
                   </div>
@@ -610,7 +612,7 @@ export function LandingClient({
                         variant="ghost"
                         className="rounded-full text-xs text-zinc-900 hover:bg-zinc-100"
                       >
-                        Inquire
+                        {t("Inquire", "জিজ্ঞাসা করুন")}
                         <ArrowUpRight className="h-3.5 w-3.5" />
                       </Button>
                     </a>
@@ -654,10 +656,10 @@ export function LandingClient({
           <div className="mx-auto max-w-6xl space-y-8 sm:space-y-10">
             <div className="space-y-1">
               <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
-                Rider Feedback
+                {t("Rider Feedback", "রাইডারদের মতামত")}
               </p>
               <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-zinc-950">
-                Trusted by Daily Riders
+                {t("Trusted by Daily Riders", "হাজারো রাইডারদের আস্থা")}
               </h2>
             </div>
 
@@ -694,10 +696,10 @@ export function LandingClient({
           <div className="mx-auto max-w-3xl space-y-8">
             <div className="text-center space-y-1">
               <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
-                FAQ
+                {t("FAQ", "প্রশ্নোত্তর")}
               </p>
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950">
-                Common Questions
+                {t("Common Questions", "সচরাচর জিজ্ঞাসিত প্রশ্ন")}
               </h2>
             </div>
             <div className="divide-y divide-zinc-200 border-y border-zinc-200">
@@ -736,30 +738,38 @@ export function LandingClient({
           {/* Booking Form */}
           <div className="lg:col-span-7 rounded-3xl border border-zinc-200 bg-white p-6 sm:p-8 shadow-sm">
             <div className="space-y-1.5 mb-6">
-              <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
-                Online Reservation
+              <p className="text-xs font-semibold uppercase tracking-widest text-orange-600">
+                {t("Online Reservation", "অনলাইন বুকিং")}
               </p>
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950">
-                Book Your Service Slot
+                {t("Book Your Service Slot", "আপনার সার্ভিস স্লট বুক করুন")}
               </h2>
               <p className="text-sm text-zinc-600">
-                Skip the queue. Tell us your bike model and preferred date.
+                {t(
+                  "Skip the queue. Tell us your bike model and preferred date.",
+                  "অপেক্ষা এড়িয়ে আগে থেকেই বাইকের মডেল ও পছন্দের তারিখ জানিয়ে বুক করুন।"
+                )}
               </p>
             </div>
 
             {submitted ? (
               <div className="rounded-2xl border border-zinc-300 bg-zinc-50 p-6 text-center space-y-3">
                 <CheckCircle2 className="mx-auto h-10 w-10 text-black" />
-                <p className="font-semibold text-zinc-950">Booking Request Received!</p>
+                <p className="font-semibold text-zinc-950">
+                  {t("Booking Request Received!", "বুকিং অনুরোধ গ্রহণ করা হয়েছে!")}
+                </p>
                 <p className="text-sm text-zinc-600">
-                  Our team will call you shortly to confirm your slot.
+                  {t(
+                    "Our team will call you shortly to confirm your slot.",
+                    "আমাদের টিম শীঘ্রই কল করে আপনার স্লট কনফার্ম করবে।"
+                  )}
                 </p>
                 <Button
                   variant="outline"
                   className="rounded-full border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-100"
                   onClick={() => setSubmitted(false)}
                 >
-                  Book Another Bike
+                  {t("Book Another Bike", "আরেকটি বাইক বুক করুন")}
                 </Button>
               </div>
             ) : (
@@ -777,17 +787,17 @@ export function LandingClient({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <Label className="text-xs text-zinc-700">Your Name *</Label>
+                    <Label className="text-xs text-zinc-700">{t("Your Name *", "আপনার নাম *")}</Label>
                     <Input
                       value={bName}
                       onChange={(e) => setBName(e.target.value)}
                       required
-                      placeholder="Arif Rahman"
+                      placeholder={t("Arif Rahman", "আরিফ রহমান")}
                       className="bg-white border-zinc-300 text-zinc-950 placeholder:text-zinc-400 focus-visible:ring-black"
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <Label className="text-xs text-zinc-700">Phone / WhatsApp *</Label>
+                    <Label className="text-xs text-zinc-700">{t("Phone / WhatsApp *", "ফোন / হোয়াটসঅ্যাপ *")}</Label>
                     <Input
                       value={bPhone}
                       onChange={(e) => setBPhone(e.target.value)}
@@ -800,7 +810,7 @@ export function LandingClient({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <Label className="text-xs text-zinc-700">Bike Model *</Label>
+                    <Label className="text-xs text-zinc-700">{t("Bike Model *", "বাইকের মডেল *")}</Label>
                     <Input
                       value={bModel}
                       onChange={(e) => setBModel(e.target.value)}
@@ -810,7 +820,7 @@ export function LandingClient({
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <Label className="text-xs text-zinc-700">Preferred Date *</Label>
+                    <Label className="text-xs text-zinc-700">{t("Preferred Date *", "পছন্দের তারিখ *")}</Label>
                     <Input
                       type="date"
                       min={todayStr}
@@ -823,12 +833,12 @@ export function LandingClient({
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label className="text-xs text-zinc-700">Problem / Service Needed *</Label>
+                  <Label className="text-xs text-zinc-700">{t("Problem / Service Needed *", "সমস্যা / যে সার্ভিস প্রয়োজন *")}</Label>
                   <Textarea
                     value={bProblem}
                     onChange={(e) => setBProblem(e.target.value)}
                     required
-                    placeholder="Master service + engine oil change + brake check"
+                    placeholder={t("Master service + engine oil change + brake check", "মাস্টার সার্ভিস + ইঞ্জিন অয়েল পরিবর্তন + ব্রেক চেক")}
                     className="bg-white border-zinc-300 text-zinc-950 placeholder:text-zinc-400 focus-visible:ring-black"
                   />
                 </div>
@@ -839,7 +849,9 @@ export function LandingClient({
                   className="w-full rounded-full h-12 bg-orange-500 text-white hover:bg-orange-600 font-semibold shadow-md shadow-orange-500/20"
                   disabled={submitting}
                 >
-                  {submitting ? "Submitting..." : "Confirm Booking Request"}
+                  {submitting
+                    ? t("Submitting...", "সাবমিট হচ্ছে...")
+                    : t("Confirm Booking Request", "বুকিং কনফার্ম করুন")}
                 </Button>
               </form>
             )}
@@ -849,7 +861,7 @@ export function LandingClient({
           <div id="contact" className="lg:col-span-5 space-y-6">
             <div className="rounded-3xl border border-zinc-200 bg-white p-6 space-y-5 shadow-sm">
               <h3 className="text-xl font-bold text-zinc-950 tracking-tight">
-                Visit the Workshop
+                {t("Visit the Workshop", "ওয়ার্কশপে আসুন")}
               </h3>
               <div className="space-y-3.5 text-sm text-zinc-700">
                 <p className="flex items-start gap-3">
@@ -870,12 +882,12 @@ export function LandingClient({
               <div className="flex gap-2.5 pt-1">
                 <a href={telHref} className="flex-1">
                   <Button variant="outline" className="w-full rounded-full border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-100 gap-2 text-xs">
-                    <Phone className="h-3.5 w-3.5" /> Call Now
+                    <Phone className="h-3.5 w-3.5" /> {t("Call Now", "কল করুন")}
                   </Button>
                 </a>
                 <a href={waHref} target="_blank" rel="noreferrer" className="flex-1">
                   <Button className="w-full rounded-full bg-orange-500 text-white hover:bg-orange-600 gap-2 text-xs font-semibold">
-                    <MessageCircle className="h-3.5 w-3.5" /> WhatsApp
+                    <MessageCircle className="h-3.5 w-3.5" /> {t("WhatsApp", "হোয়াটসঅ্যাপ")}
                   </Button>
                 </a>
               </div>
@@ -907,18 +919,18 @@ export function LandingClient({
       <footer className="border-t border-zinc-200 bg-white py-8 px-4 sm:px-6 text-xs text-zinc-500">
         <div className="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-3">
           <p>
-            © {new Date().getFullYear()} {settings.name}. Crafted for riders.
+            © {new Date().getFullYear()} {settings.name}. {t("Crafted for riders.", "রাইডারদের জন্য নির্মিত।")}
           </p>
           <div className="flex items-center gap-4">
             <Link href="/portal" className="hover:text-black">
-              Customer Portal
+              {t("Customer Portal", "কাস্টমার পোর্টাল")}
             </Link>
             <Link
               href="/login"
               className="inline-flex items-center gap-1 hover:text-black"
             >
               <Lock className="h-3 w-3" />
-              Staff Login
+              {t("Staff Login", "স্টাফ লগইন")}
             </Link>
           </div>
         </div>
