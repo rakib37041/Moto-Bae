@@ -734,7 +734,7 @@ export function LandingClient({
 
       {/* Booking & Contact Split Section */}
       <section id="book" className="border-t border-zinc-200 bg-zinc-50 py-16 sm:py-20 px-4 sm:px-6">
-        <div className="mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <div className="mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
           {/* Booking Form */}
           <div className="lg:col-span-7 rounded-3xl border border-zinc-200 bg-white p-6 sm:p-8 shadow-sm">
             <div className="space-y-1.5 mb-6">
@@ -858,22 +858,22 @@ export function LandingClient({
           </div>
 
           {/* Contact & Map */}
-          <div id="contact" className="lg:col-span-5 space-y-6">
+          <div id="contact" className="lg:col-span-5 flex flex-col gap-6">
             <div className="rounded-3xl border border-zinc-200 bg-white p-6 space-y-5 shadow-sm">
               <h3 className="text-xl font-bold text-zinc-950 tracking-tight">
                 {t("Visit the Workshop", "ওয়ার্কশপে আসুন")}
               </h3>
               <div className="space-y-3.5 text-sm text-zinc-700">
                 <p className="flex items-start gap-3">
-                  <MapPin className="h-4 w-4 text-black shrink-0 mt-0.5" />
+                  <MapPin className="h-4 w-4 text-orange-500 shrink-0 mt-0.5" />
                   <span>{settings.address}</span>
                 </p>
                 <p className="flex items-center gap-3">
-                  <Clock className="h-4 w-4 text-black shrink-0" />
+                  <Clock className="h-4 w-4 text-orange-500 shrink-0" />
                   <span>{settings.openingHours}</span>
                 </p>
                 <p className="flex items-center gap-3">
-                  <Phone className="h-4 w-4 text-black shrink-0" />
+                  <Phone className="h-4 w-4 text-orange-500 shrink-0" />
                   <a href={telHref} className="hover:underline font-medium text-zinc-950">
                     {settings.phone}
                   </a>
@@ -893,23 +893,19 @@ export function LandingClient({
               </div>
             </div>
 
-            <div className="rounded-3xl border border-zinc-200 bg-white overflow-hidden h-56 flex items-center justify-center text-sm text-zinc-500">
-              {settings.mapEmbedUrl ? (
-                <iframe
-                  src={settings.mapEmbedUrl}
-                  className="w-full h-full border-0 grayscale"
-                  loading="lazy"
-                  title="Garage Location Map"
-                />
-              ) : (
-                <div className="text-center p-6 space-y-1.5">
-                  <MapPin className="mx-auto h-6 w-6 text-black" />
-                  <p className="text-zinc-900 text-xs font-medium">{settings.address}</p>
-                  <p className="text-[11px] text-zinc-500">
-                    Add Google Maps embed URL in Admin → Settings
-                  </p>
-                </div>
-              )}
+            <div className="flex-1 min-h-[240px] rounded-3xl border border-zinc-200 bg-white overflow-hidden shadow-sm">
+              <iframe
+                src={
+                  settings.mapEmbedUrl ||
+                  `https://maps.google.com/maps?q=${encodeURIComponent(
+                    settings.address
+                  )}&t=&z=15&ie=UTF8&iwloc=&output=embed`
+                }
+                className="w-full h-full min-h-[240px] border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="Garage Location Map"
+              />
             </div>
           </div>
         </div>
