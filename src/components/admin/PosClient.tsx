@@ -389,7 +389,7 @@ export function PosClient({
                 </div>
 
                 {!customerId && (
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <Input
                       placeholder="New customer name"
                       value={customerName}
@@ -575,7 +575,7 @@ export function PosClient({
       {/* Printable Invoice Modal */}
       {invoice && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 overflow-y-auto">
-          <div className="w-full max-w-md rounded-xl bg-white text-black p-6 shadow-2xl">
+          <div className="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-xl bg-white text-black p-6 shadow-2xl">
             <div className="text-center border-b border-gray-300 pb-3">
               <h2 className="text-xl font-bold">{garageInfo.name}</h2>
               <p className="text-xs text-gray-600">{garageInfo.address}</p>

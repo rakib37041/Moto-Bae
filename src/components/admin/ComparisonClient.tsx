@@ -160,7 +160,7 @@ export function ComparisonClient({
         <CardHeader>
           <CardTitle>Financial Comparison (BDT ৳)</CardTitle>
         </CardHeader>
-        <CardContent className="h-80">
+        <CardContent className="h-64 sm:h-80 min-w-0">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={chartData}>
               <CartesianGrid strokeDasharray="3 3" stroke="#27272a" />

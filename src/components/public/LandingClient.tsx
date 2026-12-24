@@ -162,7 +162,7 @@ export function LandingClient({
   const waHref = `https://wa.me/${settings.whatsapp.replace(/\D/g, "")}`;
 
   return (
-    <div className="min-h-screen bg-white text-zinc-950 antialiased">
+    <div className="min-h-screen w-full overflow-x-hidden bg-white text-zinc-950 antialiased">
       {/* Minimal White Glass Sticky Header */}
       <header className="sticky top-0 z-40 border-b border-zinc-200/80 bg-white/90 backdrop-blur-xl">
         <div className="mx-auto flex h-14 sm:h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
@@ -359,15 +359,15 @@ export function LandingClient({
           </div>
 
           <div className="lg:col-span-6">
-            <div className="relative overflow-hidden rounded-3xl border border-zinc-200 bg-zinc-50 shadow-xl shadow-black/5">
+            <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-zinc-200 bg-zinc-50 shadow-xl shadow-black/5">
               <img
                 src="/images/hero-moto.jpg"
                 alt="Moto Bae Garage Studio Motorcycle"
                 className="w-full aspect-[16/10] object-cover"
               />
-              <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-auto rounded-2xl border border-white/60 bg-white/85 backdrop-blur-md px-4 py-2.5 flex items-center gap-3 shadow-sm">
+              <div className="hidden sm:flex absolute bottom-4 left-4 rounded-2xl border border-white/60 bg-white/90 backdrop-blur-md px-4 py-2 items-center gap-2.5 shadow-sm">
                 <div className="h-2 w-2 rounded-full bg-zinc-950 shrink-0" />
-                <p className="text-[11px] sm:text-xs font-medium text-zinc-900">
+                <p className="text-xs font-medium text-zinc-900">
                   25-Point Inspection • Genuine OEM Parts
                 </p>
               </div>
@@ -377,9 +377,9 @@ export function LandingClient({
       </section>
 
       {/* Bento Studio Showcase & Value Grid */}
-      <section id="about" className="border-y border-zinc-200 bg-zinc-50/70 py-14 sm:py-20 px-4 sm:px-6">
-        <div className="mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <div className="lg:col-span-6 relative overflow-hidden rounded-3xl border border-zinc-200 bg-white min-h-[240px]">
+      <section id="about" className="border-y border-zinc-200 bg-zinc-50/70 py-12 sm:py-16 lg:py-20 px-4 sm:px-6">
+        <div className="mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
+          <div className="lg:col-span-6 relative overflow-hidden rounded-2xl sm:rounded-3xl border border-zinc-200 bg-white aspect-[16/10] lg:aspect-auto lg:min-h-[320px]">
             <img
               src="/images/workshop-studio.jpg"
               alt="Modern Motorcycle Service Bay"

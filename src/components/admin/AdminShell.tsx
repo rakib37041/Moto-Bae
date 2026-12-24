@@ -75,7 +75,7 @@ export function AdminShell({
   }
 
   return (
-    <div className="min-h-screen bg-zinc-50 text-zinc-950 flex flex-col md:flex-row">
+    <div className="min-h-screen w-full overflow-x-hidden bg-zinc-50 text-zinc-950 flex flex-col md:flex-row">
       {/* Desktop Sidebar */}
       <aside className="no-print hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 border-r border-zinc-200 bg-white">
         <div className="flex h-16 items-center gap-3 px-5 border-b border-zinc-200">
@@ -219,8 +219,8 @@ export function AdminShell({
       )}
 
       {/* Main Content */}
-      <main className="admin-light flex-1 md:pl-64 pb-20 md:pb-8 bg-zinc-50">
-        <div className="mx-auto max-w-7xl p-4 md:p-6">{children}</div>
+      <main className="admin-light flex-1 min-w-0 md:pl-64 pb-20 md:pb-8 bg-zinc-50">
+        <div className="mx-auto max-w-7xl p-3.5 sm:p-5 lg:p-6">{children}</div>
       </main>
 
       {/* Mobile Bottom Navigation */}
