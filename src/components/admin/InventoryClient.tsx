@@ -369,7 +369,7 @@ export function InventoryClient({
                       onChange={(e) => setImageUrl(e.target.value)}
                       placeholder="Image URL or upload..."
                     />
-                    <label className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2.5 text-xs font-medium text-zinc-200 cursor-pointer hover:bg-zinc-700 shrink-0">
+                    <label className="h-11 inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-zinc-100 px-3.5 text-xs font-medium text-zinc-900 cursor-pointer hover:bg-zinc-200 shrink-0">
                       <Upload className="h-4 w-4" />
                       {uploading ? "Uploading..." : "Upload"}
                       <input type="file" accept="image/*" className="hidden" onChange={handleImageUpload} disabled={uploading} />
