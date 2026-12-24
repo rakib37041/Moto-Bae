@@ -91,7 +91,7 @@ export default function LoginPage() {
     <div className="min-h-screen flex flex-col items-center justify-center bg-zinc-50 text-zinc-950 p-4">
       <div className="w-full max-w-md space-y-6">
         <div className="flex flex-col items-center text-center">
-          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-zinc-950 text-white mb-3">
+          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-500 text-white shadow-md shadow-orange-500/25 mb-3">
             <Bike className="h-7 w-7" />
           </div>
           <h1 className="text-2xl font-bold tracking-tight text-zinc-950">
@@ -110,7 +110,7 @@ export default function LoginPage() {
                 onClick={() => setMode("signin")}
                 className={`rounded-md py-2 text-sm font-medium transition-colors cursor-pointer ${
                   mode === "signin"
-                    ? "bg-zinc-950 text-white"
+                    ? "bg-orange-500 text-white"
                     : "text-zinc-600 hover:text-zinc-950"
                 }`}
               >
@@ -121,7 +121,7 @@ export default function LoginPage() {
                 onClick={() => setMode("signup")}
                 className={`rounded-md py-2 text-sm font-medium transition-colors cursor-pointer ${
                   mode === "signup"
-                    ? "bg-zinc-950 text-white"
+                    ? "bg-orange-500 text-white"
                     : "text-zinc-600 hover:text-zinc-950"
                 }`}
               >

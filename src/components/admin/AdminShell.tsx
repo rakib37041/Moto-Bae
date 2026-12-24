@@ -79,12 +79,12 @@ export function AdminShell({
       {/* Desktop Sidebar */}
       <aside className="no-print hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 border-r border-zinc-200 bg-white">
         <div className="flex h-16 items-center gap-3 px-5 border-b border-zinc-200">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-zinc-950 text-white">
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-orange-500 text-white shadow-xs shadow-orange-500/25">
             <Bike className="h-5 w-5" />
           </div>
           <div className="min-w-0">
             <p className="truncate text-sm font-bold text-zinc-950">{garageName}</p>
-            <p className="text-xs text-zinc-500 font-medium">{user.role}</p>
+            <p className="text-xs text-orange-600 font-semibold">{user.role}</p>
           </div>
         </div>
 
@@ -102,7 +102,7 @@ export function AdminShell({
                 className={cn(
                   "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
                   active
-                    ? "bg-zinc-950 text-white shadow-xs"
+                    ? "bg-orange-500 text-white shadow-xs shadow-orange-500/20"
                     : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950"
                 )}
               >
@@ -141,7 +141,7 @@ export function AdminShell({
       {/* Mobile Top Bar */}
       <header className="no-print md:hidden sticky top-0 z-40 flex h-12 items-center justify-between border-b border-zinc-200 bg-white/95 px-4 backdrop-blur">
         <div className="flex items-center gap-2">
-          <div className="flex h-7 w-7 items-center justify-center rounded-md bg-zinc-950 text-white">
+          <div className="flex h-7 w-7 items-center justify-center rounded-md bg-orange-500 text-white">
             <Bike className="h-3.5 w-3.5" />
           </div>
           <span className="font-semibold text-sm text-zinc-950 truncate max-w-[200px]">

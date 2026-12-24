@@ -167,7 +167,7 @@ export function LandingClient({
       <header className="sticky top-0 z-40 border-b border-zinc-200/80 bg-white/90 backdrop-blur-xl">
         <div className="mx-auto flex h-14 sm:h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
           <a href="#" className="flex items-center gap-2 group">
-            <div className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-lg bg-zinc-950 text-white transition-transform group-hover:scale-105">
+            <div className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-lg bg-orange-500 text-white shadow-xs shadow-orange-500/25 transition-transform group-hover:scale-105">
               <Bike className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             </div>
             <span className="font-semibold tracking-tight text-sm sm:text-base text-zinc-950">
@@ -231,7 +231,7 @@ export function LandingClient({
             <a href="#book">
               <Button
                 size="sm"
-                className="h-9 rounded-full bg-zinc-950 text-white hover:bg-zinc-800 px-4 text-xs font-semibold"
+                className="h-9 rounded-full bg-orange-500 text-white hover:bg-orange-600 px-4 text-xs font-semibold shadow-sm shadow-orange-500/20"
               >
                 Book Service
               </Button>
@@ -310,8 +310,8 @@ export function LandingClient({
       <section className="relative overflow-hidden pt-10 pb-14 sm:pt-20 sm:pb-24 px-4 sm:px-6">
         <div className="mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-6 space-y-5 sm:space-y-6 text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 text-[11px] sm:text-xs text-zinc-600">
-              <span className="h-1.5 w-1.5 rounded-full bg-zinc-950 animate-pulse" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-[11px] sm:text-xs text-orange-700 font-medium">
+              <span className="h-1.5 w-1.5 rounded-full bg-orange-500 animate-pulse" />
               <span>{settings.openingHours}</span>
             </div>
 
@@ -327,7 +327,7 @@ export function LandingClient({
               <a href="#book" className="w-full sm:w-auto">
                 <Button
                   size="lg"
-                  className="w-full sm:w-auto rounded-full bg-zinc-950 text-white hover:bg-zinc-800 px-7 h-11 sm:h-12 text-sm font-semibold"
+                  className="w-full sm:w-auto rounded-full bg-orange-500 text-white hover:bg-orange-600 px-7 h-11 sm:h-12 text-sm font-semibold shadow-lg shadow-orange-500/20"
                 >
                   Book Service Now
                   <ArrowUpRight className="h-4 w-4" />
@@ -430,7 +430,7 @@ export function LandingClient({
                   className="rounded-2xl border border-zinc-200 bg-white p-4 sm:p-5 flex flex-col justify-between gap-4"
                 >
                   <div className="flex items-center justify-between">
-                    <Icon className="h-4 w-4 sm:h-5 sm:w-5 text-zinc-950" />
+                    <Icon className="h-4 w-4 sm:h-5 sm:w-5 text-orange-500" />
                     <span className="text-[11px] font-mono text-zinc-400">
                       {item.num}
                     </span>
@@ -454,7 +454,7 @@ export function LandingClient({
       <section id="services" className="mx-auto max-w-6xl px-4 sm:px-6 py-16 sm:py-20 space-y-8 sm:space-y-10">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div className="space-y-1">
-            <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
+            <p className="text-xs font-semibold uppercase tracking-widest text-orange-600">
               Workshop Services
             </p>
             <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-zinc-950">
@@ -501,7 +501,7 @@ export function LandingClient({
         <div className="mx-auto max-w-6xl space-y-6 sm:space-y-8">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div className="space-y-1">
-              <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
+              <p className="text-xs font-semibold uppercase tracking-widest text-orange-600">
                 Genuine Store
               </p>
               <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-zinc-950">
@@ -526,7 +526,7 @@ export function LandingClient({
               onClick={() => setPartCat("ALL")}
               className={`shrink-0 rounded-full px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                 partCat === "ALL"
-                  ? "bg-zinc-950 text-white"
+                  ? "bg-orange-500 text-white"
                   : "border border-zinc-300 bg-white text-zinc-600 hover:text-black"
               }`}
             >
@@ -539,7 +539,7 @@ export function LandingClient({
                 onClick={() => setPartCat(c.id)}
                 className={`shrink-0 rounded-full px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                   partCat === c.id
-                    ? "bg-zinc-950 text-white"
+                    ? "bg-orange-500 text-white"
                     : "border border-zinc-300 bg-white text-zinc-600 hover:text-black"
                 }`}
               >
@@ -561,12 +561,12 @@ export function LandingClient({
                     </span>
                     <span
                       className={`inline-flex items-center gap-1.5 font-medium ${
-                        p.inStock ? "text-zinc-950" : "text-zinc-400"
+                        p.inStock ? "text-emerald-700" : "text-zinc-400"
                       }`}
                     >
                       <span
                         className={`h-1.5 w-1.5 rounded-full ${
-                          p.inStock ? "bg-black" : "bg-zinc-300"
+                          p.inStock ? "bg-emerald-500" : "bg-zinc-300"
                         }`}
                       />
                       {p.inStock ? "In Stock" : "Out of Stock"}
@@ -649,7 +649,7 @@ export function LandingClient({
                   className="rounded-2xl border border-zinc-200 bg-zinc-50/70 p-6 flex flex-col justify-between gap-4"
                 >
                   <div className="space-y-3">
-                    <div className="flex gap-1 text-black">
+                    <div className="flex gap-1 text-orange-500">
                       {Array.from({ length: r.rating }).map((_, i) => (
                         <Star key={i} className="h-3.5 w-3.5 fill-current" />
                       ))}
@@ -817,7 +817,7 @@ export function LandingClient({
                 <Button
                   type="submit"
                   size="lg"
-                  className="w-full rounded-full h-12 bg-zinc-950 text-white hover:bg-zinc-800 font-semibold"
+                  className="w-full rounded-full h-12 bg-orange-500 text-white hover:bg-orange-600 font-semibold shadow-md shadow-orange-500/20"
                   disabled={submitting}
                 >
                   {submitting ? "Submitting..." : "Confirm Booking Request"}
@@ -855,7 +855,7 @@ export function LandingClient({
                   </Button>
                 </a>
                 <a href={waHref} target="_blank" rel="noreferrer" className="flex-1">
-                  <Button className="w-full rounded-full bg-zinc-950 text-white hover:bg-zinc-800 gap-2 text-xs font-semibold">
+                  <Button className="w-full rounded-full bg-orange-500 text-white hover:bg-orange-600 gap-2 text-xs font-semibold">
                     <MessageCircle className="h-3.5 w-3.5" /> WhatsApp
                   </Button>
                 </a>
