@@ -160,10 +160,10 @@ export function InventoryClient({
             {parts.length} parts • {parts.filter((p) => p.quantity <= p.minStockLevel).length} low stock
           </p>
         </div>
-        <div className="no-print flex flex-wrap gap-2">
+        <div className="no-print flex flex-wrap items-center gap-2">
           <PrintButton label="Print Inventory" />
-          <Button size="lg" onClick={() => setShowModal(true)}>
-            <Plus className="h-5 w-5" />
+          <Button onClick={() => setShowModal(true)}>
+            <Plus className="h-4 w-4" />
             Add New Part
           </Button>
         </div>

@@ -152,8 +152,8 @@ export function NewJobForm({
             </div>
           </div>
 
-          <div className="flex justify-end gap-3 pt-4 border-t border-zinc-800">
-            <Button type="button" variant="outline" onClick={() => router.back()}>
+          <div className="flex items-center justify-end gap-3 pt-4 border-t border-zinc-200">
+            <Button type="button" size="lg" variant="outline" onClick={() => router.back()}>
               Cancel
             </Button>
             <Button type="submit" size="lg" disabled={saving}>

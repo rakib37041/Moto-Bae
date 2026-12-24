@@ -33,11 +33,11 @@ export default async function JobsListPage() {
             Track bike servicing from Waiting → In Progress → Ready → Delivered
           </p>
         </div>
-        <div className="no-print flex flex-wrap gap-2">
+        <div className="no-print flex flex-wrap items-center gap-2">
           <PrintButton label="Print Jobs" />
           <Link href="/admin/jobs/new">
-            <Button size="lg">
-              <Plus className="h-5 w-5" />
+            <Button>
+              <Plus className="h-4 w-4" />
               New Service Job
             </Button>
           </Link>

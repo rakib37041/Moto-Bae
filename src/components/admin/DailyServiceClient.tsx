@@ -59,10 +59,10 @@ export function DailyServiceClient({
             Today&apos;s active jobs and incoming online bookings in one place
           </p>
         </div>
-        <div className="no-print flex flex-wrap gap-2">
+        <div className="no-print flex flex-wrap items-center gap-2">
           <PrintButton label="Print Daily Sheet" />
           <Link href="/admin/jobs/new">
-            <Button size="lg">New Service Job</Button>
+            <Button>New Service Job</Button>
           </Link>
         </div>
       </div>
