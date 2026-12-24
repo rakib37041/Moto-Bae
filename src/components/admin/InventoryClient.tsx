@@ -245,16 +245,16 @@ export function InventoryClient({
                       </Badge>
                     </div>
 
-                    <div className="flex items-center justify-between text-sm pt-2 border-t border-zinc-800">
+                    <div className="flex items-center justify-between text-sm pt-2 border-t border-zinc-200">
                       <div>
-                        <span className="text-zinc-400 text-xs">Cost: </span>
-                        <span className="text-zinc-200 font-medium">
+                        <span className="text-zinc-500 text-xs">Cost: </span>
+                        <span className="text-zinc-700 font-medium">
                           {formatBdt(part.costPricePaisa)}
                         </span>
                       </div>
                       <div>
-                        <span className="text-zinc-400 text-xs">Sell: </span>
-                        <span className="text-orange-400 font-bold">
+                        <span className="text-zinc-500 text-xs">Sell: </span>
+                        <span className="text-orange-600 font-bold">
                           {formatBdt(part.sellingPricePaisa)}
                         </span>
                       </div>
