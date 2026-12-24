@@ -3,9 +3,9 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Bike, Lock, Mail, ArrowLeft } from "lucide-react";
+import { Bike, Lock, Mail, ArrowLeft, User, Phone } from "lucide-react";
 import { toast } from "sonner";
-import { signIn } from "@/lib/auth-client";
+import { signIn, signUp } from "@/lib/auth-client";
 import { loginSchema } from "@/lib/validations/auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,37 +14,76 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 
 export default function LoginPage() {
   const router = useRouter();
+  const [mode, setMode] = useState<"signin" | "signup">("signin");
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const parsed = loginSchema.safeParse({ email, password });
-    if (!parsed.success) {
-      toast.error(parsed.error.issues[0]?.message || "Invalid login input");
-      return;
-    }
 
-    setLoading(true);
-    try {
-      const res = await signIn.email({
-        email: parsed.data.email,
-        password: parsed.data.password,
-      });
-
-      if (res.error) {
-        toast.error(res.error.message || "Invalid email or password");
-        setLoading(false);
+    if (mode === "signin") {
+      const parsed = loginSchema.safeParse({ email, password });
+      if (!parsed.success) {
+        toast.error(parsed.error.issues[0]?.message || "Invalid login input");
         return;
       }
 
-      toast.success("Signed in successfully");
-      router.push("/admin");
-      router.refresh();
-    } catch {
-      toast.error("Something went wrong. Please try again.");
-      setLoading(false);
+      setLoading(true);
+      try {
+        const res = await signIn.email({
+          email: parsed.data.email,
+          password: parsed.data.password,
+        });
+
+        if (res.error) {
+          toast.error(res.error.message || "Invalid email or password");
+          setLoading(false);
+          return;
+        }
+
+        const role = (res.data?.user as { role?: string } | undefined)?.role;
+        toast.success("Signed in successfully");
+        router.push(role === "CUSTOMER" ? "/portal" : "/admin");
+        router.refresh();
+      } catch {
+        toast.error("Something went wrong. Please try again.");
+        setLoading(false);
+      }
+    } else {
+      if (name.trim().length < 2) {
+        toast.error("Please enter your name");
+        return;
+      }
+      if (password.length < 8) {
+        toast.error("Password must be at least 8 characters");
+        return;
+      }
+
+      setLoading(true);
+      try {
+        const res = await signUp.email({
+          name: name.trim(),
+          email: email.trim(),
+          password,
+          phone: phone.trim() || undefined,
+        } as Parameters<typeof signUp.email>[0]);
+
+        if (res.error) {
+          toast.error(res.error.message || "Could not create account");
+          setLoading(false);
+          return;
+        }
+
+        toast.success("Account created! Welcome to Moto Bae Garage.");
+        router.push("/portal");
+        router.refresh();
+      } catch {
+        toast.error("Something went wrong. Please try again.");
+        setLoading(false);
+      }
     }
   }
 
@@ -59,19 +98,79 @@ export default function LoginPage() {
             Moto Bae Garage
           </h1>
           <p className="text-sm text-zinc-400 mt-1">
-            Staff &amp; Management Portal
+            Customer Portal &amp; Staff Management
           </p>
         </div>
 
         <Card>
           <CardHeader>
-            <CardTitle>Sign In</CardTitle>
+            <div className="grid grid-cols-2 gap-2 rounded-lg bg-zinc-950 p-1 border border-zinc-800 mb-2">
+              <button
+                type="button"
+                onClick={() => setMode("signin")}
+                className={`rounded-md py-2 text-sm font-medium transition-colors cursor-pointer ${
+                  mode === "signin"
+                    ? "bg-orange-500 text-white"
+                    : "text-zinc-400 hover:text-white"
+                }`}
+              >
+                Sign In
+              </button>
+              <button
+                type="button"
+                onClick={() => setMode("signup")}
+                className={`rounded-md py-2 text-sm font-medium transition-colors cursor-pointer ${
+                  mode === "signup"
+                    ? "bg-orange-500 text-white"
+                    : "text-zinc-400 hover:text-white"
+                }`}
+              >
+                Create Account
+              </button>
+            </div>
+            <CardTitle>
+              {mode === "signin" ? "Sign In" : "Create Customer Account"}
+            </CardTitle>
             <CardDescription>
-              Enter your garage email and password to continue
+              {mode === "signin"
+                ? "Sign in to view your portal or staff dashboard"
+                : "Track your bike service status, bookings & invoices"}
             </CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-4">
+              {mode === "signup" && (
+                <>
+                  <div className="space-y-2">
+                    <Label htmlFor="name">Full Name</Label>
+                    <div className="relative">
+                      <User className="absolute left-3 top-3 h-4 w-4 text-zinc-500" />
+                      <Input
+                        id="name"
+                        placeholder="e.g. Arif Rahman"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        className="pl-9"
+                        required
+                      />
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="phone">Phone Number (to link service history)</Label>
+                    <div className="relative">
+                      <Phone className="absolute left-3 top-3 h-4 w-4 text-zinc-500" />
+                      <Input
+                        id="phone"
+                        placeholder="01711-000000"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        className="pl-9"
+                      />
+                    </div>
+                  </div>
+                </>
+              )}
+
               <div className="space-y-2">
                 <Label htmlFor="email">Email</Label>
                 <div className="relative">
@@ -79,7 +178,7 @@ export default function LoginPage() {
                   <Input
                     id="email"
                     type="email"
-                    placeholder="owner@motobae.com"
+                    placeholder="you@example.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     className="pl-9"
@@ -101,13 +200,17 @@ export default function LoginPage() {
                     onChange={(e) => setPassword(e.target.value)}
                     className="pl-9"
                     required
-                    autoComplete="current-password"
+                    autoComplete={mode === "signin" ? "current-password" : "new-password"}
                   />
                 </div>
               </div>
 
               <Button type="submit" size="lg" className="w-full" disabled={loading}>
-                {loading ? "Signing in..." : "Sign In"}
+                {loading
+                  ? "Please wait..."
+                  : mode === "signin"
+                  ? "Sign In"
+                  : "Create Account"}
               </Button>
             </form>
           </CardContent>

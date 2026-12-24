@@ -51,6 +51,19 @@ export const ROLE_PERMISSIONS = {
     canAccessPOS: true,
     canAccessJobs: true,
   },
+  CUSTOMER: {
+    canViewCostAndProfit: false,
+    canViewReports: false,
+    canManageInventory: false,
+    canManageSuppliers: false,
+    canManageExpenses: false,
+    canManageStaff: false,
+    canManageClosing: false,
+    canManageSettings: false,
+    canVoidFinancials: false,
+    canAccessPOS: false,
+    canAccessJobs: false,
+  },
 } as const;
 
 export async function getCurrentUser(): Promise<SessionUser | null> {

@@ -17,8 +17,13 @@ import {
   X,
   ChevronDown,
   Lock,
+  UserCircle,
+  LayoutDashboard,
+  LogOut,
 } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { signOut } from "@/lib/auth-client";
 import { formatBdt } from "@/lib/money";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -52,6 +57,7 @@ interface PublicPart {
 }
 
 export function LandingClient({
+  currentUser,
   settings,
   services,
   parts,
@@ -61,6 +67,7 @@ export function LandingClient({
   faqs,
   todayStr,
 }: {
+  currentUser: { name: string; email: string; role: string } | null;
   settings: PublicSettings;
   services: {
     id: string;
@@ -81,6 +88,7 @@ export function LandingClient({
   faqs: { id: string; question: string; answer: string }[];
   todayStr: string;
 }) {
+  const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
   const [partSearch, setPartSearch] = useState("");
   const [partCat, setPartCat] = useState("ALL");
@@ -170,7 +178,7 @@ export function LandingClient({
             </span>
           </a>
 
-          <nav className="hidden md:flex items-center gap-6 text-sm text-zinc-300">
+          <nav className="hidden md:flex items-center gap-5 text-sm text-zinc-300">
             {navLinks.map((l) => (
               <a key={l.href} href={l.href} className="hover:text-orange-400 transition-colors">
                 {l.label}
@@ -179,6 +187,39 @@ export function LandingClient({
             <a href="#book">
               <Button size="sm">Book Service</Button>
             </a>
+            {currentUser ? (
+              <div className="flex items-center gap-2 pl-2 border-l border-zinc-800">
+                <Link
+                  href={currentUser.role === "CUSTOMER" ? "/portal" : "/admin"}
+                >
+                  <Button size="sm" variant="outline" className="gap-1.5">
+                    <LayoutDashboard className="h-4 w-4 text-orange-400" />
+                    {currentUser.role === "CUSTOMER"
+                      ? "My Portal"
+                      : `Dashboard (${currentUser.role})`}
+                  </Button>
+                </Link>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  title="Sign Out"
+                  onClick={async () => {
+                    await signOut();
+                    toast.success("Signed out");
+                    router.refresh();
+                  }}
+                >
+                  <LogOut className="h-4 w-4" />
+                </Button>
+              </div>
+            ) : (
+              <Link href="/login">
+                <Button size="sm" variant="outline" className="gap-1.5">
+                  <UserCircle className="h-4 w-4 text-orange-400" />
+                  Account
+                </Button>
+              </Link>
+            )}
           </nav>
 
           <button
@@ -211,6 +252,28 @@ export function LandingClient({
               <a href="#book" onClick={() => setMenuOpen(false)} className="flex-1">
                 <Button className="w-full">Book Service</Button>
               </a>
+            </div>
+            <div className="pt-1">
+              {currentUser ? (
+                <Link
+                  href={currentUser.role === "CUSTOMER" ? "/portal" : "/admin"}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  <Button variant="secondary" className="w-full gap-2">
+                    <LayoutDashboard className="h-4 w-4 text-orange-400" />
+                    {currentUser.role === "CUSTOMER"
+                      ? "My Portal"
+                      : `Dashboard (${currentUser.role})`}
+                  </Button>
+                </Link>
+              ) : (
+                <Link href="/login" onClick={() => setMenuOpen(false)}>
+                  <Button variant="secondary" className="w-full gap-2">
+                    <UserCircle className="h-4 w-4 text-orange-400" />
+                    Account / Sign In
+                  </Button>
+                </Link>
+              )}
             </div>
           </div>
         )}

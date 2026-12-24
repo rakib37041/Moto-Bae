@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/rbac";
 import { prisma } from "@/lib/prisma";
 import { AdminShell } from "@/components/admin/AdminShell";
@@ -10,6 +11,9 @@ export default async function AdminLayout({
   children: React.ReactNode;
 }) {
   const user = await requireUser();
+  if (user.role === "CUSTOMER") {
+    redirect("/portal");
+  }
   const settings = await prisma.garageSettings.findUnique({
     where: { id: "default" },
     select: { name: true },

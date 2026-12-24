@@ -1,12 +1,14 @@
 import { prisma } from "@/lib/prisma";
 import { toDhakaDateString } from "@/lib/timezone";
+import { getCurrentUser } from "@/lib/rbac";
 import { LandingClient } from "@/components/public/LandingClient";
 
 export const dynamic = "force-dynamic";
 
 export default async function PublicLandingPage() {
-  const [settings, services, parts, categories, gallery, reviews, faqs] =
+  const [currentUser, settings, services, parts, categories, gallery, reviews, faqs] =
     await Promise.all([
+      getCurrentUser(),
       prisma.garageSettings.findUnique({ where: { id: "default" } }),
       prisma.landingService.findMany({
         where: { isActive: true },
@@ -74,6 +76,15 @@ export default async function PublicLandingPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <LandingClient
+        currentUser={
+          currentUser
+            ? {
+                name: currentUser.name,
+                email: currentUser.email,
+                role: currentUser.role,
+              }
+            : null
+        }
         settings={garage}
         services={services}
         parts={parts.map((p) => ({
