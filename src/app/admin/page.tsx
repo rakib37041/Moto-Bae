@@ -30,8 +30,10 @@ export default async function AdminHomePage() {
     pendingJobs,
     lowStockParts,
     cashPaymentsToday,
+    allPaymentsToday,
     expensesToday,
     staffPaymentsToday,
+    cashSupplierToday,
   ] = await Promise.all([
     prisma.sale.findMany({
       where: { isVoided: false, createdAt: { gte: start, lt: end } },
@@ -69,6 +71,13 @@ export default async function AdminHomePage() {
       },
       _sum: { amountPaisa: true },
     }),
+    prisma.payment.aggregate({
+      where: {
+        isVoided: false,
+        createdAt: { gte: start, lt: end },
+      },
+      _sum: { amountPaisa: true },
+    }),
     perms.canManageExpenses
       ? prisma.expense.findMany({
           where: { isVoided: false, expenseDate: { gte: start, lt: end } },
@@ -79,6 +88,16 @@ export default async function AdminHomePage() {
           where: { isVoided: false, paymentDate: { gte: start, lt: end } },
         })
       : Promise.resolve([]),
+    perms.canManageExpenses
+      ? prisma.supplierPayment.aggregate({
+          where: {
+            isVoided: false,
+            method: "CASH",
+            createdAt: { gte: start, lt: end },
+          },
+          _sum: { amountPaisa: true },
+        })
+      : Promise.resolve({ _sum: { amountPaisa: 0 } }),
   ]);
 
   const partsSalesPaisa = salesToday.reduce((sum, s) => sum + s.subtotalPaisa, 0);
@@ -110,9 +129,9 @@ export default async function AdminHomePage() {
     0
   );
 
-  const totalExpensesPaisa =
-    expensesToday.reduce((sum, e) => sum + e.amountPaisa, 0) +
-    staffPaymentsToday.reduce((sum, p) => sum + p.amountPaisa, 0);
+  const operatingExpensesPaisa = expensesToday.reduce((sum, e) => sum + e.amountPaisa, 0);
+  const staffSalariesPaisa = staffPaymentsToday.reduce((sum, p) => sum + p.amountPaisa, 0);
+  const totalExpensesPaisa = operatingExpensesPaisa + staffSalariesPaisa;
 
   const profit = calculateProfitSummary({
     partsSalesPaisa: partsSalesPaisa + jobPartsPaisa,
@@ -129,9 +148,11 @@ export default async function AdminHomePage() {
       .reduce((sum, e) => sum + e.amountPaisa, 0) +
     staffPaymentsToday
       .filter((p) => p.method === "CASH")
-      .reduce((sum, p) => sum + p.amountPaisa, 0);
+      .reduce((sum, p) => sum + p.amountPaisa, 0) +
+    (cashSupplierToday._sum.amountPaisa ?? 0);
 
   const cashInHandToday = (cashPaymentsToday._sum.amountPaisa ?? 0) - cashOutToday;
+  const totalReceivedToday = allPaymentsToday._sum.amountPaisa ?? 0;
   const alerts = lowStockParts.filter((p) => p.quantity <= p.minStockLevel);
 
   return (
@@ -219,7 +240,7 @@ export default async function AdminHomePage() {
                 {formatBdt(totalExpensesPaisa)}
               </div>
               <p className="text-xs text-zinc-500 mt-1">
-                {expensesToday.length} expense(s)
+                Bills/Snacks: {formatBdt(operatingExpensesPaisa)} • Salaries: {formatBdt(staffSalariesPaisa)}
               </p>
             </CardContent>
           </Card>
@@ -242,7 +263,7 @@ export default async function AdminHomePage() {
                 {formatBdt(profit.netProfitPaisa)}
               </div>
               <p className="text-xs text-zinc-500 mt-1">
-                Gross: {formatBdt(profit.grossProfitPaisa)}
+                Earned: {formatBdt(profit.revenuePaisa)} • Gross: {formatBdt(profit.grossProfitPaisa)}
               </p>
             </CardContent>
           </Card>
@@ -260,7 +281,7 @@ export default async function AdminHomePage() {
               {formatBdt(cashInHandToday)}
             </div>
             <p className="text-xs text-zinc-500 mt-1">
-              Cash received − cash out
+              Total received (all methods): {formatBdt(totalReceivedToday)}
             </p>
           </CardContent>
         </Card>
