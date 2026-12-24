@@ -251,7 +251,7 @@ export async function createStaffUser(input: unknown) {
       await tx.account.create({
         data: {
           id: `acc_${userId}`,
-          accountId: d.email.toLowerCase(),
+          accountId: userId,
           providerId: "credential",
           userId,
           password: passwordHash,

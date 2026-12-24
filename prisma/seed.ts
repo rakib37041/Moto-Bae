@@ -40,10 +40,10 @@ async function upsertUserWithPassword(params: {
 
   await prisma.account.upsert({
     where: { id: `acc_${params.id}` },
-    update: { password: passwordHash },
+    update: { password: passwordHash, accountId: params.id },
     create: {
       id: `acc_${params.id}`,
-      accountId: params.email,
+      accountId: params.id,
       providerId: "credential",
       userId: params.id,
       password: passwordHash,
