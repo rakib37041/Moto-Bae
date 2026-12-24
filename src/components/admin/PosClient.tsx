@@ -32,6 +32,7 @@ interface PosPart {
   barcode: string | null;
   sellingPricePaisa: number;
   quantity: number;
+  imageUrl?: string | null;
 }
 
 interface CartItem {
@@ -275,11 +276,20 @@ export function PosClient({
                 disabled={part.quantity <= 0}
                 className="flex flex-col justify-between rounded-xl border border-zinc-800 bg-zinc-900 p-4 text-left hover:border-orange-500/60 disabled:opacity-40 transition-colors cursor-pointer"
               >
-                <div>
-                  <p className="font-semibold text-white text-sm line-clamp-2">
-                    {part.name}
-                  </p>
-                  <p className="text-xs text-zinc-400 mt-0.5">SKU: {part.sku}</p>
+                <div className="flex items-center gap-3">
+                  {part.imageUrl && (
+                    <img
+                      src={part.imageUrl}
+                      alt={part.name}
+                      className="h-10 w-10 rounded-lg object-cover border border-zinc-200 shrink-0"
+                    />
+                  )}
+                  <div className="min-w-0">
+                    <p className="font-semibold text-white text-sm line-clamp-2">
+                      {part.name}
+                    </p>
+                    <p className="text-xs text-zinc-400 mt-0.5">SKU: {part.sku}</p>
+                  </div>
                 </div>
                 <div className="mt-3 flex items-center justify-between">
                   <span className="text-base font-bold text-orange-400">

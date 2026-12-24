@@ -19,6 +19,7 @@ export default async function PosPage() {
         barcode: true,
         sellingPricePaisa: true,
         quantity: true,
+        imageUrl: true,
       },
       orderBy: { name: "asc" },
     }),

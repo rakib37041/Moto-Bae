@@ -138,6 +138,7 @@ async function main() {
       sellingPricePaisa: 145000, // ৳1,450
       quantity: 18,
       minStockLevel: 5,
+      imageUrl: "/images/part-oil.jpg",
     },
     {
       name: "Yamalube 10W-40 Semi-Synthetic (1L)",
@@ -150,6 +151,7 @@ async function main() {
       sellingPricePaisa: 78000,
       quantity: 25,
       minStockLevel: 6,
+      imageUrl: "/images/part-oil.jpg",
     },
     {
       name: "Front Disc Brake Pad (FZS / R15)",
@@ -162,6 +164,7 @@ async function main() {
       sellingPricePaisa: 48000,
       quantity: 2, // Low stock alert demo
       minStockLevel: 4,
+      imageUrl: "/images/part-kit.jpg",
     },
     {
       name: "NGK Iridium Spark Plug CR8EIX",
@@ -174,6 +177,7 @@ async function main() {
       sellingPricePaisa: 110000,
       quantity: 10,
       minStockLevel: 3,
+      imageUrl: "/images/part-kit.jpg",
     },
     {
       name: "DID O-Ring Chain & Sprocket Kit (428H)",
@@ -186,13 +190,14 @@ async function main() {
       sellingPricePaisa: 265000,
       quantity: 6,
       minStockLevel: 2,
+      imageUrl: "/images/part-kit.jpg",
     },
   ];
 
   for (const p of demoParts) {
     await prisma.part.upsert({
       where: { sku: p.sku },
-      update: {},
+      update: { imageUrl: p.imageUrl },
       create: p,
     });
   }

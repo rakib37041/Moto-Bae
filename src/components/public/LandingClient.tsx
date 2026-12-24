@@ -552,50 +552,64 @@ export function LandingClient({
             {filteredParts.map((p) => (
               <div
                 key={p.id}
-                className="rounded-2xl border border-zinc-200 bg-white p-5 flex flex-col justify-between gap-4 hover:border-zinc-900 transition-colors"
+                className="rounded-2xl border border-zinc-200 bg-white overflow-hidden flex flex-col justify-between hover:border-zinc-900 transition-colors"
               >
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between gap-2 text-[11px]">
-                    <span className="text-zinc-500 font-medium">
-                      {p.categoryName} {p.brand ? `• ${p.brand}` : ""}
-                    </span>
-                    <span
-                      className={`inline-flex items-center gap-1.5 font-medium ${
-                        p.inStock ? "text-emerald-700" : "text-zinc-400"
-                      }`}
-                    >
-                      <span
-                        className={`h-1.5 w-1.5 rounded-full ${
-                          p.inStock ? "bg-emerald-500" : "bg-zinc-300"
-                        }`}
-                      />
-                      {p.inStock ? "In Stock" : "Out of Stock"}
-                    </span>
-                  </div>
-                  <h3 className="font-semibold text-zinc-950 text-base leading-snug">
-                    {p.name}
-                  </h3>
-                  {p.compatibleModels.length > 0 && (
-                    <p className="text-xs text-zinc-500 line-clamp-1">
-                      Fits: {p.compatibleModels.join(", ")}
-                    </p>
+                <div className="aspect-[16/10] w-full bg-zinc-100 border-b border-zinc-100 overflow-hidden flex items-center justify-center">
+                  {p.imageUrl ? (
+                    <img
+                      src={p.imageUrl}
+                      alt={p.name}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <Wrench className="h-8 w-8 text-zinc-300" />
                   )}
                 </div>
 
-                <div className="pt-3 border-t border-zinc-100 flex items-center justify-between">
-                  <span className="text-lg font-bold text-zinc-950 tabular-nums">
-                    {formatBdt(p.sellingPricePaisa)}
-                  </span>
-                  <a href={waHref} target="_blank" rel="noreferrer">
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      className="rounded-full text-xs text-zinc-900 hover:bg-zinc-100"
-                    >
-                      Inquire
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </Button>
-                  </a>
+                <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-2 text-[11px]">
+                      <span className="text-zinc-500 font-medium">
+                        {p.categoryName} {p.brand ? `• ${p.brand}` : ""}
+                      </span>
+                      <span
+                        className={`inline-flex items-center gap-1.5 font-medium ${
+                          p.inStock ? "text-emerald-700" : "text-zinc-400"
+                        }`}
+                      >
+                        <span
+                          className={`h-1.5 w-1.5 rounded-full ${
+                            p.inStock ? "bg-emerald-500" : "bg-zinc-300"
+                          }`}
+                        />
+                        {p.inStock ? "In Stock" : "Out of Stock"}
+                      </span>
+                    </div>
+                    <h3 className="font-semibold text-zinc-950 text-base leading-snug">
+                      {p.name}
+                    </h3>
+                    {p.compatibleModels.length > 0 && (
+                      <p className="text-xs text-zinc-500 line-clamp-1">
+                        Fits: {p.compatibleModels.join(", ")}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="pt-3 border-t border-zinc-100 flex items-center justify-between">
+                    <span className="text-lg font-bold text-zinc-950 tabular-nums">
+                      {formatBdt(p.sellingPricePaisa)}
+                    </span>
+                    <a href={waHref} target="_blank" rel="noreferrer">
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        className="rounded-full text-xs text-zinc-900 hover:bg-zinc-100"
+                      >
+                        Inquire
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </Button>
+                    </a>
+                  </div>
                 </div>
               </div>
             ))}
