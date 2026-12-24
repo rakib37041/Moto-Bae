@@ -11,7 +11,9 @@ import {
   Printer,
   RotateCcw,
   Ban,
+  FileSpreadsheet,
 } from "lucide-react";
+import { downloadExcelFile } from "@/lib/export-excel-client";
 import { toast } from "sonner";
 import { createPosSale, processSaleReturn, voidSale } from "@/actions/pos";
 import { formatBdt } from "@/lib/money";
@@ -660,6 +662,35 @@ export function PosClient({
               >
                 <Printer className="h-4 w-4" />
                 Print Invoice
+              </Button>
+              <Button
+                variant="secondary"
+                className="flex-1"
+                onClick={() =>
+                  downloadExcelFile(`invoice-${invoice.invoiceNo}.xlsx`, [
+                    {
+                      name: "Invoice",
+                      columns: ["Item", "SKU", "Qty", "Unit Price (BDT)", "Total (BDT)"],
+                      rows: [
+                        ...invoice.items.map((i) => [
+                          i.name,
+                          i.sku,
+                          i.quantity,
+                          i.unitPricePaisa / 100,
+                          i.totalPaisa / 100,
+                        ]),
+                        ["Subtotal", "", "", "", invoice.subtotalPaisa / 100],
+                        ["Discount", "", "", "", -invoice.discountPaisa / 100],
+                        ["Total", "", "", "", invoice.totalPaisa / 100],
+                        ["Paid", "", "", "", invoice.paidPaisa / 100],
+                        ["Due", "", "", "", invoice.duePaisa / 100],
+                      ],
+                    },
+                  ])
+                }
+              >
+                <FileSpreadsheet className="h-4 w-4" />
+                Excel
               </Button>
               <Button
                 variant="outline"

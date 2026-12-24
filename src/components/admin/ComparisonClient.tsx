@@ -87,7 +87,24 @@ export function ComparisonClient({
           </p>
         </div>
         <div className="no-print flex flex-wrap gap-2">
-          <PrintButton label="Print / PDF" />
+          <PrintButton
+            label="Print / PDF"
+            excel={{
+              filename: `comparison-${fromA}-vs-${fromB}.xlsx`,
+              sheets: [
+                {
+                  name: "Comparison",
+                  columns: ["Metric", labelA, labelB, "Change"],
+                  rows: metrics.map((m) => [
+                    m.name,
+                    m.isMoney ? paisaToBdtNumber(m.a) : m.a,
+                    m.isMoney ? paisaToBdtNumber(m.b) : m.b,
+                    m.isMoney ? paisaToBdtNumber(m.a - m.b) : m.a - m.b,
+                  ]),
+                },
+              ],
+            }}
+          />
           <Button variant="outline" onClick={() => router.push("/admin/comparison")}>
             Reset to This Month vs Prev Month
           </Button>

@@ -124,7 +124,26 @@ export function ExpensesClient({
             Record bills, snacks, rent, electricity, transport &amp; receipt photos
           </p>
         </div>
-        <PrintButton label="Print Expenses" />
+        <PrintButton
+          label="Print Expenses"
+          excel={{
+            filename: "moto-bae-expenses.xlsx",
+            sheets: [
+              {
+                name: "Expenses",
+                columns: ["Date", "Title", "Category", "Method", "Amount (BDT)", "Voided"],
+                rows: expenses.map((ex) => [
+                  formatDhakaDateTime(ex.expenseDate),
+                  ex.title,
+                  ex.categoryName,
+                  ex.method,
+                  ex.amountPaisa / 100,
+                  ex.isVoided ? "Yes" : "No",
+                ]),
+              },
+            ],
+          }}
+        />
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">

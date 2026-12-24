@@ -34,7 +34,30 @@ export default async function JobsListPage() {
           </p>
         </div>
         <div className="no-print flex flex-wrap items-center gap-2">
-          <PrintButton label="Print Jobs" />
+          <PrintButton
+            label="Print Jobs"
+            excel={{
+              filename: "moto-bae-service-jobs.xlsx",
+              sheets: [
+                {
+                  name: "Service Jobs",
+                  columns: ["Job #", "Bike", "Reg No", "Customer", "Phone", "Mechanic", "Status", "Total (BDT)", "Due (BDT)", "Date"],
+                  rows: jobs.map((job) => [
+                    job.jobNo,
+                    job.bike.model,
+                    job.bike.registrationNo,
+                    job.customer.name,
+                    job.customer.phone,
+                    job.assignedMechanic?.name || "Unassigned",
+                    job.status,
+                    job.totalPaisa / 100,
+                    job.duePaisa / 100,
+                    formatDhakaDateTime(job.createdAt),
+                  ]),
+                },
+              ],
+            }}
+          />
           <Link href="/admin/jobs/new">
             <Button>
               <Plus className="h-4 w-4" />

@@ -140,7 +140,36 @@ export function SuppliersClient({
           </p>
         </div>
         <div className="no-print flex flex-wrap gap-2">
-          <PrintButton label="Print Report" />
+          <PrintButton
+            label="Print Report"
+            excel={{
+              filename: "moto-bae-suppliers.xlsx",
+              sheets: [
+                {
+                  name: "Suppliers",
+                  columns: ["Name", "Phone", "Address", "Balance Due (BDT)"],
+                  rows: suppliers.map((s) => [
+                    s.name,
+                    s.phone || "",
+                    s.address || "",
+                    s.balanceDuePaisa / 100,
+                  ]),
+                },
+                {
+                  name: "Purchases",
+                  columns: ["Date", "Invoice", "Supplier", "Total (BDT)", "Paid (BDT)", "Due (BDT)"],
+                  rows: purchases.map((p) => [
+                    formatDhakaDateTime(p.createdAt),
+                    p.invoiceNo,
+                    p.supplierName,
+                    p.totalPaisa / 100,
+                    p.paidPaisa / 100,
+                    p.duePaisa / 100,
+                  ]),
+                },
+              ],
+            }}
+          />
           <Button variant="outline" onClick={() => setModal("supplier")}>
             <Plus className="h-4 w-4" />
             Add Supplier

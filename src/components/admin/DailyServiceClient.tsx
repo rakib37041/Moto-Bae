@@ -60,7 +60,40 @@ export function DailyServiceClient({
           </p>
         </div>
         <div className="no-print flex flex-wrap items-center gap-2">
-          <PrintButton label="Print Daily Sheet" />
+          <PrintButton
+            label="Print Daily Sheet"
+            excel={{
+              filename: "moto-bae-daily-service.xlsx",
+              sheets: [
+                {
+                  name: "Active Jobs",
+                  columns: ["Job #", "Status", "Customer", "Phone", "Bike", "Reg No", "Mechanic", "Total (BDT)"],
+                  rows: jobs.map((j) => [
+                    j.jobNo,
+                    j.status,
+                    j.customerName,
+                    j.customerPhone,
+                    j.bikeModel,
+                    j.registrationNo,
+                    j.mechanicName || "Unassigned",
+                    j.totalPaisa / 100,
+                  ]),
+                },
+                {
+                  name: "Online Bookings",
+                  columns: ["Name", "Phone", "Bike Model", "Preferred Date", "Status", "Problem"],
+                  rows: bookings.map((b) => [
+                    b.name,
+                    b.phone,
+                    b.bikeModel,
+                    formatDhakaDate(b.preferredDate),
+                    b.status,
+                    b.problem,
+                  ]),
+                },
+              ],
+            }}
+          />
           <Link href="/admin/jobs/new">
             <Button>New Service Job</Button>
           </Link>

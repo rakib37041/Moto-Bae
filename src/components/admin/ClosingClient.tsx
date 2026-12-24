@@ -76,7 +76,37 @@ export function ClosingClient({
             Reconcile cash drawer for {todayDate}
           </p>
         </div>
-        <PrintButton label="Print Closing" />
+        <PrintButton
+          label="Print Closing"
+          excel={{
+            filename: `daily-closing-${todayDate}.xlsx`,
+            sheets: [
+              {
+                name: "Closing History",
+                columns: [
+                  "Date",
+                  "Opening (BDT)",
+                  "Cash In (BDT)",
+                  "Cash Out (BDT)",
+                  "Expected (BDT)",
+                  "Counted (BDT)",
+                  "Diff (BDT)",
+                  "Closed By",
+                ],
+                rows: history.map((h) => [
+                  h.closingDate,
+                  h.openingCashPaisa / 100,
+                  h.cashInPaisa / 100,
+                  h.cashOutPaisa / 100,
+                  h.expectedCashPaisa / 100,
+                  h.countedCashPaisa / 100,
+                  h.differencePaisa / 100,
+                  h.closedByName,
+                ]),
+              },
+            ],
+          }}
+        />
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">

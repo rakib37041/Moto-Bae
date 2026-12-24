@@ -30,7 +30,29 @@ export default async function CustomersPage() {
             View service history, purchases, and collect customer dues
           </p>
         </div>
-        <PrintButton label="Print Customers & Dues" />
+        <PrintButton
+          label="Print Customers & Dues"
+          excel={{
+            filename: "moto-bae-customers.xlsx",
+            sheets: [
+              {
+                name: "Customers",
+                columns: ["Name", "Phone", "Bikes", "Total Due (BDT)"],
+                rows: customers.map((c) => {
+                  const totalDue =
+                    c.sales.reduce((s, x) => s + x.duePaisa, 0) +
+                    c.jobs.reduce((s, x) => s + x.duePaisa, 0);
+                  return [
+                    c.name,
+                    c.phone,
+                    c.bikes.map((b) => `${b.model} (${b.registrationNo})`).join(", "),
+                    totalDue / 100,
+                  ];
+                }),
+              },
+            ],
+          }}
+        />
       </div>
 
       {customers.length === 0 ? (

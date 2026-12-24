@@ -11,7 +11,9 @@ import {
   Ban,
   CheckCircle2,
   Banknote,
+  FileSpreadsheet,
 } from "lucide-react";
+import { downloadExcelFile } from "@/lib/export-excel-client";
 import { toast } from "sonner";
 import {
   addPartToJob,
@@ -491,6 +493,34 @@ export function JobDetailClient({
               <Button className="flex-1" onClick={() => window.print()}>
                 <Printer className="h-4 w-4" />
                 Print
+              </Button>
+              <Button
+                variant="secondary"
+                className="flex-1"
+                onClick={() =>
+                  downloadExcelFile(`job-${job.jobNo}.xlsx`, [
+                    {
+                      name: "Job Invoice",
+                      columns: ["Description", "Qty", "Unit Price (BDT)", "Total (BDT)"],
+                      rows: [
+                        ...job.parts.map((p) => [
+                          p.partName,
+                          p.quantity,
+                          p.unitPricePaisa / 100,
+                          p.totalPaisa / 100,
+                        ]),
+                        ["Service / Labour Charge", 1, job.labourChargePaisa / 100, job.labourChargePaisa / 100],
+                        ["Discount", "", "", -job.discountPaisa / 100],
+                        ["Total", "", "", job.totalPaisa / 100],
+                        ["Paid", "", "", job.paidPaisa / 100],
+                        ["Due", "", "", job.duePaisa / 100],
+                      ],
+                    },
+                  ])
+                }
+              >
+                <FileSpreadsheet className="h-4 w-4" />
+                Excel
               </Button>
               <Button
                 variant="outline"

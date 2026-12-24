@@ -70,7 +70,37 @@ export function StaffClient({
             Pay salaries/advances and track jobs completed per mechanic
           </p>
         </div>
-        <PrintButton label="Print Staff Report" />
+        <PrintButton
+          label="Print Staff Report"
+          excel={{
+            filename: "moto-bae-staff.xlsx",
+            sheets: [
+              {
+                name: "Staff",
+                columns: ["Name", "Role", "Phone", "Base Salary (BDT)", "Jobs Completed"],
+                rows: staff.map((s) => [
+                  s.name,
+                  s.role,
+                  s.phone || "",
+                  s.baseSalaryPaisa / 100,
+                  s.jobsCompleted,
+                ]),
+              },
+              {
+                name: "Payments",
+                columns: ["Date", "Staff", "Type", "Method", "Amount (BDT)", "Notes"],
+                rows: payments.map((p) => [
+                  formatDhakaDateTime(p.paymentDate),
+                  p.staffName,
+                  p.type,
+                  p.method,
+                  p.amountPaisa / 100,
+                  p.notes || "",
+                ]),
+              },
+            ],
+          }}
+        />
       </div>
 
       {/* Staff Summary Cards */}

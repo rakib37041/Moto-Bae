@@ -161,7 +161,37 @@ export function InventoryClient({
           </p>
         </div>
         <div className="no-print flex flex-wrap items-center gap-2">
-          <PrintButton label="Print Inventory" />
+          <PrintButton
+            label="Print Inventory"
+            excel={{
+              filename: "moto-bae-inventory.xlsx",
+              sheets: [
+                {
+                  name: "Inventory",
+                  columns: [
+                    "Part Name",
+                    "SKU",
+                    "Category",
+                    "Brand",
+                    "Cost (BDT)",
+                    "Sell (BDT)",
+                    "Quantity",
+                    "Min Stock",
+                  ],
+                  rows: filtered.map((p) => [
+                    p.name,
+                    p.sku,
+                    p.categoryName,
+                    p.brand || "",
+                    p.costPricePaisa / 100,
+                    p.sellingPricePaisa / 100,
+                    p.quantity,
+                    p.minStockLevel,
+                  ]),
+                },
+              ],
+            }}
+          />
           <Button onClick={() => setShowModal(true)}>
             <Plus className="h-4 w-4" />
             Add New Part

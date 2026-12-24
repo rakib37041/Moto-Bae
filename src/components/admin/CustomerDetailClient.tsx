@@ -93,7 +93,38 @@ export function CustomerDetailClient({
           </div>
         </div>
         <div className="flex items-center gap-4">
-          <PrintButton label="Print Statement" />
+          <PrintButton
+            label="Print Statement"
+            excel={{
+              filename: `customer-${customer.phone}.xlsx`,
+              sheets: [
+                {
+                  name: "Service Jobs",
+                  columns: ["Job #", "Bike", "Reg No", "Status", "Total (BDT)", "Due (BDT)", "Date"],
+                  rows: jobs.map((j) => [
+                    j.jobNo,
+                    j.bikeModel,
+                    j.registrationNo,
+                    j.status,
+                    j.totalPaisa / 100,
+                    j.duePaisa / 100,
+                    formatDhakaDateTime(j.createdAt),
+                  ]),
+                },
+                {
+                  name: "Parts Purchases",
+                  columns: ["Invoice #", "Status", "Total (BDT)", "Due (BDT)", "Date"],
+                  rows: sales.map((s) => [
+                    s.invoiceNo,
+                    s.status,
+                    s.totalPaisa / 100,
+                    s.duePaisa / 100,
+                    formatDhakaDateTime(s.createdAt),
+                  ]),
+                },
+              ],
+            }}
+          />
           <div className="text-right">
             <p className="text-xs text-zinc-400">Total Due</p>
             <p className={`text-xl font-bold ${totalDue > 0 ? "text-amber-400" : "text-emerald-400"}`}>

@@ -132,7 +132,26 @@ export function PartDetailClient({
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <PrintButton label="Print History" />
+          <PrintButton
+            label="Print History"
+            excel={{
+              filename: `stock-history-${part.sku}.xlsx`,
+              sheets: [
+                {
+                  name: "Stock Movements",
+                  columns: ["Date", "Type", "Change", "Balance", "Reason", "By"],
+                  rows: movements.map((m) => [
+                    formatDhakaDateTime(m.createdAt),
+                    m.type,
+                    m.quantityDelta,
+                    m.balanceAfter,
+                    m.reason || "",
+                    m.createdByName,
+                  ]),
+                },
+              ],
+            }}
+          />
           <Badge variant={part.quantity <= part.minStockLevel ? "warning" : "success"}>
             Current Stock: {part.quantity}
           </Badge>
