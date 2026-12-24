@@ -1,0 +1,601 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  OWNER
+  MANAGER
+  STAFF
+}
+
+enum StockMovementType {
+  PURCHASE_IN
+  SALE_OUT
+  SALE_RETURN
+  JOB_OUT
+  JOB_RETURN
+  ADJUSTMENT
+}
+
+enum PaymentMethod {
+  CASH
+  BKASH
+  NAGAD
+  CARD
+}
+
+enum SaleStatus {
+  COMPLETED
+  PARTIAL_RETURN
+  VOIDED
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CONVERTED
+  CANCELLED
+}
+
+enum JobStatus {
+  WAITING
+  IN_PROGRESS
+  READY
+  DELIVERED
+  VOIDED
+}
+
+enum StaffPaymentType {
+  SALARY
+  ADVANCE
+  BONUS
+}
+
+// ==========================================
+// AUTHENTICATION & USERS (Better Auth + RBAC)
+// ==========================================
+
+model User {
+  id              String    @id
+  name            String
+  email           String    @unique
+  emailVerified   Boolean   @default(false)
+  image           String?
+  role            UserRole  @default(STAFF)
+  phone           String?
+  baseSalaryPaisa Int       @default(0)
+  isActive        Boolean   @default(true)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  sessions         Session[]
+  accounts         Account[]
+  assignedJobs     ServiceJob[]    @relation("MechanicJobs")
+  createdJobs      ServiceJob[]    @relation("JobCreator")
+  sales            Sale[]          @relation("SaleCreator")
+  expenses         Expense[]       @relation("ExpenseCreator")
+  staffPayments    StaffPayment[]  @relation("StaffMember")
+  staffPaymentsBy  StaffPayment[]  @relation("StaffPaymentCreator")
+  stockMovements   StockMovement[]
+  purchases        Purchase[]
+  supplierPayments SupplierPayment[]
+  payments         Payment[]
+  saleReturns      SaleReturn[]
+  dailyClosings    DailyClosing[]
+  auditLogs        AuditLog[]
+
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String    @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime? @default(now())
+  updatedAt  DateTime? @updatedAt
+
+  @@map("verification")
+}
+
+// ==========================================
+// INVENTORY & SUPPLIERS
+// ==========================================
+
+model PartCategory {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  slug      String   @unique
+  createdAt DateTime @default(now())
+  parts     Part[]
+}
+
+model Part {
+  id                String   @id @default(cuid())
+  name              String
+  sku               String   @unique
+  barcode           String?  @unique
+  categoryId        String
+  category          PartCategory @relation(fields: [categoryId], references: [id])
+  brand             String?
+  compatibleModels  String[]
+  costPricePaisa    Int
+  sellingPricePaisa Int
+  quantity          Int      @default(0)
+  minStockLevel     Int      @default(3)
+  imageUrl          String?
+  isActive          Boolean  @default(true)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  stockMovements  StockMovement[]
+  purchaseItems   PurchaseItem[]
+  saleItems       SaleItem[]
+  saleReturnItems SaleReturnItem[]
+  jobParts        ServiceJobPart[]
+
+  @@index([name])
+  @@index([categoryId])
+  @@index([isActive, quantity])
+}
+
+model StockMovement {
+  id            String            @id @default(cuid())
+  partId        String
+  part          Part              @relation(fields: [partId], references: [id])
+  type          StockMovementType
+  quantityDelta Int
+  balanceAfter  Int
+  referenceType String?
+  referenceId   String?
+  reason        String?
+  createdById   String
+  createdBy     User              @relation(fields: [createdById], references: [id])
+  createdAt     DateTime          @default(now())
+
+  @@index([partId, createdAt])
+}
+
+model Supplier {
+  id              String   @id @default(cuid())
+  name            String
+  phone           String?
+  address         String?
+  notes           String?
+  balanceDuePaisa Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  purchases Purchase[]
+  payments  SupplierPayment[]
+}
+
+model Purchase {
+  id          String   @id @default(cuid())
+  invoiceNo   String   @unique
+  supplierId  String
+  supplier    Supplier @relation(fields: [supplierId], references: [id])
+  totalPaisa  Int
+  paidPaisa   Int      @default(0)
+  duePaisa    Int      @default(0)
+  notes       String?
+  isVoided    Boolean  @default(false)
+  voidReason  String?
+  voidedAt    DateTime?
+  createdById String
+  createdBy   User     @relation(fields: [createdById], references: [id])
+  createdAt   DateTime @default(now())
+
+  items    PurchaseItem[]
+  payments SupplierPayment[]
+
+  @@index([supplierId, createdAt])
+}
+
+model PurchaseItem {
+  id            String   @id @default(cuid())
+  purchaseId    String
+  purchase      Purchase @relation(fields: [purchaseId], references: [id], onDelete: Cascade)
+  partId        String
+  part          Part     @relation(fields: [partId], references: [id])
+  quantity      Int
+  unitCostPaisa Int
+  totalPaisa    Int
+}
+
+model SupplierPayment {
+  id          String        @id @default(cuid())
+  supplierId  String
+  supplier    Supplier      @relation(fields: [supplierId], references: [id])
+  purchaseId  String?
+  purchase    Purchase?     @relation(fields: [purchaseId], references: [id])
+  amountPaisa Int
+  method      PaymentMethod
+  notes       String?
+  isVoided    Boolean       @default(false)
+  voidReason  String?
+  createdById String
+  createdBy   User          @relation(fields: [createdById], references: [id])
+  createdAt   DateTime      @default(now())
+
+  @@index([supplierId, createdAt])
+}
+
+// ==========================================
+// CUSTOMERS & BIKES
+// ==========================================
+
+model Customer {
+  id        String   @id @default(cuid())
+  name      String
+  phone     String   @unique
+  address   String?
+  notes     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  bikes    Bike[]
+  sales    Sale[]
+  jobs     ServiceJob[]
+  payments Payment[]
+
+  @@index([name])
+}
+
+model Bike {
+  id             String   @id @default(cuid())
+  customerId     String
+  customer       Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  registrationNo String   @unique
+  model          String
+  brand          String?
+  year           Int?
+  createdAt      DateTime @default(now())
+
+  jobs ServiceJob[]
+
+  @@index([customerId])
+}
+
+// ==========================================
+// POS SALES & RETURNS
+// ==========================================
+
+model Sale {
+  id            String     @id @default(cuid())
+  invoiceNo     String     @unique
+  customerId    String?
+  customer      Customer?  @relation(fields: [customerId], references: [id])
+  subtotalPaisa Int
+  discountPaisa Int        @default(0)
+  totalPaisa    Int
+  paidPaisa     Int        @default(0)
+  duePaisa      Int        @default(0)
+  status        SaleStatus @default(COMPLETED)
+  isVoided      Boolean    @default(false)
+  voidReason    String?
+  voidedAt      DateTime?
+  createdById   String
+  createdBy     User       @relation("SaleCreator", fields: [createdById], references: [id])
+  createdAt     DateTime   @default(now())
+
+  items    SaleItem[]
+  returns  SaleReturn[]
+  payments Payment[]
+
+  @@index([createdAt])
+  @@index([customerId])
+}
+
+model SaleItem {
+  id             String @id @default(cuid())
+  saleId         String
+  sale           Sale   @relation(fields: [saleId], references: [id], onDelete: Cascade)
+  partId         String
+  part           Part   @relation(fields: [partId], references: [id])
+  quantity       Int
+  returnedQty    Int    @default(0)
+  unitPricePaisa Int
+  unitCostPaisa  Int
+  totalPaisa     Int
+
+  returnItems SaleReturnItem[]
+
+  @@index([partId])
+}
+
+model SaleReturn {
+  id          String   @id @default(cuid())
+  saleId      String
+  sale        Sale     @relation(fields: [saleId], references: [id])
+  reason      String
+  refundPaisa Int
+  createdById String
+  createdBy   User     @relation(fields: [createdById], references: [id])
+  createdAt   DateTime @default(now())
+
+  items SaleReturnItem[]
+
+  @@index([saleId])
+  @@index([createdAt])
+}
+
+model SaleReturnItem {
+  id           String     @id @default(cuid())
+  saleReturnId String
+  saleReturn   SaleReturn @relation(fields: [saleReturnId], references: [id], onDelete: Cascade)
+  saleItemId   String
+  saleItem     SaleItem   @relation(fields: [saleItemId], references: [id])
+  partId       String
+  part         Part       @relation(fields: [partId], references: [id])
+  quantity     Int
+  refundPaisa  Int
+}
+
+// ==========================================
+// SERVICE JOBS & PUBLIC BOOKINGS
+// ==========================================
+
+model Booking {
+  id             String        @id @default(cuid())
+  name           String
+  phone          String
+  bikeModel      String
+  problem        String
+  preferredDate  DateTime
+  status         BookingStatus @default(PENDING)
+  convertedJobId String?
+  ipHash         String?
+  createdAt      DateTime      @default(now())
+
+  @@index([preferredDate, status])
+}
+
+model ServiceJob {
+  id                 String    @id @default(cuid())
+  jobNo              String    @unique
+  customerId         String
+  customer           Customer  @relation(fields: [customerId], references: [id])
+  bikeId             String
+  bike               Bike      @relation(fields: [bikeId], references: [id])
+  mileage            Int?
+  problem            String
+  notes              String?
+  assignedMechanicId String?
+  assignedMechanic   User?     @relation("MechanicJobs", fields: [assignedMechanicId], references: [id])
+  status             JobStatus @default(WAITING)
+  labourChargePaisa  Int       @default(0)
+  partsTotalPaisa    Int       @default(0)
+  discountPaisa      Int       @default(0)
+  totalPaisa         Int       @default(0)
+  paidPaisa          Int       @default(0)
+  duePaisa           Int       @default(0)
+  isVoided           Boolean   @default(false)
+  voidReason         String?
+  voidedAt           DateTime?
+  deliveredAt        DateTime?
+  createdById        String
+  createdBy          User      @relation("JobCreator", fields: [createdById], references: [id])
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  parts    ServiceJobPart[]
+  payments Payment[]
+
+  @@index([status, createdAt])
+  @@index([customerId])
+  @@index([assignedMechanicId])
+}
+
+model ServiceJobPart {
+  id             String     @id @default(cuid())
+  jobId          String
+  job            ServiceJob @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  partId         String
+  part           Part       @relation(fields: [partId], references: [id])
+  quantity       Int
+  unitPricePaisa Int
+  unitCostPaisa  Int
+  totalPaisa     Int
+
+  @@index([partId])
+}
+
+// ==========================================
+// PAYMENTS & DUE COLLECTION
+// ==========================================
+
+model Payment {
+  id          String        @id @default(cuid())
+  saleId      String?
+  sale        Sale?         @relation(fields: [saleId], references: [id])
+  jobId       String?
+  job         ServiceJob?   @relation(fields: [jobId], references: [id])
+  customerId  String?
+  customer    Customer?     @relation(fields: [customerId], references: [id])
+  amountPaisa Int
+  method      PaymentMethod
+  reference   String?
+  notes       String?
+  isVoided    Boolean       @default(false)
+  voidReason  String?
+  createdById String
+  createdBy   User          @relation(fields: [createdById], references: [id])
+  createdAt   DateTime      @default(now())
+
+  @@index([createdAt])
+  @@index([customerId])
+}
+
+// ==========================================
+// EXPENSES, STAFF & DAILY CLOSING
+// ==========================================
+
+model ExpenseCategory {
+  id        String    @id @default(cuid())
+  name      String    @unique
+  isDefault Boolean   @default(false)
+  expenses  Expense[]
+}
+
+model Expense {
+  id          String          @id @default(cuid())
+  categoryId  String
+  category    ExpenseCategory @relation(fields: [categoryId], references: [id])
+  title       String
+  amountPaisa Int
+  method      PaymentMethod   @default(CASH)
+  receiptUrl  String?
+  expenseDate DateTime        @default(now())
+  notes       String?
+  isVoided    Boolean         @default(false)
+  voidReason  String?
+  voidedAt    DateTime?
+  createdById String
+  createdBy   User            @relation("ExpenseCreator", fields: [createdById], references: [id])
+  createdAt   DateTime        @default(now())
+
+  @@index([expenseDate])
+}
+
+model StaffPayment {
+  id          String           @id @default(cuid())
+  userId      String
+  user        User             @relation("StaffMember", fields: [userId], references: [id])
+  type        StaffPaymentType
+  amountPaisa Int
+  method      PaymentMethod    @default(CASH)
+  paymentDate DateTime         @default(now())
+  notes       String?
+  isVoided    Boolean          @default(false)
+  voidReason  String?
+  createdById String
+  createdBy   User             @relation("StaffPaymentCreator", fields: [createdById], references: [id])
+  createdAt   DateTime         @default(now())
+
+  @@index([userId, paymentDate])
+}
+
+model DailyClosing {
+  id               String   @id @default(cuid())
+  closingDate      String   @unique // YYYY-MM-DD in Asia/Dhaka
+  openingCashPaisa Int
+  cashInPaisa      Int
+  cashOutPaisa     Int
+  expectedCashPaisa Int
+  countedCashPaisa Int
+  differencePaisa  Int
+  notes            String?
+  closedById       String
+  closedBy         User     @relation(fields: [closedById], references: [id])
+  createdAt        DateTime @default(now())
+}
+
+// ==========================================
+// SETTINGS, LANDING CONTENT & AUDIT LOG
+// ==========================================
+
+model GarageSettings {
+  id            String   @id @default("default")
+  name          String   @default("Moto Bae Garage")
+  tagline       String   @default("Expert Motorcycle Service & Genuine Parts")
+  address       String   @default("Dhaka, Bangladesh")
+  phone         String   @default("+880 1700-000000")
+  whatsapp      String   @default("8801700000000")
+  openingHours  String   @default("Sat - Thu: 9:00 AM - 9:00 PM")
+  mapEmbedUrl   String?
+  accentColor   String   @default("#F97316")
+  logoUrl       String?
+  invoiceHeader String   @default("Thank you for riding with us!")
+  invoiceFooter String   @default("Parts sold are subject to garage return policy.")
+  aboutText     String   @default("We provide trusted motorcycle diagnostics, servicing, and genuine spare parts.")
+  updatedAt     DateTime @updatedAt
+}
+
+model LandingService {
+  id                 String  @id @default(cuid())
+  title              String
+  description        String
+  startingPricePaisa Int
+  icon               String  @default("Wrench")
+  sortOrder          Int     @default(0)
+  isActive           Boolean @default(true)
+}
+
+model GalleryItem {
+  id        String @id @default(cuid())
+  title     String
+  imageUrl  String
+  sortOrder Int    @default(0)
+}
+
+model Review {
+  id           String  @id @default(cuid())
+  customerName String
+  bikeModel    String?
+  rating       Int     @default(5)
+  comment      String
+  isActive     Boolean @default(true)
+}
+
+model FaqItem {
+  id        String  @id @default(cuid())
+  question  String
+  answer    String
+  sortOrder Int     @default(0)
+  isActive  Boolean @default(true)
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id])
+  action     String
+  entityType String
+  entityId   String
+  details    Json
+  createdAt  DateTime @default(now())
+
+  @@index([entityType, entityId])
+  @@index([createdAt])
+}

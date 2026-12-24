@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Moto Bae Garage — Website & Management System
 
-## Getting Started
+A complete, production-ready motorcycle garage website, POS, service job tracker, inventory, accounting, and reporting system built with **Next.js 16 (App Router)**, **TypeScript**, **PostgreSQL + Prisma 7**, **Better Auth**, **Tailwind CSS**, **Zod**, **Recharts**, and **ExcelJS**.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Public Website (`/`)**: Sticky header, hero with Call/WhatsApp & Book Service, services with starting prices, live parts availability catalog (never exposes cost price or exact stock), reviews, FAQ, rate-limited + honeypot booking form, contact & map, SEO + JSON-LD `AutoRepair`, sitemap, and PWA manifest.
+- **Admin Dashboard (`/admin`)**: Mobile-first (360px+ to desktop) with role-based access (`OWNER`, `MANAGER`, `STAFF`) enforced on the server:
+  1. Home KPIs & low-stock alerts
+  2. Parts Sales (POS) with barcode/SKU search, returns, voiding, and printable invoice
+  3. Service Jobs (`Waiting → In Progress → Ready → Delivered`), parts used, labour, invoice
+  4. Daily Service (today's jobs + online bookings on one screen)
+  5. Inventory & Stock History
+  6. Suppliers & Purchases (including payables)
+  7. Customers & Due Collection
+  8. Daily Expenses (custom categories & receipt photo upload)
+  9. Staff Salaries, Advances & Jobs Completed
+  10. Daily Cash Closing
+  11. Financial Reports (PDF/Print with Bangla support, Excel `.xlsx`, UTF-8 BOM CSV)
+  12. Period Comparison (Recharts + same-day-count for unfinished months)
+  13. Settings (Garage info, invoice format, user management)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Local Setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Copy `.env.example` to `.env` and fill in your `DATABASE_URL` and secrets:
+   ```bash
+   cp .env.example .env
+   ```
+2. Push the database schema and seed demo data:
+   ```bash
+   npx prisma db push
+   npm run seed
+   ```
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
+4. Sign in at `http://localhost:3000/login` with demo accounts (password: `Password123!`):
+   - **Owner:** `owner@motobae.com`
+   - **Manager:** `manager@motobae.com`
+   - **Staff:** `staff@motobae.com`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Production Deployment (Vercel + Managed PostgreSQL)
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Create a managed PostgreSQL database on **Neon**, **Supabase**, or **Vercel Postgres**.
+2. Push this repository to GitHub and import it into **Vercel**.
+3. Configure Environment Variables in Vercel:
+   - `DATABASE_URL`
+   - `BETTER_AUTH_SECRET` (32+ char random string)
+   - `BETTER_AUTH_URL` (`https://your-domain.vercel.app`)
+   - `NEXT_PUBLIC_APP_URL` (`https://your-domain.vercel.app`)
+   - `CRON_SECRET` (random secret for daily `/api/cron/backup`)
+   - `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` (for image uploads)
+4. Run `npx prisma db push` and `npm run seed` against your production `DATABASE_URL`.
+5. Deploy! Vercel automatically schedules the daily database backup cron from `vercel.json`.
