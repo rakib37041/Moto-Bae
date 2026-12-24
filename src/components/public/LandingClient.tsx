@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Bike,
   Phone,
@@ -20,8 +21,8 @@ import {
   UserCircle,
   LayoutDashboard,
   LogOut,
+  ArrowUpRight,
 } from "lucide-react";
-import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { signOut } from "@/lib/auth-client";
 import { formatBdt } from "@/lib/money";
@@ -29,9 +30,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Select } from "@/components/ui/select";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
 
 interface PublicSettings {
   name: string;
@@ -100,7 +98,7 @@ export function LandingClient({
   const [bModel, setBModel] = useState("");
   const [bProblem, setBProblem] = useState("");
   const [bDate, setBDate] = useState(todayStr);
-  const [bWebsite, setBWebsite] = useState(""); // Honeypot
+  const [bWebsite, setBWebsite] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
@@ -152,12 +150,11 @@ export function LandingClient({
   }
 
   const navLinks = [
-    { href: "#about", label: "About" },
+    { href: "#about", label: "Studio" },
     { href: "#services", label: "Services" },
     { href: "#parts", label: "Parts" },
     { href: "#reviews", label: "Reviews" },
     { href: "#faq", label: "FAQ" },
-    { href: "#book", label: "Book" },
     { href: "#contact", label: "Contact" },
   ];
 
@@ -165,35 +162,41 @@ export function LandingClient({
   const waHref = `https://wa.me/${settings.whatsapp.replace(/\D/g, "")}`;
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100">
-      {/* Sticky Header */}
-      <header className="sticky top-0 z-40 border-b border-zinc-800/80 bg-zinc-950/90 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4">
-          <a href="#" className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-orange-500 text-white">
-              <Bike className="h-5 w-5" />
+    <div className="min-h-screen bg-[#050507] text-zinc-100 antialiased">
+      {/* Minimal Glass Sticky Header */}
+      <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#050507]/80 backdrop-blur-xl">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+          <a href="#" className="flex items-center gap-2.5 group">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-500 text-white shadow-lg shadow-orange-500/20 transition-transform group-hover:scale-105">
+              <Bike className="h-4 w-4" />
             </div>
-            <span className="font-bold text-base sm:text-lg text-white">
+            <span className="font-semibold tracking-tight text-sm sm:text-base text-white">
               {settings.name}
             </span>
           </a>
 
-          <nav className="hidden md:flex items-center gap-5 text-sm text-zinc-300">
+          <nav className="hidden md:flex items-center gap-7 text-[13px] font-medium text-zinc-400">
             {navLinks.map((l) => (
-              <a key={l.href} href={l.href} className="hover:text-orange-400 transition-colors">
+              <a
+                key={l.href}
+                href={l.href}
+                className="hover:text-white transition-colors"
+              >
                 {l.label}
               </a>
             ))}
-            <a href="#book">
-              <Button size="sm">Book Service</Button>
-            </a>
+          </nav>
+
+          <div className="hidden md:flex items-center gap-2.5">
             {currentUser ? (
-              <div className="flex items-center gap-2 pl-2 border-l border-zinc-800">
-                <Link
-                  href={currentUser.role === "CUSTOMER" ? "/portal" : "/admin"}
-                >
-                  <Button size="sm" variant="outline" className="gap-1.5">
-                    <LayoutDashboard className="h-4 w-4 text-orange-400" />
+              <>
+                <Link href={currentUser.role === "CUSTOMER" ? "/portal" : "/admin"}>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    className="h-9 rounded-full border-white/10 bg-white/[0.04] px-4 text-xs hover:bg-white/[0.08]"
+                  >
+                    <LayoutDashboard className="h-3.5 w-3.5 text-orange-400" />
                     {currentUser.role === "CUSTOMER"
                       ? "My Portal"
                       : `Dashboard (${currentUser.role})`}
@@ -202,6 +205,7 @@ export function LandingClient({
                 <Button
                   size="sm"
                   variant="ghost"
+                  className="h-9 w-9 rounded-full p-0 text-zinc-400 hover:text-white"
                   title="Sign Out"
                   onClick={async () => {
                     await signOut();
@@ -211,20 +215,29 @@ export function LandingClient({
                 >
                   <LogOut className="h-4 w-4" />
                 </Button>
-              </div>
+              </>
             ) : (
               <Link href="/login">
-                <Button size="sm" variant="outline" className="gap-1.5">
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  className="h-9 rounded-full px-3.5 text-xs text-zinc-300 hover:text-white"
+                >
                   <UserCircle className="h-4 w-4 text-orange-400" />
                   Account
                 </Button>
               </Link>
             )}
-          </nav>
+            <a href="#book">
+              <Button size="sm" className="h-9 rounded-full px-4 text-xs font-semibold shadow-lg shadow-orange-500/20">
+                Book Service
+              </Button>
+            </a>
+          </div>
 
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            className="md:hidden rounded-lg border border-zinc-800 p-2 text-zinc-200"
+            className="md:hidden rounded-lg border border-white/10 bg-white/[0.04] p-2 text-zinc-200"
             aria-label="Toggle Menu"
           >
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -232,34 +245,34 @@ export function LandingClient({
         </div>
 
         {menuOpen && (
-          <div className="md:hidden border-t border-zinc-800 bg-zinc-900 px-4 py-4 space-y-2">
+          <div className="md:hidden border-t border-white/[0.06] bg-zinc-950/95 px-4 py-4 space-y-1.5 backdrop-blur-xl">
             {navLinks.map((l) => (
               <a
                 key={l.href}
                 href={l.href}
                 onClick={() => setMenuOpen(false)}
-                className="block rounded-lg px-3 py-2 text-sm font-medium text-zinc-200 hover:bg-zinc-800"
+                className="block rounded-lg px-3 py-2.5 text-sm font-medium text-zinc-300 hover:bg-white/[0.05] hover:text-white"
               >
                 {l.label}
               </a>
             ))}
-            <div className="pt-2 flex gap-2">
+            <div className="pt-3 flex gap-2">
               <a href={telHref} className="flex-1">
-                <Button variant="outline" className="w-full gap-1.5">
+                <Button variant="outline" className="w-full rounded-full border-white/10 gap-1.5">
                   <Phone className="h-4 w-4" /> Call
                 </Button>
               </a>
               <a href="#book" onClick={() => setMenuOpen(false)} className="flex-1">
-                <Button className="w-full">Book Service</Button>
+                <Button className="w-full rounded-full">Book Service</Button>
               </a>
             </div>
-            <div className="pt-1">
+            <div className="pt-1.5">
               {currentUser ? (
                 <Link
                   href={currentUser.role === "CUSTOMER" ? "/portal" : "/admin"}
                   onClick={() => setMenuOpen(false)}
                 >
-                  <Button variant="secondary" className="w-full gap-2">
+                  <Button variant="secondary" className="w-full rounded-full gap-2">
                     <LayoutDashboard className="h-4 w-4 text-orange-400" />
                     {currentUser.role === "CUSTOMER"
                       ? "My Portal"
@@ -268,7 +281,7 @@ export function LandingClient({
                 </Link>
               ) : (
                 <Link href="/login" onClick={() => setMenuOpen(false)}>
-                  <Button variant="secondary" className="w-full gap-2">
+                  <Button variant="secondary" className="w-full rounded-full gap-2">
                     <UserCircle className="h-4 w-4 text-orange-400" />
                     Account / Sign In
                   </Button>
@@ -279,32 +292,52 @@ export function LandingClient({
         )}
       </header>
 
-      {/* Hero */}
-      <section className="relative overflow-hidden border-b border-zinc-900 bg-gradient-to-b from-zinc-900/60 to-zinc-950 py-16 sm:py-24 px-4">
-        <div className="mx-auto max-w-5xl text-center space-y-6">
-          <Badge className="px-3 py-1 text-xs">
-            {settings.openingHours}
-          </Badge>
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white">
+      {/* Editorial Hero */}
+      <section className="relative overflow-hidden pt-20 pb-20 sm:pt-28 sm:pb-28 px-4 sm:px-6">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[500px] bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(249,115,22,0.14),transparent)]"
+        />
+        <div className="relative mx-auto max-w-4xl text-center space-y-7">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-xs text-zinc-300">
+            <span className="h-1.5 w-1.5 rounded-full bg-orange-500 animate-pulse" />
+            <span>{settings.openingHours}</span>
+          </div>
+
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.05]">
             {settings.tagline}
           </h1>
-          <p className="mx-auto max-w-2xl text-base sm:text-lg text-zinc-400">
+
+          <p className="mx-auto max-w-2xl text-base sm:text-lg text-zinc-400 leading-relaxed">
             {settings.aboutText}
           </p>
+
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
             <a href="#book" className="w-full sm:w-auto">
-              <Button size="lg" className="w-full sm:w-auto text-base px-8">
+              <Button
+                size="lg"
+                className="w-full sm:w-auto rounded-full px-8 h-12 text-sm font-semibold shadow-xl shadow-orange-500/20"
+              >
                 Book Service Now
+                <ArrowUpRight className="h-4 w-4" />
               </Button>
             </a>
             <a href={telHref} className="w-full sm:w-auto">
-              <Button size="lg" variant="outline" className="w-full sm:w-auto gap-2">
+              <Button
+                size="lg"
+                variant="outline"
+                className="w-full sm:w-auto rounded-full h-12 px-6 border-white/10 bg-white/[0.03] hover:bg-white/[0.07] text-sm gap-2"
+              >
                 <Phone className="h-4 w-4 text-orange-400" />
-                Call {settings.phone}
+                {settings.phone}
               </Button>
             </a>
             <a href={waHref} target="_blank" rel="noreferrer" className="w-full sm:w-auto">
-              <Button size="lg" variant="secondary" className="w-full sm:w-auto gap-2">
+              <Button
+                size="lg"
+                variant="ghost"
+                className="w-full sm:w-auto rounded-full h-12 px-6 text-sm text-zinc-300 hover:text-white gap-2"
+              >
                 <MessageCircle className="h-4 w-4 text-emerald-400" />
                 WhatsApp
               </Button>
@@ -313,18 +346,9 @@ export function LandingClient({
         </div>
       </section>
 
-      {/* About & Why Choose Us */}
-      <section id="about" className="mx-auto max-w-7xl px-4 py-16 space-y-10">
-        <div className="text-center max-w-2xl mx-auto space-y-2">
-          <h2 className="text-2xl sm:text-3xl font-bold text-white">
-            Why Riders Trust {settings.name}
-          </h2>
-          <p className="text-zinc-400 text-sm sm:text-base">
-            Transparent pricing, genuine parts, and certified motorcycle mechanics.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {/* Minimal Value Strip */}
+      <section id="about" className="border-y border-white/[0.06] bg-white/[0.015]">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {[
             {
               icon: ShieldCheck,
@@ -333,146 +357,203 @@ export function LandingClient({
             },
             {
               icon: Wrench,
-              title: "Expert Mechanics",
+              title: "Certified Mechanics",
               desc: "Trained on commuter, sports, and EFI motorcycles.",
             },
             {
               icon: Clock,
-              title: "On-Time Delivery",
-              desc: "Same-day periodic servicing with status tracking.",
+              title: "Same-Day Turnaround",
+              desc: "Scheduled bay slots with live job status tracking.",
             },
             {
               icon: CheckCircle2,
-              title: "Transparent Bills",
-              desc: "Printed invoice for every part and labour charge.",
+              title: "Transparent Invoices",
+              desc: "Itemized digital & printed bills for every job.",
             },
           ].map((item) => {
             const Icon = item.icon;
             return (
-              <Card key={item.title}>
-                <CardContent className="p-5 space-y-2">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-orange-500/15 text-orange-400">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <h3 className="font-semibold text-white">{item.title}</h3>
-                  <p className="text-sm text-zinc-400">{item.desc}</p>
-                </CardContent>
-              </Card>
+              <div key={item.title} className="space-y-2.5">
+                <Icon className="h-5 w-5 text-orange-400" />
+                <h3 className="font-semibold text-white text-sm tracking-tight">
+                  {item.title}
+                </h3>
+                <p className="text-xs text-zinc-400 leading-relaxed">{item.desc}</p>
+              </div>
             );
           })}
         </div>
       </section>
 
       {/* Services */}
-      <section id="services" className="border-y border-zinc-900 bg-zinc-900/30 py-16 px-4">
-        <div className="mx-auto max-w-7xl space-y-8">
-          <div className="text-center space-y-2">
-            <h2 className="text-2xl sm:text-3xl font-bold text-white">Our Services</h2>
-            <p className="text-zinc-400 text-sm">Starting prices for standard bikes</p>
+      <section id="services" className="mx-auto max-w-6xl px-4 sm:px-6 py-20 space-y-10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="space-y-1.5">
+            <p className="text-xs font-semibold uppercase tracking-widest text-orange-400">
+              Workshop Services
+            </p>
+            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white">
+              Precision Care for Every Bike
+            </h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {services.map((s) => (
-              <Card key={s.id}>
-                <CardContent className="p-5 flex items-start justify-between gap-4">
-                  <div className="space-y-1">
-                    <h3 className="font-bold text-white text-lg">{s.title}</h3>
-                    <p className="text-sm text-zinc-400">{s.description}</p>
+          <p className="text-xs text-zinc-500">Starting prices for standard motorcycles</p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {services.map((s) => (
+            <div
+              key={s.id}
+              className="group rounded-2xl border border-white/[0.07] bg-zinc-900/40 p-6 transition-all duration-300 hover:border-orange-500/40 hover:bg-zinc-900/70"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div className="space-y-2">
+                  <h3 className="font-semibold text-white text-lg tracking-tight group-hover:text-orange-400 transition-colors">
+                    {s.title}
+                  </h3>
+                  <p className="text-sm text-zinc-400 leading-relaxed">
+                    {s.description}
+                  </p>
+                </div>
+                <div className="text-right shrink-0 pl-2">
+                  <span className="text-[10px] uppercase tracking-wider text-zinc-500 block">
+                    From
+                  </span>
+                  <span className="text-lg font-bold text-white tabular-nums">
+                    {formatBdt(s.startingPricePaisa)}
+                  </span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Parts Catalog */}
+      <section id="parts" className="border-t border-white/[0.06] bg-white/[0.01] py-20 px-4 sm:px-6">
+        <div className="mx-auto max-w-6xl space-y-8">
+          <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+            <div className="space-y-1.5">
+              <p className="text-xs font-semibold uppercase tracking-widest text-orange-400">
+                Genuine Store
+              </p>
+              <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white">
+                Spare Parts &amp; Lubricants
+              </h2>
+            </div>
+            <div className="relative w-full md:w-72">
+              <Search className="absolute left-3.5 top-3 h-4 w-4 text-zinc-500" />
+              <Input
+                placeholder="Search part or bike model..."
+                value={partSearch}
+                onChange={(e) => setPartSearch(e.target.value)}
+                className="pl-10 rounded-full border-white/10 bg-zinc-900/60 h-10 text-sm"
+              />
+            </div>
+          </div>
+
+          {/* Pill Category Filter */}
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => setPartCat("ALL")}
+              className={`rounded-full px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                partCat === "ALL"
+                  ? "bg-white text-zinc-950"
+                  : "border border-white/10 bg-white/[0.03] text-zinc-400 hover:text-white"
+              }`}
+            >
+              All
+            </button>
+            {categories.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                onClick={() => setPartCat(c.id)}
+                className={`rounded-full px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                  partCat === c.id
+                    ? "bg-white text-zinc-950"
+                    : "border border-white/10 bg-white/[0.03] text-zinc-400 hover:text-white"
+                }`}
+              >
+                {c.name}
+              </button>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {filteredParts.map((p) => (
+              <div
+                key={p.id}
+                className="rounded-2xl border border-white/[0.07] bg-zinc-900/40 p-5 flex flex-col justify-between gap-4 hover:border-white/20 transition-colors"
+              >
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2 text-[11px]">
+                    <span className="text-zinc-500 font-medium">
+                      {p.categoryName} {p.brand ? `• ${p.brand}` : ""}
+                    </span>
+                    <span
+                      className={`inline-flex items-center gap-1.5 font-medium ${
+                        p.inStock ? "text-emerald-400" : "text-red-400"
+                      }`}
+                    >
+                      <span
+                        className={`h-1.5 w-1.5 rounded-full ${
+                          p.inStock ? "bg-emerald-400" : "bg-red-400"
+                        }`}
+                      />
+                      {p.inStock ? "In Stock" : "Out of Stock"}
+                    </span>
                   </div>
-                  <div className="text-right shrink-0">
-                    <p className="text-[11px] text-zinc-500 uppercase">Starts at</p>
-                    <p className="text-lg font-bold text-orange-400">
-                      {formatBdt(s.startingPricePaisa)}
+                  <h3 className="font-semibold text-white text-base leading-snug">
+                    {p.name}
+                  </h3>
+                  {p.compatibleModels.length > 0 && (
+                    <p className="text-xs text-zinc-500 line-clamp-1">
+                      Fits: {p.compatibleModels.join(", ")}
                     </p>
-                  </div>
-                </CardContent>
-              </Card>
+                  )}
+                </div>
+
+                <div className="pt-3 border-t border-white/[0.06] flex items-center justify-between">
+                  <span className="text-lg font-bold text-white tabular-nums">
+                    {formatBdt(p.sellingPricePaisa)}
+                  </span>
+                  <a href={waHref} target="_blank" rel="noreferrer">
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      className="rounded-full text-xs text-orange-400 hover:text-orange-300 hover:bg-orange-500/10"
+                    >
+                      Inquire
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </Button>
+                  </a>
+                </div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Parts Catalog (Availability Only) */}
-      <section id="parts" className="mx-auto max-w-7xl px-4 py-16 space-y-8">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white">
-              Spare Parts &amp; Oils
-            </h2>
-            <p className="text-sm text-zinc-400">
-              Live availability from our store. Call or visit to purchase.
-            </p>
-          </div>
-          <div className="flex flex-col sm:flex-row gap-2.5">
-            <div className="relative">
-              <Search className="absolute left-3 top-3 h-4 w-4 text-zinc-500" />
-              <Input
-                placeholder="Search part or bike model..."
-                value={partSearch}
-                onChange={(e) => setPartSearch(e.target.value)}
-                className="pl-9 sm:w-64"
-              />
-            </div>
-            <Select
-              value={partCat}
-              onChange={(e) => setPartCat(e.target.value)}
-              className="sm:w-48"
-            >
-              <option value="ALL">All Categories</option>
-              {categories.map((c) => (
-                <option key={c.id} value={c.id}>{c.name}</option>
-              ))}
-            </Select>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {filteredParts.map((p) => (
-            <Card key={p.id}>
-              <CardContent className="p-4 flex flex-col justify-between h-full gap-3">
-                <div className="space-y-1">
-                  <div className="flex items-start justify-between gap-2">
-                    <h3 className="font-semibold text-white">{p.name}</h3>
-                    <Badge variant={p.inStock ? "success" : "destructive"}>
-                      {p.inStock ? "Available" : "Out of Stock"}
-                    </Badge>
-                  </div>
-                  <p className="text-xs text-zinc-400">
-                    {p.categoryName} {p.brand ? `• ${p.brand}` : ""}
-                  </p>
-                  {p.compatibleModels.length > 0 && (
-                    <p className="text-xs text-zinc-500">
-                      Fits: {p.compatibleModels.join(", ")}
-                    </p>
-                  )}
-                </div>
-                <div className="pt-2 border-t border-zinc-800 flex items-center justify-between">
-                  <span className="text-lg font-bold text-orange-400">
-                    {formatBdt(p.sellingPricePaisa)}
-                  </span>
-                  <a href={waHref} target="_blank" rel="noreferrer">
-                    <Button size="sm" variant="outline">
-                      Inquire
-                    </Button>
-                  </a>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      </section>
-
-      {/* Photo Gallery (when items exist) */}
+      {/* Gallery */}
       {gallery.length > 0 && (
-        <section className="border-t border-zinc-900 py-16 px-4">
-          <div className="mx-auto max-w-7xl space-y-6">
-            <h2 className="text-2xl sm:text-3xl font-bold text-white text-center">
-              Workshop Gallery
+        <section className="border-t border-white/[0.06] py-20 px-4 sm:px-6">
+          <div className="mx-auto max-w-6xl space-y-8">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+              Inside the Workshop
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
               {gallery.map((g) => (
-                <div key={g.id} className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900">
-                  <img src={g.imageUrl} alt={g.title} className="h-48 w-full object-cover" />
-                  <p className="p-2.5 text-xs text-zinc-300">{g.title}</p>
+                <div
+                  key={g.id}
+                  className="overflow-hidden rounded-2xl border border-white/[0.07] bg-zinc-900/40"
+                >
+                  <img
+                    src={g.imageUrl}
+                    alt={g.title}
+                    className="h-48 w-full object-cover transition-transform duration-500 hover:scale-105"
+                  />
+                  <p className="p-3 text-xs text-zinc-300">{g.title}</p>
                 </div>
               ))}
             </div>
@@ -480,29 +561,40 @@ export function LandingClient({
         </section>
       )}
 
-      {/* Customer Reviews */}
+      {/* Reviews */}
       {reviews.length > 0 && (
-        <section id="reviews" className="border-y border-zinc-900 bg-zinc-900/30 py-16 px-4">
-          <div className="mx-auto max-w-7xl space-y-8">
-            <h2 className="text-2xl sm:text-3xl font-bold text-white text-center">
-              What Riders Say
-            </h2>
+        <section id="reviews" className="border-t border-white/[0.06] py-20 px-4 sm:px-6">
+          <div className="mx-auto max-w-6xl space-y-10">
+            <div className="space-y-1.5">
+              <p className="text-xs font-semibold uppercase tracking-widest text-orange-400">
+                Rider Feedback
+              </p>
+              <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white">
+                Trusted by Daily Riders
+              </h2>
+            </div>
+
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {reviews.map((r) => (
-                <Card key={r.id}>
-                  <CardContent className="p-5 space-y-3">
-                    <div className="flex gap-1 text-amber-400">
+                <div
+                  key={r.id}
+                  className="rounded-2xl border border-white/[0.07] bg-zinc-900/40 p-6 flex flex-col justify-between gap-4"
+                >
+                  <div className="space-y-3">
+                    <div className="flex gap-1 text-orange-400">
                       {Array.from({ length: r.rating }).map((_, i) => (
-                        <Star key={i} className="h-4 w-4 fill-current" />
+                        <Star key={i} className="h-3.5 w-3.5 fill-current" />
                       ))}
                     </div>
-                    <p className="text-sm text-zinc-300">&ldquo;{r.comment}&rdquo;</p>
-                    <div className="text-xs text-zinc-400">
-                      <span className="font-semibold text-white">{r.customerName}</span>
-                      {r.bikeModel ? ` • ${r.bikeModel}` : ""}
-                    </div>
-                  </CardContent>
-                </Card>
+                    <p className="text-sm text-zinc-300 leading-relaxed">
+                      &ldquo;{r.comment}&rdquo;
+                    </p>
+                  </div>
+                  <div className="text-xs text-zinc-500 pt-3 border-t border-white/[0.06]">
+                    <span className="font-semibold text-white">{r.customerName}</span>
+                    {r.bikeModel ? ` • ${r.bikeModel}` : ""}
+                  </div>
+                </div>
               ))}
             </div>
           </div>
@@ -511,209 +603,237 @@ export function LandingClient({
 
       {/* FAQ */}
       {faqs.length > 0 && (
-        <section id="faq" className="mx-auto max-w-3xl px-4 py-16 space-y-6">
-          <h2 className="text-2xl sm:text-3xl font-bold text-white text-center">
-            Frequently Asked Questions
-          </h2>
-          <div className="space-y-2.5">
-            {faqs.map((f) => {
-              const open = openFaq === f.id;
-              return (
-                <div
-                  key={f.id}
-                  className="rounded-xl border border-zinc-800 bg-zinc-900/70 overflow-hidden"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaq(open ? null : f.id)}
-                    className="w-full flex items-center justify-between p-4 text-left font-medium text-white cursor-pointer"
-                  >
-                    <span>{f.question}</span>
-                    <ChevronDown
-                      className={`h-4 w-4 text-zinc-400 transition-transform ${
-                        open ? "rotate-180" : ""
-                      }`}
-                    />
-                  </button>
-                  {open && (
-                    <div className="px-4 pb-4 text-sm text-zinc-400">{f.answer}</div>
-                  )}
-                </div>
-              );
-            })}
+        <section id="faq" className="border-t border-white/[0.06] py-20 px-4 sm:px-6">
+          <div className="mx-auto max-w-3xl space-y-8">
+            <div className="text-center space-y-1.5">
+              <p className="text-xs font-semibold uppercase tracking-widest text-orange-400">
+                FAQ
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+                Common Questions
+              </h2>
+            </div>
+            <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
+              {faqs.map((f) => {
+                const open = openFaq === f.id;
+                return (
+                  <div key={f.id}>
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(open ? null : f.id)}
+                      className="w-full flex items-center justify-between py-5 text-left font-medium text-white text-sm sm:text-base cursor-pointer hover:text-orange-400 transition-colors"
+                    >
+                      <span>{f.question}</span>
+                      <ChevronDown
+                        className={`h-4 w-4 text-zinc-500 shrink-0 transition-transform duration-200 ${
+                          open ? "rotate-180 text-orange-400" : ""
+                        }`}
+                      />
+                    </button>
+                    {open && (
+                      <div className="pb-5 text-sm text-zinc-400 leading-relaxed">
+                        {f.answer}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </section>
       )}
 
-      {/* Service Booking Form */}
-      <section id="book" className="border-t border-zinc-900 bg-zinc-900/40 py-16 px-4">
-        <div className="mx-auto max-w-xl">
-          <Card>
-            <CardContent className="p-6 space-y-4">
-              <div className="text-center space-y-1">
-                <h2 className="text-2xl font-bold text-white">Book a Service</h2>
-                <p className="text-sm text-zinc-400">
-                  Reserve your slot online and skip the waiting queue
+      {/* Booking & Contact Split Section */}
+      <section id="book" className="border-t border-white/[0.06] bg-white/[0.015] py-20 px-4 sm:px-6">
+        <div className="mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          {/* Booking Form */}
+          <div className="lg:col-span-7 rounded-2xl border border-white/[0.08] bg-zinc-900/50 p-6 sm:p-8 backdrop-blur">
+            <div className="space-y-1.5 mb-6">
+              <p className="text-xs font-semibold uppercase tracking-widest text-orange-400">
+                Online Reservation
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+                Book Your Service Slot
+              </h2>
+              <p className="text-sm text-zinc-400">
+                Skip the queue. Tell us your bike model and preferred date.
+              </p>
+            </div>
+
+            {submitted ? (
+              <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-6 text-center space-y-3">
+                <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-400" />
+                <p className="font-semibold text-white">Booking Request Received!</p>
+                <p className="text-sm text-zinc-300">
+                  Our team will call you shortly to confirm your slot.
                 </p>
+                <Button
+                  variant="outline"
+                  className="rounded-full border-white/10"
+                  onClick={() => setSubmitted(false)}
+                >
+                  Book Another Bike
+                </Button>
               </div>
+            ) : (
+              <form onSubmit={handleBookingSubmit} className="space-y-4">
+                <input
+                  type="text"
+                  name="website"
+                  value={bWebsite}
+                  onChange={(e) => setBWebsite(e.target.value)}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  className="hidden"
+                  aria-hidden="true"
+                />
 
-              {submitted ? (
-                <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-6 text-center space-y-3">
-                  <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-400" />
-                  <p className="font-semibold text-white">Booking Request Received!</p>
-                  <p className="text-sm text-zinc-300">
-                    Our team will call you shortly to confirm your slot.
-                  </p>
-                  <Button variant="outline" onClick={() => setSubmitted(false)}>
-                    Book Another Bike
-                  </Button>
-                </div>
-              ) : (
-                <form onSubmit={handleBookingSubmit} className="space-y-3.5">
-                  {/* Honeypot field hidden from real users */}
-                  <input
-                    type="text"
-                    name="website"
-                    value={bWebsite}
-                    onChange={(e) => setBWebsite(e.target.value)}
-                    tabIndex={-1}
-                    autoComplete="off"
-                    className="hidden"
-                    aria-hidden="true"
-                  />
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div className="space-y-1">
-                      <Label>Your Name *</Label>
-                      <Input
-                        value={bName}
-                        onChange={(e) => setBName(e.target.value)}
-                        required
-                        placeholder="e.g. Arif Rahman"
-                      />
-                    </div>
-                    <div className="space-y-1">
-                      <Label>Phone / WhatsApp *</Label>
-                      <Input
-                        value={bPhone}
-                        onChange={(e) => setBPhone(e.target.value)}
-                        required
-                        placeholder="01711-000000"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div className="space-y-1">
-                      <Label>Bike Model *</Label>
-                      <Input
-                        value={bModel}
-                        onChange={(e) => setBModel(e.target.value)}
-                        required
-                        placeholder="e.g. Yamaha R15 V4"
-                      />
-                    </div>
-                    <div className="space-y-1">
-                      <Label>Preferred Date *</Label>
-                      <Input
-                        type="date"
-                        min={todayStr}
-                        value={bDate}
-                        onChange={(e) => setBDate(e.target.value)}
-                        required
-                      />
-                    </div>
-                  </div>
-
-                  <div className="space-y-1">
-                    <Label>Problem / Service Needed *</Label>
-                    <Textarea
-                      value={bProblem}
-                      onChange={(e) => setBProblem(e.target.value)}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-1.5">
+                    <Label className="text-xs text-zinc-300">Your Name *</Label>
+                    <Input
+                      value={bName}
+                      onChange={(e) => setBName(e.target.value)}
                       required
-                      placeholder="e.g. Master service + engine oil change + front brake noise"
+                      placeholder="Arif Rahman"
+                      className="bg-zinc-950/70 border-white/10"
                     />
                   </div>
+                  <div className="space-y-1.5">
+                    <Label className="text-xs text-zinc-300">Phone / WhatsApp *</Label>
+                    <Input
+                      value={bPhone}
+                      onChange={(e) => setBPhone(e.target.value)}
+                      required
+                      placeholder="01711-000000"
+                      className="bg-zinc-950/70 border-white/10"
+                    />
+                  </div>
+                </div>
 
-                  <Button type="submit" size="lg" className="w-full" disabled={submitting}>
-                    {submitting ? "Submitting..." : "Submit Booking Request"}
-                  </Button>
-                </form>
-              )}
-            </CardContent>
-          </Card>
-        </div>
-      </section>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-1.5">
+                    <Label className="text-xs text-zinc-300">Bike Model *</Label>
+                    <Input
+                      value={bModel}
+                      onChange={(e) => setBModel(e.target.value)}
+                      required
+                      placeholder="Yamaha R15 V4"
+                      className="bg-zinc-950/70 border-white/10"
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label className="text-xs text-zinc-300">Preferred Date *</Label>
+                    <Input
+                      type="date"
+                      min={todayStr}
+                      value={bDate}
+                      onChange={(e) => setBDate(e.target.value)}
+                      required
+                      className="bg-zinc-950/70 border-white/10"
+                    />
+                  </div>
+                </div>
 
-      {/* Contact & Map */}
-      <section id="contact" className="mx-auto max-w-7xl px-4 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-          <div className="space-y-4">
-            <h2 className="text-2xl sm:text-3xl font-bold text-white">Visit Our Garage</h2>
-            <div className="space-y-3 text-sm text-zinc-300">
-              <p className="flex items-start gap-2.5">
-                <MapPin className="h-5 w-5 text-orange-400 shrink-0" />
-                <span>{settings.address}</span>
-              </p>
-              <p className="flex items-center gap-2.5">
-                <Clock className="h-5 w-5 text-orange-400 shrink-0" />
-                <span>{settings.openingHours}</span>
-              </p>
-              <p className="flex items-center gap-2.5">
-                <Phone className="h-5 w-5 text-orange-400 shrink-0" />
-                <a href={telHref} className="hover:text-orange-400 font-medium">
-                  {settings.phone}
-                </a>
-              </p>
-            </div>
-            <div className="flex gap-3 pt-2">
-              <a href={telHref}>
-                <Button variant="outline" className="gap-2">
-                  <Phone className="h-4 w-4" /> Call Now
+                <div className="space-y-1.5">
+                  <Label className="text-xs text-zinc-300">Problem / Service Needed *</Label>
+                  <Textarea
+                    value={bProblem}
+                    onChange={(e) => setBProblem(e.target.value)}
+                    required
+                    placeholder="Master service + engine oil change + brake check"
+                    className="bg-zinc-950/70 border-white/10"
+                  />
+                </div>
+
+                <Button
+                  type="submit"
+                  size="lg"
+                  className="w-full rounded-full h-12 font-semibold shadow-lg shadow-orange-500/20"
+                  disabled={submitting}
+                >
+                  {submitting ? "Submitting..." : "Confirm Booking Request"}
                 </Button>
-              </a>
-              <a href={waHref} target="_blank" rel="noreferrer">
-                <Button className="gap-2">
-                  <MessageCircle className="h-4 w-4" /> Chat on WhatsApp
-                </Button>
-              </a>
-            </div>
-          </div>
-
-          <div className="rounded-xl border border-zinc-800 bg-zinc-900 overflow-hidden h-64 flex items-center justify-center text-sm text-zinc-500">
-            {settings.mapEmbedUrl ? (
-              <iframe
-                src={settings.mapEmbedUrl}
-                className="w-full h-full border-0"
-                loading="lazy"
-                title="Garage Location Map"
-              />
-            ) : (
-              <div className="text-center p-6 space-y-1">
-                <MapPin className="mx-auto h-8 w-8 text-orange-400" />
-                <p className="text-zinc-300 font-medium">{settings.address}</p>
-                <p className="text-xs text-zinc-500">
-                  Add Google Maps embed URL in Admin → Settings
-                </p>
-              </div>
+              </form>
             )}
           </div>
+
+          {/* Contact & Map */}
+          <div id="contact" className="lg:col-span-5 space-y-6">
+            <div className="rounded-2xl border border-white/[0.08] bg-zinc-900/40 p-6 space-y-5">
+              <h3 className="text-xl font-bold text-white tracking-tight">
+                Visit the Workshop
+              </h3>
+              <div className="space-y-3.5 text-sm text-zinc-300">
+                <p className="flex items-start gap-3">
+                  <MapPin className="h-4 w-4 text-orange-400 shrink-0 mt-0.5" />
+                  <span>{settings.address}</span>
+                </p>
+                <p className="flex items-center gap-3">
+                  <Clock className="h-4 w-4 text-orange-400 shrink-0" />
+                  <span>{settings.openingHours}</span>
+                </p>
+                <p className="flex items-center gap-3">
+                  <Phone className="h-4 w-4 text-orange-400 shrink-0" />
+                  <a href={telHref} className="hover:text-orange-400 font-medium">
+                    {settings.phone}
+                  </a>
+                </p>
+              </div>
+              <div className="flex gap-2.5 pt-1">
+                <a href={telHref} className="flex-1">
+                  <Button variant="outline" className="w-full rounded-full border-white/10 gap-2 text-xs">
+                    <Phone className="h-3.5 w-3.5" /> Call Now
+                  </Button>
+                </a>
+                <a href={waHref} target="_blank" rel="noreferrer" className="flex-1">
+                  <Button className="w-full rounded-full gap-2 text-xs">
+                    <MessageCircle className="h-3.5 w-3.5" /> WhatsApp
+                  </Button>
+                </a>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-white/[0.08] bg-zinc-900/40 overflow-hidden h-56 flex items-center justify-center text-sm text-zinc-500">
+              {settings.mapEmbedUrl ? (
+                <iframe
+                  src={settings.mapEmbedUrl}
+                  className="w-full h-full border-0"
+                  loading="lazy"
+                  title="Garage Location Map"
+                />
+              ) : (
+                <div className="text-center p-6 space-y-1.5">
+                  <MapPin className="mx-auto h-6 w-6 text-orange-400" />
+                  <p className="text-zinc-300 text-xs font-medium">{settings.address}</p>
+                  <p className="text-[11px] text-zinc-500">
+                    Add Google Maps embed URL in Admin → Settings
+                  </p>
+                </div>
+              )}
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-zinc-800 py-8 px-4 text-center text-xs text-zinc-500">
-        <div className="mx-auto max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-3">
+      {/* Minimal Footer */}
+      <footer className="border-t border-white/[0.06] py-8 px-4 sm:px-6 text-xs text-zinc-500">
+        <div className="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-3">
           <p>
-            © {new Date().getFullYear()} {settings.name}. All rights reserved.
+            © {new Date().getFullYear()} {settings.name}. Crafted for riders.
           </p>
-          <Link
-            href="/login"
-            className="inline-flex items-center gap-1 text-zinc-500 hover:text-zinc-300"
-          >
-            <Lock className="h-3.5 w-3.5" />
-            Staff Login
-          </Link>
+          <div className="flex items-center gap-4">
+            <Link href="/portal" className="hover:text-zinc-300">
+              Customer Portal
+            </Link>
+            <Link
+              href="/login"
+              className="inline-flex items-center gap-1 hover:text-zinc-300"
+            >
+              <Lock className="h-3 w-3" />
+              Staff Login
+            </Link>
+          </div>
         </div>
       </footer>
     </div>
