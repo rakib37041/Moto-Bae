@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Noto_Sans_Bengali } from "next/font/google";
 import { Toaster } from "sonner";
+import { LanguageProvider } from "@/lib/i18n";
 import "./globals.css";
 
 const inter = Inter({
@@ -38,7 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${notoBengali.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white text-zinc-950 font-sans selection:bg-zinc-900/10 selection:text-zinc-950">
-        {children}
+        <LanguageProvider>{children}</LanguageProvider>
         <Toaster position="top-right" richColors theme="light" />
       </body>
     </html>

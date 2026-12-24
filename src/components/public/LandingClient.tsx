@@ -25,6 +25,8 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { signOut } from "@/lib/auth-client";
+import { useLang } from "@/lib/i18n";
+import { LangToggle } from "@/components/shared/LangToggle";
 import { formatBdt } from "@/lib/money";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -87,6 +89,7 @@ export function LandingClient({
   todayStr: string;
 }) {
   const router = useRouter();
+  const { t } = useLang();
   const [menuOpen, setMenuOpen] = useState(false);
   const [partSearch, setPartSearch] = useState("");
   const [partCat, setPartCat] = useState("ALL");
@@ -150,12 +153,12 @@ export function LandingClient({
   }
 
   const navLinks = [
-    { href: "#about", label: "Studio" },
-    { href: "#services", label: "Services" },
-    { href: "#parts", label: "Parts" },
-    { href: "#reviews", label: "Reviews" },
-    { href: "#faq", label: "FAQ" },
-    { href: "#contact", label: "Contact" },
+    { href: "#about", label: t("Studio", "স্টুডিও") },
+    { href: "#services", label: t("Services", "সার্ভিস") },
+    { href: "#parts", label: t("Parts", "পার্টস") },
+    { href: "#reviews", label: t("Reviews", "রিভিউ") },
+    { href: "#faq", label: t("FAQ", "প্রশ্ন") },
+    { href: "#contact", label: t("Contact", "যোগাযোগ") },
   ];
 
   const telHref = `tel:${settings.phone.replace(/\s+/g, "")}`;
@@ -188,6 +191,7 @@ export function LandingClient({
           </nav>
 
           <div className="hidden md:flex items-center gap-2.5">
+            <LangToggle />
             {currentUser ? (
               <>
                 <Link href={currentUser.role === "CUSTOMER" ? "/portal" : "/admin"}>
@@ -198,8 +202,8 @@ export function LandingClient({
                   >
                     <LayoutDashboard className="h-3.5 w-3.5" />
                     {currentUser.role === "CUSTOMER"
-                      ? "My Portal"
-                      : `Dashboard (${currentUser.role})`}
+                      ? t("My Portal", "আমার পোর্টাল")
+                      : `${t("Dashboard", "ড্যাশবোর্ড")} (${currentUser.role})`}
                   </Button>
                 </Link>
                 <Button
@@ -224,7 +228,7 @@ export function LandingClient({
                   className="h-9 rounded-full px-3.5 text-xs text-zinc-700 hover:text-black hover:bg-zinc-100"
                 >
                   <UserCircle className="h-4 w-4" />
-                  Account
+                  {t("Account", "অ্যাকাউন্ট")}
                 </Button>
               </Link>
             )}
@@ -233,12 +237,13 @@ export function LandingClient({
                 size="sm"
                 className="h-9 rounded-full bg-orange-500 text-white hover:bg-orange-600 px-4 text-xs font-semibold shadow-sm shadow-orange-500/20"
               >
-                Book Service
+                {t("Book Service", "বুক করুন")}
               </Button>
             </a>
           </div>
 
           <div className="flex md:hidden items-center gap-1.5">
+            <LangToggle />
             <Link
               href={currentUser ? (currentUser.role === "CUSTOMER" ? "/portal" : "/admin") : "/login"}
               className="rounded-full border border-zinc-200 bg-zinc-50 p-2 text-zinc-800"
@@ -329,7 +334,7 @@ export function LandingClient({
                   size="lg"
                   className="w-full sm:w-auto rounded-full bg-orange-500 text-white hover:bg-orange-600 px-7 h-11 sm:h-12 text-sm font-semibold shadow-lg shadow-orange-500/20"
                 >
-                  Book Service Now
+                  {t("Book Service Now", "এখনই সার্ভিস বুক করুন")}
                   <ArrowUpRight className="h-4 w-4" />
                 </Button>
               </a>
@@ -341,7 +346,7 @@ export function LandingClient({
                     className="w-full sm:w-auto rounded-full h-11 sm:h-12 px-4 sm:px-5 border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-100 text-xs sm:text-sm gap-1.5"
                   >
                     <Phone className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                    Call
+                    {t("Call", "কল করুন")}
                   </Button>
                 </a>
                 <a href={waHref} target="_blank" rel="noreferrer" className="w-full sm:w-auto">
@@ -351,7 +356,7 @@ export function LandingClient({
                     className="w-full sm:w-auto rounded-full h-11 sm:h-12 px-4 sm:px-5 border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-100 text-xs sm:text-sm gap-1.5"
                   >
                     <MessageCircle className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                    WhatsApp
+                    {t("WhatsApp", "হোয়াটসঅ্যাপ")}
                   </Button>
                 </a>
               </div>
@@ -582,7 +587,7 @@ export function LandingClient({
                             p.inStock ? "bg-emerald-500" : "bg-zinc-300"
                           }`}
                         />
-                        {p.inStock ? "In Stock" : "Out of Stock"}
+                        {p.inStock ? t("In Stock", "স্টকে আছে") : t("Out of Stock", "স্টক শেষ")}
                       </span>
                     </div>
                     <h3 className="font-semibold text-zinc-950 text-base leading-snug">

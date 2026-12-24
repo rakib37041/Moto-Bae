@@ -26,29 +26,32 @@ import {
 import { toast } from "sonner";
 import { signOut } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
+import { useLang } from "@/lib/i18n";
+import { LangToggle } from "@/components/shared/LangToggle";
 import type { UserRole } from "@/generated/prisma/client";
 
 interface NavItem {
   href: string;
   label: string;
+  labelBn: string;
   icon: React.ComponentType<{ className?: string }>;
   roles: UserRole[];
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { href: "/admin", label: "Home", icon: Home, roles: ["OWNER", "MANAGER", "STAFF"] },
-  { href: "/admin/pos", label: "Parts POS", icon: ShoppingCart, roles: ["OWNER", "MANAGER", "STAFF"] },
-  { href: "/admin/jobs", label: "Service Jobs", icon: Wrench, roles: ["OWNER", "MANAGER", "STAFF"] },
-  { href: "/admin/daily-service", label: "Daily Service", icon: CalendarCheck, roles: ["OWNER", "MANAGER", "STAFF"] },
-  { href: "/admin/inventory", label: "Inventory", icon: Package, roles: ["OWNER", "MANAGER"] },
-  { href: "/admin/suppliers", label: "Suppliers", icon: Truck, roles: ["OWNER", "MANAGER"] },
-  { href: "/admin/customers", label: "Customers", icon: Users, roles: ["OWNER", "MANAGER", "STAFF"] },
-  { href: "/admin/expenses", label: "Expenses", icon: Receipt, roles: ["OWNER", "MANAGER"] },
-  { href: "/admin/staff", label: "Staff", icon: UserCog, roles: ["OWNER"] },
-  { href: "/admin/closing", label: "Daily Closing", icon: Calculator, roles: ["OWNER", "MANAGER"] },
-  { href: "/admin/reports", label: "Reports", icon: BarChart3, roles: ["OWNER"] },
-  { href: "/admin/comparison", label: "Comparison", icon: GitCompare, roles: ["OWNER"] },
-  { href: "/admin/settings", label: "Settings", icon: Settings, roles: ["OWNER"] },
+  { href: "/admin", label: "Home", labelBn: "হোম", icon: Home, roles: ["OWNER", "MANAGER", "STAFF"] },
+  { href: "/admin/pos", label: "Parts POS", labelBn: "পার্টস বিক্রি", icon: ShoppingCart, roles: ["OWNER", "MANAGER", "STAFF"] },
+  { href: "/admin/jobs", label: "Service Jobs", labelBn: "সার্ভিস জব", icon: Wrench, roles: ["OWNER", "MANAGER", "STAFF"] },
+  { href: "/admin/daily-service", label: "Daily Service", labelBn: "দৈনিক সার্ভিস", icon: CalendarCheck, roles: ["OWNER", "MANAGER", "STAFF"] },
+  { href: "/admin/inventory", label: "Inventory", labelBn: "ইনভেন্টরি", icon: Package, roles: ["OWNER", "MANAGER"] },
+  { href: "/admin/suppliers", label: "Suppliers", labelBn: "সাপ্লায়ার", icon: Truck, roles: ["OWNER", "MANAGER"] },
+  { href: "/admin/customers", label: "Customers", labelBn: "কাস্টমার", icon: Users, roles: ["OWNER", "MANAGER", "STAFF"] },
+  { href: "/admin/expenses", label: "Expenses", labelBn: "দৈনন্দিন খরচ", icon: Receipt, roles: ["OWNER", "MANAGER"] },
+  { href: "/admin/staff", label: "Staff", labelBn: "স্টাফ ও বেতন", icon: UserCog, roles: ["OWNER"] },
+  { href: "/admin/closing", label: "Daily Closing", labelBn: "দৈনিক ক্লোজিং", icon: Calculator, roles: ["OWNER", "MANAGER"] },
+  { href: "/admin/reports", label: "Reports", labelBn: "রিপোর্ট", icon: BarChart3, roles: ["OWNER"] },
+  { href: "/admin/comparison", label: "Comparison", labelBn: "তুলনা", icon: GitCompare, roles: ["OWNER"] },
+  { href: "/admin/settings", label: "Settings", labelBn: "সেটিংস", icon: Settings, roles: ["OWNER"] },
 ];
 
 export function AdminShell({
@@ -62,6 +65,7 @@ export function AdminShell({
 }) {
   const pathname = usePathname();
   const router = useRouter();
+  const { lang } = useLang();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const allowedItems = NAV_ITEMS.filter((item) => item.roles.includes(user.role));
@@ -107,20 +111,26 @@ export function AdminShell({
                 )}
               >
                 <Icon className="h-5 w-5 shrink-0" />
-                <span>{item.label}</span>
+                <span>{lang === "bn" ? item.labelBn : item.label}</span>
               </Link>
             );
           })}
         </nav>
 
         <div className="border-t border-zinc-200 p-3 space-y-2">
+          <div className="flex items-center justify-between px-1">
+            <span className="text-[11px] font-medium text-zinc-500">
+              {lang === "bn" ? "ভাষা" : "Language"}
+            </span>
+            <LangToggle />
+          </div>
           <Link
             href="/"
             target="_blank"
             className="flex items-center gap-2 rounded-lg px-3 py-2 text-xs text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950"
           >
             <ExternalLink className="h-4 w-4" />
-            View Public Site
+            {lang === "bn" ? "পাবলিক সাইট" : "View Public Site"}
           </Link>
           <div className="flex items-center justify-between rounded-lg bg-zinc-100 px-3 py-2">
             <div className="min-w-0">
@@ -148,13 +158,16 @@ export function AdminShell({
             {garageName}
           </span>
         </div>
-        <button
-          onClick={() => setMobileMenuOpen(true)}
-          className="rounded-full border border-zinc-200 bg-zinc-50 p-1.5 text-zinc-900"
-          aria-label="Open Menu"
-        >
-          <Menu className="h-4 w-4" />
-        </button>
+        <div className="flex items-center gap-2">
+          <LangToggle />
+          <button
+            onClick={() => setMobileMenuOpen(true)}
+            className="rounded-full border border-zinc-200 bg-zinc-50 p-1.5 text-zinc-900"
+            aria-label="Open Menu"
+          >
+            <Menu className="h-4 w-4" />
+          </button>
+        </div>
       </header>
 
       {/* Mobile Full Drawer */}
@@ -193,7 +206,7 @@ export function AdminShell({
                   )}
                 >
                   <Icon className="h-6 w-6" />
-                  <span>{item.label}</span>
+                  <span>{lang === "bn" ? item.labelBn : item.label}</span>
                 </Link>
               );
             })}
@@ -241,7 +254,9 @@ export function AdminShell({
               )}
             >
               <Icon className="h-4 w-4" />
-              <span className="truncate max-w-[56px]">{item.label}</span>
+              <span className="truncate max-w-[56px]">
+                {lang === "bn" ? item.labelBn : item.label}
+              </span>
             </Link>
           );
         })}
