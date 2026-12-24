@@ -75,6 +75,7 @@ model User {
   image           String?
   role            UserRole  @default(CUSTOMER)
   phone           String?
+  birthDate       DateTime?
   baseSalaryPaisa Int       @default(0)
   isActive        Boolean   @default(true)
   createdAt       DateTime  @default(now())
@@ -97,6 +98,7 @@ model User {
   auditLogs        AuditLog[]
   revertRequests   JobRevertRequest[] @relation("RevertRequester")
   revertReviews    JobRevertRequest[] @relation("RevertReviewer")
+  reminders        Reminder[]
 
   @@map("user")
 }
@@ -275,18 +277,20 @@ model SupplierPayment {
 // ==========================================
 
 model Customer {
-  id        String   @id @default(cuid())
+  id        String    @id @default(cuid())
   name      String
-  phone     String   @unique
+  phone     String    @unique
   address   String?
+  birthDate DateTime?
   notes     String?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
 
-  bikes    Bike[]
-  sales    Sale[]
-  jobs     ServiceJob[]
-  payments Payment[]
+  bikes     Bike[]
+  sales     Sale[]
+  jobs      ServiceJob[]
+  payments  Payment[]
+  reminders Reminder[]
 
   @@index([name])
 }
@@ -628,4 +632,27 @@ model AuditLog {
 
   @@index([entityType, entityId])
   @@index([createdAt])
+}
+
+enum ReminderType {
+  GENERAL
+  SERVICE_FOLLOWUP
+  BIRTHDAY
+  PAYMENT_DUE
+}
+
+model Reminder {
+  id          String       @id @default(cuid())
+  title       String
+  notes       String?
+  remindAt    DateTime
+  type        ReminderType @default(GENERAL)
+  customerId  String?
+  customer    Customer?    @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  isCompleted Boolean      @default(false)
+  createdById String
+  createdBy   User         @relation(fields: [createdById], references: [id])
+  createdAt   DateTime     @default(now())
+
+  @@index([remindAt, isCompleted])
 }

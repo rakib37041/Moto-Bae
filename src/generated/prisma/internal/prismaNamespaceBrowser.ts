@@ -82,7 +82,8 @@ export const ModelName = {
   GalleryItem: 'GalleryItem',
   Review: 'Review',
   FaqItem: 'FaqItem',
-  AuditLog: 'AuditLog'
+  AuditLog: 'AuditLog',
+  Reminder: 'Reminder'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -109,6 +110,7 @@ export const UserScalarFieldEnum = {
   image: 'image',
   role: 'role',
   phone: 'phone',
+  birthDate: 'birthDate',
   baseSalaryPaisa: 'baseSalaryPaisa',
   isActive: 'isActive',
   createdAt: 'createdAt',
@@ -275,6 +277,7 @@ export const CustomerScalarFieldEnum = {
   name: 'name',
   phone: 'phone',
   address: 'address',
+  birthDate: 'birthDate',
   notes: 'notes',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -585,6 +588,21 @@ export const AuditLogScalarFieldEnum = {
 } as const
 
 export type AuditLogScalarFieldEnum = (typeof AuditLogScalarFieldEnum)[keyof typeof AuditLogScalarFieldEnum]
+
+
+export const ReminderScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  notes: 'notes',
+  remindAt: 'remindAt',
+  type: 'type',
+  customerId: 'customerId',
+  isCompleted: 'isCompleted',
+  createdById: 'createdById',
+  createdAt: 'createdAt'
+} as const
+
+export type ReminderScalarFieldEnum = (typeof ReminderScalarFieldEnum)[keyof typeof ReminderScalarFieldEnum]
 
 
 export const SortOrder = {

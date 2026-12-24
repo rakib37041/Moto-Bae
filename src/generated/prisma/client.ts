@@ -201,3 +201,8 @@ export type FaqItem = Prisma.FaqItemModel
  * 
  */
 export type AuditLog = Prisma.AuditLogModel
+/**
+ * Model Reminder
+ * 
+ */
+export type Reminder = Prisma.ReminderModel

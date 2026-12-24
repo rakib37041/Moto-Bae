@@ -87,3 +87,13 @@ export const RevertRequestStatus = {
 } as const
 
 export type RevertRequestStatus = (typeof RevertRequestStatus)[keyof typeof RevertRequestStatus]
+
+
+export const ReminderType = {
+  GENERAL: 'GENERAL',
+  SERVICE_FOLLOWUP: 'SERVICE_FOLLOWUP',
+  BIRTHDAY: 'BIRTHDAY',
+  PAYMENT_DUE: 'PAYMENT_DUE'
+} as const
+
+export type ReminderType = (typeof ReminderType)[keyof typeof ReminderType]

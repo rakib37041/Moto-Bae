@@ -42,6 +42,7 @@ export type UserMinAggregateOutputType = {
   image: string | null
   role: $Enums.UserRole | null
   phone: string | null
+  birthDate: Date | null
   baseSalaryPaisa: number | null
   isActive: boolean | null
   createdAt: Date | null
@@ -56,6 +57,7 @@ export type UserMaxAggregateOutputType = {
   image: string | null
   role: $Enums.UserRole | null
   phone: string | null
+  birthDate: Date | null
   baseSalaryPaisa: number | null
   isActive: boolean | null
   createdAt: Date | null
@@ -70,6 +72,7 @@ export type UserCountAggregateOutputType = {
   image: number
   role: number
   phone: number
+  birthDate: number
   baseSalaryPaisa: number
   isActive: number
   createdAt: number
@@ -94,6 +97,7 @@ export type UserMinAggregateInputType = {
   image?: true
   role?: true
   phone?: true
+  birthDate?: true
   baseSalaryPaisa?: true
   isActive?: true
   createdAt?: true
@@ -108,6 +112,7 @@ export type UserMaxAggregateInputType = {
   image?: true
   role?: true
   phone?: true
+  birthDate?: true
   baseSalaryPaisa?: true
   isActive?: true
   createdAt?: true
@@ -122,6 +127,7 @@ export type UserCountAggregateInputType = {
   image?: true
   role?: true
   phone?: true
+  birthDate?: true
   baseSalaryPaisa?: true
   isActive?: true
   createdAt?: true
@@ -223,6 +229,7 @@ export type UserGroupByOutputType = {
   image: string | null
   role: $Enums.UserRole
   phone: string | null
+  birthDate: Date | null
   baseSalaryPaisa: number
   isActive: boolean
   createdAt: Date
@@ -260,6 +267,7 @@ export type UserWhereInput = {
   image?: Prisma.StringNullableFilter<"User"> | string | null
   role?: Prisma.EnumUserRoleFilter<"User"> | $Enums.UserRole
   phone?: Prisma.StringNullableFilter<"User"> | string | null
+  birthDate?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   baseSalaryPaisa?: Prisma.IntFilter<"User"> | number
   isActive?: Prisma.BoolFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
@@ -281,6 +289,7 @@ export type UserWhereInput = {
   auditLogs?: Prisma.AuditLogListRelationFilter
   revertRequests?: Prisma.JobRevertRequestListRelationFilter
   revertReviews?: Prisma.JobRevertRequestListRelationFilter
+  reminders?: Prisma.ReminderListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -291,6 +300,7 @@ export type UserOrderByWithRelationInput = {
   image?: Prisma.SortOrderInput | Prisma.SortOrder
   role?: Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  birthDate?: Prisma.SortOrderInput | Prisma.SortOrder
   baseSalaryPaisa?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -312,6 +322,7 @@ export type UserOrderByWithRelationInput = {
   auditLogs?: Prisma.AuditLogOrderByRelationAggregateInput
   revertRequests?: Prisma.JobRevertRequestOrderByRelationAggregateInput
   revertReviews?: Prisma.JobRevertRequestOrderByRelationAggregateInput
+  reminders?: Prisma.ReminderOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -325,6 +336,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   image?: Prisma.StringNullableFilter<"User"> | string | null
   role?: Prisma.EnumUserRoleFilter<"User"> | $Enums.UserRole
   phone?: Prisma.StringNullableFilter<"User"> | string | null
+  birthDate?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   baseSalaryPaisa?: Prisma.IntFilter<"User"> | number
   isActive?: Prisma.BoolFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
@@ -346,6 +358,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   auditLogs?: Prisma.AuditLogListRelationFilter
   revertRequests?: Prisma.JobRevertRequestListRelationFilter
   revertReviews?: Prisma.JobRevertRequestListRelationFilter
+  reminders?: Prisma.ReminderListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -356,6 +369,7 @@ export type UserOrderByWithAggregationInput = {
   image?: Prisma.SortOrderInput | Prisma.SortOrder
   role?: Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  birthDate?: Prisma.SortOrderInput | Prisma.SortOrder
   baseSalaryPaisa?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -378,6 +392,7 @@ export type UserScalarWhereWithAggregatesInput = {
   image?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   role?: Prisma.EnumUserRoleWithAggregatesFilter<"User"> | $Enums.UserRole
   phone?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  birthDate?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   baseSalaryPaisa?: Prisma.IntWithAggregatesFilter<"User"> | number
   isActive?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
@@ -392,6 +407,7 @@ export type UserCreateInput = {
   image?: string | null
   role?: $Enums.UserRole
   phone?: string | null
+  birthDate?: Date | string | null
   baseSalaryPaisa?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -413,6 +429,7 @@ export type UserCreateInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   revertRequests?: Prisma.JobRevertRequestCreateNestedManyWithoutRequestedByInput
   revertReviews?: Prisma.JobRevertRequestCreateNestedManyWithoutReviewedByInput
+  reminders?: Prisma.ReminderCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -423,6 +440,7 @@ export type UserUncheckedCreateInput = {
   image?: string | null
   role?: $Enums.UserRole
   phone?: string | null
+  birthDate?: Date | string | null
   baseSalaryPaisa?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -444,6 +462,7 @@ export type UserUncheckedCreateInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   revertRequests?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutRequestedByInput
   revertReviews?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUpdateInput = {
@@ -454,6 +473,7 @@ export type UserUpdateInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   baseSalaryPaisa?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -475,6 +495,7 @@ export type UserUpdateInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   revertRequests?: Prisma.JobRevertRequestUpdateManyWithoutRequestedByNestedInput
   revertReviews?: Prisma.JobRevertRequestUpdateManyWithoutReviewedByNestedInput
+  reminders?: Prisma.ReminderUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -485,6 +506,7 @@ export type UserUncheckedUpdateInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   baseSalaryPaisa?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -506,6 +528,7 @@ export type UserUncheckedUpdateInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   revertRequests?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   revertReviews?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  reminders?: Prisma.ReminderUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -516,6 +539,7 @@ export type UserCreateManyInput = {
   image?: string | null
   role?: $Enums.UserRole
   phone?: string | null
+  birthDate?: Date | string | null
   baseSalaryPaisa?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -530,6 +554,7 @@ export type UserUpdateManyMutationInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   baseSalaryPaisa?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -544,6 +569,7 @@ export type UserUncheckedUpdateManyInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   baseSalaryPaisa?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -558,6 +584,7 @@ export type UserCountOrderByAggregateInput = {
   image?: Prisma.SortOrder
   role?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  birthDate?: Prisma.SortOrder
   baseSalaryPaisa?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -576,6 +603,7 @@ export type UserMaxOrderByAggregateInput = {
   image?: Prisma.SortOrder
   role?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  birthDate?: Prisma.SortOrder
   baseSalaryPaisa?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -590,6 +618,7 @@ export type UserMinOrderByAggregateInput = {
   image?: Prisma.SortOrder
   role?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  birthDate?: Prisma.SortOrder
   baseSalaryPaisa?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -624,6 +653,10 @@ export type NullableStringFieldUpdateOperationsInput = {
 
 export type EnumUserRoleFieldUpdateOperationsInput = {
   set?: $Enums.UserRole
+}
+
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
 }
 
 export type IntFieldUpdateOperationsInput = {
@@ -880,6 +913,20 @@ export type UserUpdateOneRequiredWithoutAuditLogsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAuditLogsInput, Prisma.UserUpdateWithoutAuditLogsInput>, Prisma.UserUncheckedUpdateWithoutAuditLogsInput>
 }
 
+export type UserCreateNestedOneWithoutRemindersInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRemindersInput, Prisma.UserUncheckedCreateWithoutRemindersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRemindersInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutRemindersNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRemindersInput, Prisma.UserUncheckedCreateWithoutRemindersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRemindersInput
+  upsert?: Prisma.UserUpsertWithoutRemindersInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRemindersInput, Prisma.UserUpdateWithoutRemindersInput>, Prisma.UserUncheckedUpdateWithoutRemindersInput>
+}
+
 export type UserCreateWithoutSessionsInput = {
   id: string
   name: string
@@ -888,6 +935,7 @@ export type UserCreateWithoutSessionsInput = {
   image?: string | null
   role?: $Enums.UserRole
   phone?: string | null
+  birthDate?: Date | string | null
   baseSalaryPaisa?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -908,6 +956,7 @@ export type UserCreateWithoutSessionsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   revertRequests?: Prisma.JobRevertRequestCreateNestedManyWithoutRequestedByInput
   revertReviews?: Prisma.JobRevertRequestCreateNestedManyWithoutReviewedByInput
+  reminders?: Prisma.ReminderCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -918,6 +967,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   image?: string | null
   role?: $Enums.UserRole
   phone?: string | null
+  birthDate?: Date | string | null
   baseSalaryPaisa?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -938,6 +988,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   revertRequests?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutRequestedByInput
   revertReviews?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -964,6 +1015,7 @@ export type UserUpdateWithoutSessionsInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   baseSalaryPaisa?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -984,6 +1036,7 @@ export type UserUpdateWithoutSessionsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   revertRequests?: Prisma.JobRevertRequestUpdateManyWithoutRequestedByNestedInput
   revertReviews?: Prisma.JobRevertRequestUpdateManyWithoutReviewedByNestedInput
+  reminders?: Prisma.ReminderUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -994,6 +1047,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   baseSalaryPaisa?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1014,6 +1068,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   revertRequests?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   revertReviews?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  reminders?: Prisma.ReminderUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutAccountsInput = {
@@ -1024,6 +1079,7 @@ export type UserCreateWithoutAccountsInput = {
   image?: string | null
   role?: $Enums.UserRole
   phone?: string | null
+  birthDate?: Date | string | null
   baseSalaryPaisa?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -1044,6 +1100,7 @@ export type UserCreateWithoutAccountsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   revertRequests?: Prisma.JobRevertRequestCreateNestedManyWithoutRequestedByInput
   revertReviews?: Prisma.JobRevertRequestCreateNestedManyWithoutReviewedByInput
+  reminders?: Prisma.ReminderCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutAccountsInput = {
@@ -1054,6 +1111,7 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   image?: string | null
   role?: $Enums.UserRole
   phone?: string | null
+  birthDate?: Date | string | null
   baseSalaryPaisa?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -1074,6 +1132,7 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   revertRequests?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutRequestedByInput
   revertReviews?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutAccountsInput = {
@@ -1100,6 +1159,7 @@ export type UserUpdateWithoutAccountsInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   baseSalaryPaisa?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1120,6 +1180,7 @@ export type UserUpdateWithoutAccountsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   revertRequests?: Prisma.JobRevertRequestUpdateManyWithoutRequestedByNestedInput
   revertReviews?: Prisma.JobRevertRequestUpdateManyWithoutReviewedByNestedInput
+  reminders?: Prisma.ReminderUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -1130,6 +1191,7 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   baseSalaryPaisa?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1150,6 +1212,7 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   revertRequests?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   revertReviews?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  reminders?: Prisma.ReminderUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutStockMovementsInput = {
@@ -1160,6 +1223,7 @@ export type UserCreateWithoutStockMovementsInput = {
   image?: string | null
   role?: $Enums.UserRole
   phone?: string | null
+  birthDate?: Date | string | null
   baseSalaryPaisa?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -1180,6 +1244,7 @@ export type UserCreateWithoutStockMovementsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   revertRequests?: Prisma.JobRevertRequestCreateNestedManyWithoutRequestedByInput
   revertReviews?: Prisma.JobRevertRequestCreateNestedManyWithoutReviewedByInput
+  reminders?: Prisma.ReminderCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutStockMovementsInput = {
@@ -1190,6 +1255,7 @@ export type UserUncheckedCreateWithoutStockMovementsInput = {
   image?: string | null
   role?: $Enums.UserRole
   phone?: string | null
+  birthDate?: Date | string | null
   baseSalaryPaisa?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -1210,6 +1276,7 @@ export type UserUncheckedCreateWithoutStockMovementsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   revertRequests?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutRequestedByInput
   revertReviews?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutStockMovementsInput = {
@@ -1236,6 +1303,7 @@ export type UserUpdateWithoutStockMovementsInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   baseSalaryPaisa?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1256,6 +1324,7 @@ export type UserUpdateWithoutStockMovementsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   revertRequests?: Prisma.JobRevertRequestUpdateManyWithoutRequestedByNestedInput
   revertReviews?: Prisma.JobRevertRequestUpdateManyWithoutReviewedByNestedInput
+  reminders?: Prisma.ReminderUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutStockMovementsInput = {
@@ -1266,6 +1335,7 @@ export type UserUncheckedUpdateWithoutStockMovementsInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   baseSalaryPaisa?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1286,6 +1356,7 @@ export type UserUncheckedUpdateWithoutStockMovementsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   revertRequests?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   revertReviews?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  reminders?: Prisma.ReminderUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutPurchasesInput = {
@@ -1296,6 +1367,7 @@ export type UserCreateWithoutPurchasesInput = {
   image?: string | null
   role?: $Enums.UserRole
   phone?: string | null
+  birthDate?: Date | string | null
   baseSalaryPaisa?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -1316,6 +1388,7 @@ export type UserCreateWithoutPurchasesInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   revertRequests?: Prisma.JobRevertRequestCreateNestedManyWithoutRequestedByInput
   revertReviews?: Prisma.JobRevertRequestCreateNestedManyWithoutReviewedByInput
+  reminders?: Prisma.ReminderCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutPurchasesInput = {
@@ -1326,6 +1399,7 @@ export type UserUncheckedCreateWithoutPurchasesInput = {
   image?: string | null
   role?: $Enums.UserRole
   phone?: string | null
+  birthDate?: Date | string | null
   baseSalaryPaisa?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -1346,6 +1420,7 @@ export type UserUncheckedCreateWithoutPurchasesInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   revertRequests?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutRequestedByInput
   revertReviews?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutPurchasesInput = {
@@ -1372,6 +1447,7 @@ export type UserUpdateWithoutPurchasesInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   baseSalaryPaisa?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1392,6 +1468,7 @@ export type UserUpdateWithoutPurchasesInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   revertRequests?: Prisma.JobRevertRequestUpdateManyWithoutRequestedByNestedInput
   revertReviews?: Prisma.JobRevertRequestUpdateManyWithoutReviewedByNestedInput
+  reminders?: Prisma.ReminderUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPurchasesInput = {
@@ -1402,6 +1479,7 @@ export type UserUncheckedUpdateWithoutPurchasesInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   baseSalaryPaisa?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1422,6 +1500,7 @@ export type UserUncheckedUpdateWithoutPurchasesInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   revertRequests?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   revertReviews?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  reminders?: Prisma.ReminderUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutSupplierPaymentsInput = {
@@ -1432,6 +1511,7 @@ export type UserCreateWithoutSupplierPaymentsInput = {
   image?: string | null
   role?: $Enums.UserRole
   phone?: string | null
+  birthDate?: Date | string | null
   baseSalaryPaisa?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -1452,6 +1532,7 @@ export type UserCreateWithoutSupplierPaymentsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   revertRequests?: Prisma.JobRevertRequestCreateNestedManyWithoutRequestedByInput
   revertReviews?: Prisma.JobRevertRequestCreateNestedManyWithoutReviewedByInput
+  reminders?: Prisma.ReminderCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutSupplierPaymentsInput = {
@@ -1462,6 +1543,7 @@ export type UserUncheckedCreateWithoutSupplierPaymentsInput = {
   image?: string | null
   role?: $Enums.UserRole
   phone?: string | null
+  birthDate?: Date | string | null
   baseSalaryPaisa?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -1482,6 +1564,7 @@ export type UserUncheckedCreateWithoutSupplierPaymentsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   revertRequests?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutRequestedByInput
   revertReviews?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutSupplierPaymentsInput = {
@@ -1508,6 +1591,7 @@ export type UserUpdateWithoutSupplierPaymentsInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   baseSalaryPaisa?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1528,6 +1612,7 @@ export type UserUpdateWithoutSupplierPaymentsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   revertRequests?: Prisma.JobRevertRequestUpdateManyWithoutRequestedByNestedInput
   revertReviews?: Prisma.JobRevertRequestUpdateManyWithoutReviewedByNestedInput
+  reminders?: Prisma.ReminderUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSupplierPaymentsInput = {
@@ -1538,6 +1623,7 @@ export type UserUncheckedUpdateWithoutSupplierPaymentsInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   baseSalaryPaisa?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1558,6 +1644,7 @@ export type UserUncheckedUpdateWithoutSupplierPaymentsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   revertRequests?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   revertReviews?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  reminders?: Prisma.ReminderUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutSalesInput = {
@@ -1568,6 +1655,7 @@ export type UserCreateWithoutSalesInput = {
   image?: string | null
   role?: $Enums.UserRole
   phone?: string | null
+  birthDate?: Date | string | null
   baseSalaryPaisa?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -1588,6 +1676,7 @@ export type UserCreateWithoutSalesInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   revertRequests?: Prisma.JobRevertRequestCreateNestedManyWithoutRequestedByInput
   revertReviews?: Prisma.JobRevertRequestCreateNestedManyWithoutReviewedByInput
+  reminders?: Prisma.ReminderCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutSalesInput = {
@@ -1598,6 +1687,7 @@ export type UserUncheckedCreateWithoutSalesInput = {
   image?: string | null
   role?: $Enums.UserRole
   phone?: string | null
+  birthDate?: Date | string | null
   baseSalaryPaisa?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -1618,6 +1708,7 @@ export type UserUncheckedCreateWithoutSalesInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   revertRequests?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutRequestedByInput
   revertReviews?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutSalesInput = {
@@ -1644,6 +1735,7 @@ export type UserUpdateWithoutSalesInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   baseSalaryPaisa?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1664,6 +1756,7 @@ export type UserUpdateWithoutSalesInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   revertRequests?: Prisma.JobRevertRequestUpdateManyWithoutRequestedByNestedInput
   revertReviews?: Prisma.JobRevertRequestUpdateManyWithoutReviewedByNestedInput
+  reminders?: Prisma.ReminderUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSalesInput = {
@@ -1674,6 +1767,7 @@ export type UserUncheckedUpdateWithoutSalesInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   baseSalaryPaisa?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1694,6 +1788,7 @@ export type UserUncheckedUpdateWithoutSalesInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   revertRequests?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   revertReviews?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  reminders?: Prisma.ReminderUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutSaleReturnsInput = {
@@ -1704,6 +1799,7 @@ export type UserCreateWithoutSaleReturnsInput = {
   image?: string | null
   role?: $Enums.UserRole
   phone?: string | null
+  birthDate?: Date | string | null
   baseSalaryPaisa?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -1724,6 +1820,7 @@ export type UserCreateWithoutSaleReturnsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   revertRequests?: Prisma.JobRevertRequestCreateNestedManyWithoutRequestedByInput
   revertReviews?: Prisma.JobRevertRequestCreateNestedManyWithoutReviewedByInput
+  reminders?: Prisma.ReminderCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutSaleReturnsInput = {
@@ -1734,6 +1831,7 @@ export type UserUncheckedCreateWithoutSaleReturnsInput = {
   image?: string | null
   role?: $Enums.UserRole
   phone?: string | null
+  birthDate?: Date | string | null
   baseSalaryPaisa?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -1754,6 +1852,7 @@ export type UserUncheckedCreateWithoutSaleReturnsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   revertRequests?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutRequestedByInput
   revertReviews?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutSaleReturnsInput = {
@@ -1780,6 +1879,7 @@ export type UserUpdateWithoutSaleReturnsInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   baseSalaryPaisa?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1800,6 +1900,7 @@ export type UserUpdateWithoutSaleReturnsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   revertRequests?: Prisma.JobRevertRequestUpdateManyWithoutRequestedByNestedInput
   revertReviews?: Prisma.JobRevertRequestUpdateManyWithoutReviewedByNestedInput
+  reminders?: Prisma.ReminderUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSaleReturnsInput = {
@@ -1810,6 +1911,7 @@ export type UserUncheckedUpdateWithoutSaleReturnsInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   baseSalaryPaisa?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1830,6 +1932,7 @@ export type UserUncheckedUpdateWithoutSaleReturnsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   revertRequests?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   revertReviews?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  reminders?: Prisma.ReminderUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutAssignedJobsInput = {
@@ -1840,6 +1943,7 @@ export type UserCreateWithoutAssignedJobsInput = {
   image?: string | null
   role?: $Enums.UserRole
   phone?: string | null
+  birthDate?: Date | string | null
   baseSalaryPaisa?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -1860,6 +1964,7 @@ export type UserCreateWithoutAssignedJobsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   revertRequests?: Prisma.JobRevertRequestCreateNestedManyWithoutRequestedByInput
   revertReviews?: Prisma.JobRevertRequestCreateNestedManyWithoutReviewedByInput
+  reminders?: Prisma.ReminderCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutAssignedJobsInput = {
@@ -1870,6 +1975,7 @@ export type UserUncheckedCreateWithoutAssignedJobsInput = {
   image?: string | null
   role?: $Enums.UserRole
   phone?: string | null
+  birthDate?: Date | string | null
   baseSalaryPaisa?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -1890,6 +1996,7 @@ export type UserUncheckedCreateWithoutAssignedJobsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   revertRequests?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutRequestedByInput
   revertReviews?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutAssignedJobsInput = {
@@ -1905,6 +2012,7 @@ export type UserCreateWithoutCreatedJobsInput = {
   image?: string | null
   role?: $Enums.UserRole
   phone?: string | null
+  birthDate?: Date | string | null
   baseSalaryPaisa?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -1925,6 +2033,7 @@ export type UserCreateWithoutCreatedJobsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   revertRequests?: Prisma.JobRevertRequestCreateNestedManyWithoutRequestedByInput
   revertReviews?: Prisma.JobRevertRequestCreateNestedManyWithoutReviewedByInput
+  reminders?: Prisma.ReminderCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedJobsInput = {
@@ -1935,6 +2044,7 @@ export type UserUncheckedCreateWithoutCreatedJobsInput = {
   image?: string | null
   role?: $Enums.UserRole
   phone?: string | null
+  birthDate?: Date | string | null
   baseSalaryPaisa?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -1955,6 +2065,7 @@ export type UserUncheckedCreateWithoutCreatedJobsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   revertRequests?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutRequestedByInput
   revertReviews?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedJobsInput = {
@@ -1981,6 +2092,7 @@ export type UserUpdateWithoutAssignedJobsInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   baseSalaryPaisa?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2001,6 +2113,7 @@ export type UserUpdateWithoutAssignedJobsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   revertRequests?: Prisma.JobRevertRequestUpdateManyWithoutRequestedByNestedInput
   revertReviews?: Prisma.JobRevertRequestUpdateManyWithoutReviewedByNestedInput
+  reminders?: Prisma.ReminderUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssignedJobsInput = {
@@ -2011,6 +2124,7 @@ export type UserUncheckedUpdateWithoutAssignedJobsInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   baseSalaryPaisa?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2031,6 +2145,7 @@ export type UserUncheckedUpdateWithoutAssignedJobsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   revertRequests?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   revertReviews?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  reminders?: Prisma.ReminderUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUpsertWithoutCreatedJobsInput = {
@@ -2052,6 +2167,7 @@ export type UserUpdateWithoutCreatedJobsInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   baseSalaryPaisa?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2072,6 +2188,7 @@ export type UserUpdateWithoutCreatedJobsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   revertRequests?: Prisma.JobRevertRequestUpdateManyWithoutRequestedByNestedInput
   revertReviews?: Prisma.JobRevertRequestUpdateManyWithoutReviewedByNestedInput
+  reminders?: Prisma.ReminderUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedJobsInput = {
@@ -2082,6 +2199,7 @@ export type UserUncheckedUpdateWithoutCreatedJobsInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   baseSalaryPaisa?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2102,6 +2220,7 @@ export type UserUncheckedUpdateWithoutCreatedJobsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   revertRequests?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   revertReviews?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  reminders?: Prisma.ReminderUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutRevertRequestsInput = {
@@ -2112,6 +2231,7 @@ export type UserCreateWithoutRevertRequestsInput = {
   image?: string | null
   role?: $Enums.UserRole
   phone?: string | null
+  birthDate?: Date | string | null
   baseSalaryPaisa?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -2132,6 +2252,7 @@ export type UserCreateWithoutRevertRequestsInput = {
   dailyClosings?: Prisma.DailyClosingCreateNestedManyWithoutClosedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   revertReviews?: Prisma.JobRevertRequestCreateNestedManyWithoutReviewedByInput
+  reminders?: Prisma.ReminderCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutRevertRequestsInput = {
@@ -2142,6 +2263,7 @@ export type UserUncheckedCreateWithoutRevertRequestsInput = {
   image?: string | null
   role?: $Enums.UserRole
   phone?: string | null
+  birthDate?: Date | string | null
   baseSalaryPaisa?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -2162,6 +2284,7 @@ export type UserUncheckedCreateWithoutRevertRequestsInput = {
   dailyClosings?: Prisma.DailyClosingUncheckedCreateNestedManyWithoutClosedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   revertReviews?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutRevertRequestsInput = {
@@ -2177,6 +2300,7 @@ export type UserCreateWithoutRevertReviewsInput = {
   image?: string | null
   role?: $Enums.UserRole
   phone?: string | null
+  birthDate?: Date | string | null
   baseSalaryPaisa?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -2197,6 +2321,7 @@ export type UserCreateWithoutRevertReviewsInput = {
   dailyClosings?: Prisma.DailyClosingCreateNestedManyWithoutClosedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   revertRequests?: Prisma.JobRevertRequestCreateNestedManyWithoutRequestedByInput
+  reminders?: Prisma.ReminderCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutRevertReviewsInput = {
@@ -2207,6 +2332,7 @@ export type UserUncheckedCreateWithoutRevertReviewsInput = {
   image?: string | null
   role?: $Enums.UserRole
   phone?: string | null
+  birthDate?: Date | string | null
   baseSalaryPaisa?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -2227,6 +2353,7 @@ export type UserUncheckedCreateWithoutRevertReviewsInput = {
   dailyClosings?: Prisma.DailyClosingUncheckedCreateNestedManyWithoutClosedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   revertRequests?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutRevertReviewsInput = {
@@ -2253,6 +2380,7 @@ export type UserUpdateWithoutRevertRequestsInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   baseSalaryPaisa?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2273,6 +2401,7 @@ export type UserUpdateWithoutRevertRequestsInput = {
   dailyClosings?: Prisma.DailyClosingUpdateManyWithoutClosedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   revertReviews?: Prisma.JobRevertRequestUpdateManyWithoutReviewedByNestedInput
+  reminders?: Prisma.ReminderUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRevertRequestsInput = {
@@ -2283,6 +2412,7 @@ export type UserUncheckedUpdateWithoutRevertRequestsInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   baseSalaryPaisa?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2303,6 +2433,7 @@ export type UserUncheckedUpdateWithoutRevertRequestsInput = {
   dailyClosings?: Prisma.DailyClosingUncheckedUpdateManyWithoutClosedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   revertReviews?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  reminders?: Prisma.ReminderUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUpsertWithoutRevertReviewsInput = {
@@ -2324,6 +2455,7 @@ export type UserUpdateWithoutRevertReviewsInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   baseSalaryPaisa?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2344,6 +2476,7 @@ export type UserUpdateWithoutRevertReviewsInput = {
   dailyClosings?: Prisma.DailyClosingUpdateManyWithoutClosedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   revertRequests?: Prisma.JobRevertRequestUpdateManyWithoutRequestedByNestedInput
+  reminders?: Prisma.ReminderUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRevertReviewsInput = {
@@ -2354,6 +2487,7 @@ export type UserUncheckedUpdateWithoutRevertReviewsInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   baseSalaryPaisa?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2374,6 +2508,7 @@ export type UserUncheckedUpdateWithoutRevertReviewsInput = {
   dailyClosings?: Prisma.DailyClosingUncheckedUpdateManyWithoutClosedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   revertRequests?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  reminders?: Prisma.ReminderUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutPaymentsInput = {
@@ -2384,6 +2519,7 @@ export type UserCreateWithoutPaymentsInput = {
   image?: string | null
   role?: $Enums.UserRole
   phone?: string | null
+  birthDate?: Date | string | null
   baseSalaryPaisa?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -2404,6 +2540,7 @@ export type UserCreateWithoutPaymentsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   revertRequests?: Prisma.JobRevertRequestCreateNestedManyWithoutRequestedByInput
   revertReviews?: Prisma.JobRevertRequestCreateNestedManyWithoutReviewedByInput
+  reminders?: Prisma.ReminderCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutPaymentsInput = {
@@ -2414,6 +2551,7 @@ export type UserUncheckedCreateWithoutPaymentsInput = {
   image?: string | null
   role?: $Enums.UserRole
   phone?: string | null
+  birthDate?: Date | string | null
   baseSalaryPaisa?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -2434,6 +2572,7 @@ export type UserUncheckedCreateWithoutPaymentsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   revertRequests?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutRequestedByInput
   revertReviews?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutPaymentsInput = {
@@ -2460,6 +2599,7 @@ export type UserUpdateWithoutPaymentsInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   baseSalaryPaisa?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2480,6 +2620,7 @@ export type UserUpdateWithoutPaymentsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   revertRequests?: Prisma.JobRevertRequestUpdateManyWithoutRequestedByNestedInput
   revertReviews?: Prisma.JobRevertRequestUpdateManyWithoutReviewedByNestedInput
+  reminders?: Prisma.ReminderUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPaymentsInput = {
@@ -2490,6 +2631,7 @@ export type UserUncheckedUpdateWithoutPaymentsInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   baseSalaryPaisa?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2510,6 +2652,7 @@ export type UserUncheckedUpdateWithoutPaymentsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   revertRequests?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   revertReviews?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  reminders?: Prisma.ReminderUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutExpensesInput = {
@@ -2520,6 +2663,7 @@ export type UserCreateWithoutExpensesInput = {
   image?: string | null
   role?: $Enums.UserRole
   phone?: string | null
+  birthDate?: Date | string | null
   baseSalaryPaisa?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -2540,6 +2684,7 @@ export type UserCreateWithoutExpensesInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   revertRequests?: Prisma.JobRevertRequestCreateNestedManyWithoutRequestedByInput
   revertReviews?: Prisma.JobRevertRequestCreateNestedManyWithoutReviewedByInput
+  reminders?: Prisma.ReminderCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutExpensesInput = {
@@ -2550,6 +2695,7 @@ export type UserUncheckedCreateWithoutExpensesInput = {
   image?: string | null
   role?: $Enums.UserRole
   phone?: string | null
+  birthDate?: Date | string | null
   baseSalaryPaisa?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -2570,6 +2716,7 @@ export type UserUncheckedCreateWithoutExpensesInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   revertRequests?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutRequestedByInput
   revertReviews?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutExpensesInput = {
@@ -2596,6 +2743,7 @@ export type UserUpdateWithoutExpensesInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   baseSalaryPaisa?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2616,6 +2764,7 @@ export type UserUpdateWithoutExpensesInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   revertRequests?: Prisma.JobRevertRequestUpdateManyWithoutRequestedByNestedInput
   revertReviews?: Prisma.JobRevertRequestUpdateManyWithoutReviewedByNestedInput
+  reminders?: Prisma.ReminderUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutExpensesInput = {
@@ -2626,6 +2775,7 @@ export type UserUncheckedUpdateWithoutExpensesInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   baseSalaryPaisa?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2646,6 +2796,7 @@ export type UserUncheckedUpdateWithoutExpensesInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   revertRequests?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   revertReviews?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  reminders?: Prisma.ReminderUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutStaffPaymentsInput = {
@@ -2656,6 +2807,7 @@ export type UserCreateWithoutStaffPaymentsInput = {
   image?: string | null
   role?: $Enums.UserRole
   phone?: string | null
+  birthDate?: Date | string | null
   baseSalaryPaisa?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -2676,6 +2828,7 @@ export type UserCreateWithoutStaffPaymentsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   revertRequests?: Prisma.JobRevertRequestCreateNestedManyWithoutRequestedByInput
   revertReviews?: Prisma.JobRevertRequestCreateNestedManyWithoutReviewedByInput
+  reminders?: Prisma.ReminderCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutStaffPaymentsInput = {
@@ -2686,6 +2839,7 @@ export type UserUncheckedCreateWithoutStaffPaymentsInput = {
   image?: string | null
   role?: $Enums.UserRole
   phone?: string | null
+  birthDate?: Date | string | null
   baseSalaryPaisa?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -2706,6 +2860,7 @@ export type UserUncheckedCreateWithoutStaffPaymentsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   revertRequests?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutRequestedByInput
   revertReviews?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutStaffPaymentsInput = {
@@ -2721,6 +2876,7 @@ export type UserCreateWithoutStaffPaymentsByInput = {
   image?: string | null
   role?: $Enums.UserRole
   phone?: string | null
+  birthDate?: Date | string | null
   baseSalaryPaisa?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -2741,6 +2897,7 @@ export type UserCreateWithoutStaffPaymentsByInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   revertRequests?: Prisma.JobRevertRequestCreateNestedManyWithoutRequestedByInput
   revertReviews?: Prisma.JobRevertRequestCreateNestedManyWithoutReviewedByInput
+  reminders?: Prisma.ReminderCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutStaffPaymentsByInput = {
@@ -2751,6 +2908,7 @@ export type UserUncheckedCreateWithoutStaffPaymentsByInput = {
   image?: string | null
   role?: $Enums.UserRole
   phone?: string | null
+  birthDate?: Date | string | null
   baseSalaryPaisa?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -2771,6 +2929,7 @@ export type UserUncheckedCreateWithoutStaffPaymentsByInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   revertRequests?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutRequestedByInput
   revertReviews?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutStaffPaymentsByInput = {
@@ -2797,6 +2956,7 @@ export type UserUpdateWithoutStaffPaymentsInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   baseSalaryPaisa?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2817,6 +2977,7 @@ export type UserUpdateWithoutStaffPaymentsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   revertRequests?: Prisma.JobRevertRequestUpdateManyWithoutRequestedByNestedInput
   revertReviews?: Prisma.JobRevertRequestUpdateManyWithoutReviewedByNestedInput
+  reminders?: Prisma.ReminderUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutStaffPaymentsInput = {
@@ -2827,6 +2988,7 @@ export type UserUncheckedUpdateWithoutStaffPaymentsInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   baseSalaryPaisa?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2847,6 +3009,7 @@ export type UserUncheckedUpdateWithoutStaffPaymentsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   revertRequests?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   revertReviews?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  reminders?: Prisma.ReminderUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUpsertWithoutStaffPaymentsByInput = {
@@ -2868,6 +3031,7 @@ export type UserUpdateWithoutStaffPaymentsByInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   baseSalaryPaisa?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2888,6 +3052,7 @@ export type UserUpdateWithoutStaffPaymentsByInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   revertRequests?: Prisma.JobRevertRequestUpdateManyWithoutRequestedByNestedInput
   revertReviews?: Prisma.JobRevertRequestUpdateManyWithoutReviewedByNestedInput
+  reminders?: Prisma.ReminderUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutStaffPaymentsByInput = {
@@ -2898,6 +3063,7 @@ export type UserUncheckedUpdateWithoutStaffPaymentsByInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   baseSalaryPaisa?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2918,6 +3084,7 @@ export type UserUncheckedUpdateWithoutStaffPaymentsByInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   revertRequests?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   revertReviews?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  reminders?: Prisma.ReminderUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutDailyClosingsInput = {
@@ -2928,6 +3095,7 @@ export type UserCreateWithoutDailyClosingsInput = {
   image?: string | null
   role?: $Enums.UserRole
   phone?: string | null
+  birthDate?: Date | string | null
   baseSalaryPaisa?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -2948,6 +3116,7 @@ export type UserCreateWithoutDailyClosingsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   revertRequests?: Prisma.JobRevertRequestCreateNestedManyWithoutRequestedByInput
   revertReviews?: Prisma.JobRevertRequestCreateNestedManyWithoutReviewedByInput
+  reminders?: Prisma.ReminderCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutDailyClosingsInput = {
@@ -2958,6 +3127,7 @@ export type UserUncheckedCreateWithoutDailyClosingsInput = {
   image?: string | null
   role?: $Enums.UserRole
   phone?: string | null
+  birthDate?: Date | string | null
   baseSalaryPaisa?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -2978,6 +3148,7 @@ export type UserUncheckedCreateWithoutDailyClosingsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   revertRequests?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutRequestedByInput
   revertReviews?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutDailyClosingsInput = {
@@ -3004,6 +3175,7 @@ export type UserUpdateWithoutDailyClosingsInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   baseSalaryPaisa?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3024,6 +3196,7 @@ export type UserUpdateWithoutDailyClosingsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   revertRequests?: Prisma.JobRevertRequestUpdateManyWithoutRequestedByNestedInput
   revertReviews?: Prisma.JobRevertRequestUpdateManyWithoutReviewedByNestedInput
+  reminders?: Prisma.ReminderUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDailyClosingsInput = {
@@ -3034,6 +3207,7 @@ export type UserUncheckedUpdateWithoutDailyClosingsInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   baseSalaryPaisa?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3054,6 +3228,7 @@ export type UserUncheckedUpdateWithoutDailyClosingsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   revertRequests?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   revertReviews?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  reminders?: Prisma.ReminderUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutAuditLogsInput = {
@@ -3064,6 +3239,7 @@ export type UserCreateWithoutAuditLogsInput = {
   image?: string | null
   role?: $Enums.UserRole
   phone?: string | null
+  birthDate?: Date | string | null
   baseSalaryPaisa?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -3084,6 +3260,7 @@ export type UserCreateWithoutAuditLogsInput = {
   dailyClosings?: Prisma.DailyClosingCreateNestedManyWithoutClosedByInput
   revertRequests?: Prisma.JobRevertRequestCreateNestedManyWithoutRequestedByInput
   revertReviews?: Prisma.JobRevertRequestCreateNestedManyWithoutReviewedByInput
+  reminders?: Prisma.ReminderCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutAuditLogsInput = {
@@ -3094,6 +3271,7 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   image?: string | null
   role?: $Enums.UserRole
   phone?: string | null
+  birthDate?: Date | string | null
   baseSalaryPaisa?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -3114,6 +3292,7 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   dailyClosings?: Prisma.DailyClosingUncheckedCreateNestedManyWithoutClosedByInput
   revertRequests?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutRequestedByInput
   revertReviews?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutAuditLogsInput = {
@@ -3140,6 +3319,7 @@ export type UserUpdateWithoutAuditLogsInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   baseSalaryPaisa?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3160,6 +3340,7 @@ export type UserUpdateWithoutAuditLogsInput = {
   dailyClosings?: Prisma.DailyClosingUpdateManyWithoutClosedByNestedInput
   revertRequests?: Prisma.JobRevertRequestUpdateManyWithoutRequestedByNestedInput
   revertReviews?: Prisma.JobRevertRequestUpdateManyWithoutReviewedByNestedInput
+  reminders?: Prisma.ReminderUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuditLogsInput = {
@@ -3170,6 +3351,7 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   baseSalaryPaisa?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3188,6 +3370,151 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
   saleReturns?: Prisma.SaleReturnUncheckedUpdateManyWithoutCreatedByNestedInput
   dailyClosings?: Prisma.DailyClosingUncheckedUpdateManyWithoutClosedByNestedInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  revertReviews?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  reminders?: Prisma.ReminderUncheckedUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserCreateWithoutRemindersInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  phone?: string | null
+  birthDate?: Date | string | null
+  baseSalaryPaisa?: number
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  assignedJobs?: Prisma.ServiceJobCreateNestedManyWithoutAssignedMechanicInput
+  createdJobs?: Prisma.ServiceJobCreateNestedManyWithoutCreatedByInput
+  sales?: Prisma.SaleCreateNestedManyWithoutCreatedByInput
+  expenses?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
+  staffPayments?: Prisma.StaffPaymentCreateNestedManyWithoutUserInput
+  staffPaymentsBy?: Prisma.StaffPaymentCreateNestedManyWithoutCreatedByInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  purchases?: Prisma.PurchaseCreateNestedManyWithoutCreatedByInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutCreatedByInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
+  saleReturns?: Prisma.SaleReturnCreateNestedManyWithoutCreatedByInput
+  dailyClosings?: Prisma.DailyClosingCreateNestedManyWithoutClosedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  revertRequests?: Prisma.JobRevertRequestCreateNestedManyWithoutRequestedByInput
+  revertReviews?: Prisma.JobRevertRequestCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserUncheckedCreateWithoutRemindersInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  phone?: string | null
+  birthDate?: Date | string | null
+  baseSalaryPaisa?: number
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  assignedJobs?: Prisma.ServiceJobUncheckedCreateNestedManyWithoutAssignedMechanicInput
+  createdJobs?: Prisma.ServiceJobUncheckedCreateNestedManyWithoutCreatedByInput
+  sales?: Prisma.SaleUncheckedCreateNestedManyWithoutCreatedByInput
+  expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
+  staffPayments?: Prisma.StaffPaymentUncheckedCreateNestedManyWithoutUserInput
+  staffPaymentsBy?: Prisma.StaffPaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  purchases?: Prisma.PurchaseUncheckedCreateNestedManyWithoutCreatedByInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  saleReturns?: Prisma.SaleReturnUncheckedCreateNestedManyWithoutCreatedByInput
+  dailyClosings?: Prisma.DailyClosingUncheckedCreateNestedManyWithoutClosedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  revertReviews?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserCreateOrConnectWithoutRemindersInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutRemindersInput, Prisma.UserUncheckedCreateWithoutRemindersInput>
+}
+
+export type UserUpsertWithoutRemindersInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutRemindersInput, Prisma.UserUncheckedUpdateWithoutRemindersInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutRemindersInput, Prisma.UserUncheckedCreateWithoutRemindersInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutRemindersInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutRemindersInput, Prisma.UserUncheckedUpdateWithoutRemindersInput>
+}
+
+export type UserUpdateWithoutRemindersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  baseSalaryPaisa?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  assignedJobs?: Prisma.ServiceJobUpdateManyWithoutAssignedMechanicNestedInput
+  createdJobs?: Prisma.ServiceJobUpdateManyWithoutCreatedByNestedInput
+  sales?: Prisma.SaleUpdateManyWithoutCreatedByNestedInput
+  expenses?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
+  staffPayments?: Prisma.StaffPaymentUpdateManyWithoutUserNestedInput
+  staffPaymentsBy?: Prisma.StaffPaymentUpdateManyWithoutCreatedByNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  purchases?: Prisma.PurchaseUpdateManyWithoutCreatedByNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutCreatedByNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
+  saleReturns?: Prisma.SaleReturnUpdateManyWithoutCreatedByNestedInput
+  dailyClosings?: Prisma.DailyClosingUpdateManyWithoutClosedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  revertRequests?: Prisma.JobRevertRequestUpdateManyWithoutRequestedByNestedInput
+  revertReviews?: Prisma.JobRevertRequestUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutRemindersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  baseSalaryPaisa?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  assignedJobs?: Prisma.ServiceJobUncheckedUpdateManyWithoutAssignedMechanicNestedInput
+  createdJobs?: Prisma.ServiceJobUncheckedUpdateManyWithoutCreatedByNestedInput
+  sales?: Prisma.SaleUncheckedUpdateManyWithoutCreatedByNestedInput
+  expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
+  staffPayments?: Prisma.StaffPaymentUncheckedUpdateManyWithoutUserNestedInput
+  staffPaymentsBy?: Prisma.StaffPaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  purchases?: Prisma.PurchaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  saleReturns?: Prisma.SaleReturnUncheckedUpdateManyWithoutCreatedByNestedInput
+  dailyClosings?: Prisma.DailyClosingUncheckedUpdateManyWithoutClosedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   revertRequests?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   revertReviews?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutReviewedByNestedInput
 }
@@ -3215,6 +3542,7 @@ export type UserCountOutputType = {
   auditLogs: number
   revertRequests: number
   revertReviews: number
+  reminders: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3235,6 +3563,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   auditLogs?: boolean | UserCountOutputTypeCountAuditLogsArgs
   revertRequests?: boolean | UserCountOutputTypeCountRevertRequestsArgs
   revertReviews?: boolean | UserCountOutputTypeCountRevertReviewsArgs
+  reminders?: boolean | UserCountOutputTypeCountRemindersArgs
 }
 
 /**
@@ -3366,6 +3695,13 @@ export type UserCountOutputTypeCountRevertReviewsArgs<ExtArgs extends runtime.Ty
   where?: Prisma.JobRevertRequestWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountRemindersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReminderWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -3375,6 +3711,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   image?: boolean
   role?: boolean
   phone?: boolean
+  birthDate?: boolean
   baseSalaryPaisa?: boolean
   isActive?: boolean
   createdAt?: boolean
@@ -3396,6 +3733,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
   revertRequests?: boolean | Prisma.User$revertRequestsArgs<ExtArgs>
   revertReviews?: boolean | Prisma.User$revertReviewsArgs<ExtArgs>
+  reminders?: boolean | Prisma.User$remindersArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -3407,6 +3745,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   image?: boolean
   role?: boolean
   phone?: boolean
+  birthDate?: boolean
   baseSalaryPaisa?: boolean
   isActive?: boolean
   createdAt?: boolean
@@ -3421,6 +3760,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   image?: boolean
   role?: boolean
   phone?: boolean
+  birthDate?: boolean
   baseSalaryPaisa?: boolean
   isActive?: boolean
   createdAt?: boolean
@@ -3435,13 +3775,14 @@ export type UserSelectScalar = {
   image?: boolean
   role?: boolean
   phone?: boolean
+  birthDate?: boolean
   baseSalaryPaisa?: boolean
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "emailVerified" | "image" | "role" | "phone" | "baseSalaryPaisa" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "emailVerified" | "image" | "role" | "phone" | "birthDate" | "baseSalaryPaisa" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
   accounts?: boolean | Prisma.User$accountsArgs<ExtArgs>
@@ -3460,6 +3801,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
   revertRequests?: boolean | Prisma.User$revertRequestsArgs<ExtArgs>
   revertReviews?: boolean | Prisma.User$revertReviewsArgs<ExtArgs>
+  reminders?: boolean | Prisma.User$remindersArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -3485,6 +3827,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
     revertRequests: Prisma.$JobRevertRequestPayload<ExtArgs>[]
     revertReviews: Prisma.$JobRevertRequestPayload<ExtArgs>[]
+    reminders: Prisma.$ReminderPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -3494,6 +3837,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     image: string | null
     role: $Enums.UserRole
     phone: string | null
+    birthDate: Date | null
     baseSalaryPaisa: number
     isActive: boolean
     createdAt: Date
@@ -3909,6 +4253,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   auditLogs<T extends Prisma.User$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   revertRequests<T extends Prisma.User$revertRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$revertRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobRevertRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   revertReviews<T extends Prisma.User$revertReviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$revertReviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobRevertRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reminders<T extends Prisma.User$remindersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$remindersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReminderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3945,6 +4290,7 @@ export interface UserFieldRefs {
   readonly image: Prisma.FieldRef<"User", 'String'>
   readonly role: Prisma.FieldRef<"User", 'UserRole'>
   readonly phone: Prisma.FieldRef<"User", 'String'>
+  readonly birthDate: Prisma.FieldRef<"User", 'DateTime'>
   readonly baseSalaryPaisa: Prisma.FieldRef<"User", 'Int'>
   readonly isActive: Prisma.FieldRef<"User", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
@@ -4747,6 +5093,30 @@ export type User$revertReviewsArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.JobRevertRequestScalarFieldEnum | Prisma.JobRevertRequestScalarFieldEnum[]
+}
+
+/**
+ * User.reminders
+ */
+export type User$remindersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Reminder
+   */
+  select?: Prisma.ReminderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Reminder
+   */
+  omit?: Prisma.ReminderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReminderInclude<ExtArgs> | null
+  where?: Prisma.ReminderWhereInput
+  orderBy?: Prisma.ReminderOrderByWithRelationInput | Prisma.ReminderOrderByWithRelationInput[]
+  cursor?: Prisma.ReminderWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReminderScalarFieldEnum | Prisma.ReminderScalarFieldEnum[]
 }
 
 /**

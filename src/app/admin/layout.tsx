@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { requireUser, ROLE_PERMISSIONS } from "@/lib/rbac";
 import { prisma } from "@/lib/prisma";
+import { getDhakaDayRange, toDhakaDateString } from "@/lib/timezone";
 import { AdminShell } from "@/components/admin/AdminShell";
 
 export const dynamic = "force-dynamic";
@@ -16,9 +17,18 @@ export default async function AdminLayout({
   }
 
   const perms = ROLE_PERMISSIONS[user.role];
+  const { end: todayEnd, dateStr: todayStr } = getDhakaDayRange();
+  const [, todayMonth, todayDay] = todayStr.split("-").map(Number);
 
-  const [settings, pendingReverts, pendingBookings, lowStockRaw] =
-    await Promise.all([
+  const [
+    settings,
+    pendingReverts,
+    pendingBookings,
+    lowStockRaw,
+    dueReminders,
+    bdayCustomers,
+    bdayStaff,
+  ] = await Promise.all([
       prisma.garageSettings.findUnique({
         where: { id: "default" },
         select: { name: true },
@@ -48,11 +58,39 @@ export default async function AdminLayout({
             take: 50,
           })
         : Promise.resolve([]),
+      prisma.reminder.findMany({
+        where: { isCompleted: false, remindAt: { lt: todayEnd } },
+        orderBy: { remindAt: "asc" },
+        take: 15,
+      }),
+      prisma.customer.findMany({
+        where: { birthDate: { not: null } },
+        select: { id: true, name: true, phone: true, birthDate: true },
+      }),
+      prisma.user.findMany({
+        where: { isActive: true, birthDate: { not: null } },
+        select: { id: true, name: true, phone: true, birthDate: true },
+      }),
     ]);
 
   const lowStock = lowStockRaw
     .filter((p) => p.quantity <= p.minStockLevel)
     .slice(0, 8);
+
+  const todaysBirthdays = [
+    ...bdayCustomers
+      .filter((c) => {
+        const [, m, d] = toDhakaDateString(c.birthDate!).split("-").map(Number);
+        return m === todayMonth && d === todayDay;
+      })
+      .map((c) => ({ id: c.id, name: c.name, phone: c.phone, kind: "Customer" })),
+    ...bdayStaff
+      .filter((s) => {
+        const [, m, d] = toDhakaDateString(s.birthDate!).split("-").map(Number);
+        return m === todayMonth && d === todayDay;
+      })
+      .map((s) => ({ id: s.id, name: s.name, phone: s.phone, kind: "Staff" })),
+  ];
 
   return (
     <AdminShell
@@ -83,6 +121,12 @@ export default async function AdminLayout({
           name: p.name,
           quantity: p.quantity,
         })),
+        reminders: dueReminders.map((r) => ({
+          id: r.id,
+          title: r.title,
+          remindDate: toDhakaDateString(r.remindAt),
+        })),
+        birthdays: todaysBirthdays,
       }}
     >
       {children}

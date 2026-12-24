@@ -26,9 +26,13 @@ import {
   AlertTriangle,
   CalendarCheck2,
   RotateCcw,
+  CalendarDays,
+  Cake,
+  Check,
 } from "lucide-react";
 import { toast } from "sonner";
 import { signOut } from "@/lib/auth-client";
+import { toggleReminderComplete } from "@/actions/calendar";
 import { cn } from "@/lib/utils";
 import { useLang } from "@/lib/i18n";
 import { LangToggle } from "@/components/shared/LangToggle";
@@ -48,6 +52,7 @@ const NAV_ITEMS: NavItem[] = [
   { href: "/admin/pos", label: "Parts POS", labelBn: "পার্টস বিক্রি", icon: ShoppingCart, roles: ["OWNER", "MANAGER", "STAFF"] },
   { href: "/admin/jobs", label: "Service Jobs", labelBn: "সার্ভিস জব", icon: Wrench, roles: ["OWNER", "MANAGER", "STAFF"] },
   { href: "/admin/daily-service", label: "Daily Service", labelBn: "দৈনিক সার্ভিস", icon: CalendarCheck, roles: ["OWNER", "MANAGER", "STAFF"] },
+  { href: "/admin/calendar", label: "Calendar", labelBn: "ক্যালেন্ডার", icon: CalendarDays, roles: ["OWNER", "MANAGER", "STAFF"] },
   { href: "/admin/inventory", label: "Inventory", labelBn: "ইনভেন্টরি", icon: Package, roles: ["OWNER", "MANAGER"] },
   { href: "/admin/suppliers", label: "Suppliers", labelBn: "সাপ্লায়ার", icon: Truck, roles: ["OWNER", "MANAGER"] },
   { href: "/admin/customers", label: "Customers", labelBn: "কাস্টমার", icon: Users, roles: ["OWNER", "MANAGER", "STAFF"] },
@@ -71,6 +76,8 @@ interface AdminNotifications {
   }[];
   bookings: { id: string; name: string; bikeModel: string }[];
   lowStock: { id: string; name: string; quantity: number }[];
+  reminders: { id: string; title: string; remindDate: string }[];
+  birthdays: { id: string; name: string; phone: string | null; kind: string }[];
 }
 
 export function AdminShell({
@@ -93,7 +100,9 @@ export function AdminShell({
   const totalNotifs =
     notifications.reverts.length +
     notifications.bookings.length +
-    notifications.lowStock.length;
+    notifications.lowStock.length +
+    notifications.reminders.length +
+    notifications.birthdays.length;
 
   const allowedItems = NAV_ITEMS.filter((item) => item.roles.includes(user.role));
   const bottomItems = allowedItems.slice(0, 4);
@@ -383,6 +392,73 @@ export function AdminShell({
                             </p>
                           </Link>
                           <RevertApprovalActions requestId={r.id} compact />
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {notifications.birthdays.length > 0 && (
+                    <div className="space-y-2">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-pink-700 flex items-center gap-1.5">
+                        <Cake className="h-3.5 w-3.5" />
+                        Today&apos;s Birthdays ({notifications.birthdays.length})
+                      </p>
+                      {notifications.birthdays.map((b) => (
+                        <div
+                          key={`${b.kind}-${b.id}`}
+                          className="flex items-center justify-between rounded-xl border border-pink-200 bg-pink-50/70 p-3"
+                        >
+                          <div>
+                            <p className="text-sm font-semibold text-pink-950">{b.name}</p>
+                            <p className="text-xs text-pink-700">{b.kind} Birthday Today!</p>
+                          </div>
+                          {b.phone && (
+                            <a
+                              href={`https://wa.me/${b.phone.replace(/\D/g, "")}?text=${encodeURIComponent(
+                                `Happy Birthday ${b.name}! Best wishes from Moto Bae Garage.`
+                              )}`}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="text-xs font-semibold text-orange-600 hover:underline"
+                            >
+                              WhatsApp Wish
+                            </a>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {notifications.reminders.length > 0 && (
+                    <div className="space-y-2">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-orange-700 flex items-center gap-1.5">
+                        <CalendarDays className="h-3.5 w-3.5" />
+                        Reminders Due ({notifications.reminders.length})
+                      </p>
+                      {notifications.reminders.map((r) => (
+                        <div
+                          key={r.id}
+                          className="flex items-center justify-between gap-2 rounded-xl border border-zinc-200 bg-zinc-50 p-3"
+                        >
+                          <Link
+                            href="/admin/calendar"
+                            onClick={() => setNotifOpen(false)}
+                            className="min-w-0 flex-1"
+                          >
+                            <p className="text-sm font-medium text-zinc-950 truncate">{r.title}</p>
+                            <p className="text-xs text-zinc-500">Due: {r.remindDate}</p>
+                          </Link>
+                          <button
+                            type="button"
+                            onClick={async () => {
+                              await toggleReminderComplete(r.id);
+                              toast.success("Reminder marked done");
+                              router.refresh();
+                            }}
+                            className="rounded-lg border border-zinc-300 bg-white px-2.5 py-1 text-xs font-medium text-zinc-800 hover:bg-zinc-100 flex items-center gap-1 shrink-0 cursor-pointer"
+                          >
+                            <Check className="h-3 w-3" /> Done
+                          </button>
                         </div>
                       ))}
                     </div>
