@@ -10,6 +10,7 @@ import { formatBdt } from "@/lib/money";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { StatusBadge } from "@/components/shared/StatusBadge";
+import { PrintButton } from "@/components/shared/PrintButton";
 
 interface DailyJob {
   id: string;
@@ -58,9 +59,12 @@ export function DailyServiceClient({
             Today&apos;s active jobs and incoming online bookings in one place
           </p>
         </div>
-        <Link href="/admin/jobs/new">
-          <Button size="lg">New Service Job</Button>
-        </Link>
+        <div className="no-print flex flex-wrap gap-2">
+          <PrintButton label="Print Daily Sheet" />
+          <Link href="/admin/jobs/new">
+            <Button size="lg">New Service Job</Button>
+          </Link>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">

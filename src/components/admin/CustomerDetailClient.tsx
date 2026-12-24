@@ -13,6 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { StatusBadge } from "@/components/shared/StatusBadge";
+import { PrintButton } from "@/components/shared/PrintButton";
 
 interface DueTarget {
   type: "SALE" | "JOB";
@@ -91,11 +92,14 @@ export function CustomerDetailClient({
             </p>
           </div>
         </div>
-        <div className="text-right">
-          <p className="text-xs text-zinc-400">Total Due</p>
-          <p className={`text-xl font-bold ${totalDue > 0 ? "text-amber-400" : "text-emerald-400"}`}>
-            {formatBdt(totalDue)}
-          </p>
+        <div className="flex items-center gap-4">
+          <PrintButton label="Print Statement" />
+          <div className="text-right">
+            <p className="text-xs text-zinc-400">Total Due</p>
+            <p className={`text-xl font-bold ${totalDue > 0 ? "text-amber-400" : "text-emerald-400"}`}>
+              {formatBdt(totalDue)}
+            </p>
+          </div>
         </div>
       </div>
 

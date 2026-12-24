@@ -7,6 +7,7 @@ import { formatDhakaDateTime } from "@/lib/timezone";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { StatusBadge } from "@/components/shared/StatusBadge";
+import { PrintButton } from "@/components/shared/PrintButton";
 
 export const dynamic = "force-dynamic";
 
@@ -32,12 +33,15 @@ export default async function JobsListPage() {
             Track bike servicing from Waiting → In Progress → Ready → Delivered
           </p>
         </div>
-        <Link href="/admin/jobs/new">
-          <Button size="lg">
-            <Plus className="h-5 w-5" />
-            New Service Job
-          </Button>
-        </Link>
+        <div className="no-print flex flex-wrap gap-2">
+          <PrintButton label="Print Jobs" />
+          <Link href="/admin/jobs/new">
+            <Button size="lg">
+              <Plus className="h-5 w-5" />
+              New Service Job
+            </Button>
+          </Link>
+        </div>
       </div>
 
       {jobs.length === 0 ? (

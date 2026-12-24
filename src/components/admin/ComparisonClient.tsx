@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { PrintButton } from "@/components/shared/PrintButton";
 
 function pctChange(curr: number, prev: number): string {
   if (prev === 0) return curr === 0 ? "0%" : "+100%";
@@ -85,9 +86,12 @@ export function ComparisonClient({
             {labelA} vs {labelB} (same-day count for unfinished month)
           </p>
         </div>
-        <Button variant="outline" onClick={() => router.push("/admin/comparison")}>
-          Reset to This Month vs Prev Month
-        </Button>
+        <div className="no-print flex flex-wrap gap-2">
+          <PrintButton label="Print / PDF" />
+          <Button variant="outline" onClick={() => router.push("/admin/comparison")}>
+            Reset to This Month vs Prev Month
+          </Button>
+        </div>
       </div>
 
       {/* Custom Range Picker */}

@@ -18,6 +18,7 @@ import { Select } from "@/components/ui/select";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
+import { PrintButton } from "@/components/shared/PrintButton";
 
 interface ExpenseRow {
   id: string;
@@ -116,11 +117,14 @@ export function ExpensesClient({
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-white">Daily Expenses</h1>
-        <p className="text-sm text-zinc-400">
-          Record bills, snacks, rent, electricity, transport &amp; receipt photos
-        </p>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 className="text-2xl font-bold text-white">Daily Expenses</h1>
+          <p className="text-sm text-zinc-400">
+            Record bills, snacks, rent, electricity, transport &amp; receipt photos
+          </p>
+        </div>
+        <PrintButton label="Print Expenses" />
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">

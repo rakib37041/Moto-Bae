@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { PrintButton } from "@/components/shared/PrintButton";
 
 interface ClosingHistoryRow {
   id: string;
@@ -68,11 +69,14 @@ export function ClosingClient({
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-white">Daily Cash Closing</h1>
-        <p className="text-sm text-zinc-400">
-          Reconcile cash drawer for {todayDate}
-        </p>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 className="text-2xl font-bold text-white">Daily Cash Closing</h1>
+          <p className="text-sm text-zinc-400">
+            Reconcile cash drawer for {todayDate}
+          </p>
+        </div>
+        <PrintButton label="Print Closing" />
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">

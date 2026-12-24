@@ -13,6 +13,7 @@ import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
+import { PrintButton } from "@/components/shared/PrintButton";
 
 interface Category {
   id: string;
@@ -159,10 +160,13 @@ export function InventoryClient({
             {parts.length} parts • {parts.filter((p) => p.quantity <= p.minStockLevel).length} low stock
           </p>
         </div>
-        <Button size="lg" onClick={() => setShowModal(true)}>
-          <Plus className="h-5 w-5" />
-          Add New Part
-        </Button>
+        <div className="no-print flex flex-wrap gap-2">
+          <PrintButton label="Print Inventory" />
+          <Button size="lg" onClick={() => setShowModal(true)}>
+            <Plus className="h-5 w-5" />
+            Add New Part
+          </Button>
+        </div>
       </div>
 
       {/* Filters */}

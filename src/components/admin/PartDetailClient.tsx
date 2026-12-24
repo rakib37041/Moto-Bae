@@ -13,6 +13,7 @@ import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { PrintButton } from "@/components/shared/PrintButton";
 
 interface PartDetail {
   id: string;
@@ -130,9 +131,12 @@ export function PartDetailClient({
             <p className="text-xs text-zinc-400">SKU: {part.sku}</p>
           </div>
         </div>
-        <Badge variant={part.quantity <= part.minStockLevel ? "warning" : "success"}>
-          Current Stock: {part.quantity}
-        </Badge>
+        <div className="flex items-center gap-2">
+          <PrintButton label="Print History" />
+          <Badge variant={part.quantity <= part.minStockLevel ? "warning" : "success"}>
+            Current Stock: {part.quantity}
+          </Badge>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">

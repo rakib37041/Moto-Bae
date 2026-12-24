@@ -5,9 +5,35 @@
 }
 
 @media print {
-  body {
+  * {
+    box-shadow: none !important;
+  }
+  body,
+  main,
+  div {
     background: #ffffff !important;
     color: #000000 !important;
+  }
+  .text-white,
+  .text-zinc-100,
+  .text-zinc-200,
+  .text-zinc-300,
+  .text-zinc-400,
+  .text-zinc-500,
+  .text-orange-400,
+  .text-emerald-400,
+  .text-amber-400,
+  .text-sky-400,
+  .text-red-400 {
+    color: #000000 !important;
+  }
+  .border-zinc-800,
+  .border-zinc-700 {
+    border-color: #d4d4d8 !important;
+  }
+  main {
+    padding-left: 0 !important;
+    padding-bottom: 0 !important;
   }
   .no-print {
     display: none !important;

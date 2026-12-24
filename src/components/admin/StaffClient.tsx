@@ -13,6 +13,7 @@ import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { PrintButton } from "@/components/shared/PrintButton";
 
 interface StaffMember {
   id: string;
@@ -62,11 +63,14 @@ export function StaffClient({
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-white">Staff &amp; Salaries</h1>
-        <p className="text-sm text-zinc-400">
-          Pay salaries/advances and track jobs completed per mechanic
-        </p>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 className="text-2xl font-bold text-white">Staff &amp; Salaries</h1>
+          <p className="text-sm text-zinc-400">
+            Pay salaries/advances and track jobs completed per mechanic
+          </p>
+        </div>
+        <PrintButton label="Print Staff Report" />
       </div>
 
       {/* Staff Summary Cards */}

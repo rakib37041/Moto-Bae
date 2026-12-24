@@ -17,6 +17,7 @@ import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { PrintButton } from "@/components/shared/PrintButton";
 
 interface SupplierRow {
   id: string;
@@ -138,7 +139,8 @@ export function SuppliersClient({
             Total Payable: {formatBdt(suppliers.reduce((s, x) => s + x.balanceDuePaisa, 0))}
           </p>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="no-print flex flex-wrap gap-2">
+          <PrintButton label="Print Report" />
           <Button variant="outline" onClick={() => setModal("supplier")}>
             <Plus className="h-4 w-4" />
             Add Supplier
