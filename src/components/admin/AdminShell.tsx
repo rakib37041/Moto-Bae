@@ -139,21 +139,21 @@ export function AdminShell({
       </aside>
 
       {/* Mobile Top Bar */}
-      <header className="no-print md:hidden sticky top-0 z-40 flex h-14 items-center justify-between border-b border-zinc-800 bg-zinc-900/95 px-4 backdrop-blur">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-500 text-white">
-            <Bike className="h-4 w-4" />
+      <header className="no-print md:hidden sticky top-0 z-40 flex h-12 items-center justify-between border-b border-zinc-800 bg-zinc-950/90 px-4 backdrop-blur">
+        <div className="flex items-center gap-2">
+          <div className="flex h-7 w-7 items-center justify-center rounded-md bg-orange-500 text-white">
+            <Bike className="h-3.5 w-3.5" />
           </div>
-          <span className="font-bold text-sm text-white truncate max-w-[180px]">
+          <span className="font-semibold text-sm text-white truncate max-w-[200px]">
             {garageName}
           </span>
         </div>
         <button
           onClick={() => setMobileMenuOpen(true)}
-          className="flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-1.5 text-xs font-medium text-zinc-200"
+          className="rounded-full border border-zinc-800 bg-zinc-900 p-1.5 text-zinc-200"
+          aria-label="Open Menu"
         >
           <Menu className="h-4 w-4" />
-          Menu
         </button>
       </header>
 
@@ -224,7 +224,7 @@ export function AdminShell({
       </main>
 
       {/* Mobile Bottom Navigation */}
-      <nav className="no-print md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-zinc-800 bg-zinc-900/95 backdrop-blur grid grid-cols-5 h-16">
+      <nav className="no-print md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-zinc-800 bg-zinc-950/95 backdrop-blur grid grid-cols-5 h-14">
         {bottomItems.map((item) => {
           const Icon = item.icon;
           const active =
@@ -236,20 +236,20 @@ export function AdminShell({
               key={item.href}
               href={item.href}
               className={cn(
-                "flex flex-col items-center justify-center gap-1 text-[11px] font-medium",
-                active ? "text-orange-400" : "text-zinc-400"
+                "flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium",
+                active ? "text-orange-400" : "text-zinc-500"
               )}
             >
-              <Icon className="h-5 w-5" />
-              <span className="truncate max-w-[64px]">{item.label}</span>
+              <Icon className="h-4 w-4" />
+              <span className="truncate max-w-[56px]">{item.label}</span>
             </Link>
           );
         })}
         <button
           onClick={() => setMobileMenuOpen(true)}
-          className="flex flex-col items-center justify-center gap-1 text-[11px] font-medium text-zinc-400"
+          className="flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-zinc-500"
         >
-          <Menu className="h-5 w-5" />
+          <Menu className="h-4 w-4" />
           <span>More</span>
         </button>
       </nav>

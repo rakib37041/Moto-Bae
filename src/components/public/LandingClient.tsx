@@ -164,11 +164,11 @@ export function LandingClient({
   return (
     <div className="min-h-screen bg-white text-zinc-950 antialiased">
       {/* Minimal White Glass Sticky Header */}
-      <header className="sticky top-0 z-40 border-b border-zinc-200 bg-white/85 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <a href="#" className="flex items-center gap-2.5 group">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-black text-white transition-transform group-hover:scale-105">
-              <Bike className="h-4 w-4" />
+      <header className="sticky top-0 z-40 border-b border-zinc-200/80 bg-white/90 backdrop-blur-xl">
+        <div className="mx-auto flex h-14 sm:h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+          <a href="#" className="flex items-center gap-2 group">
+            <div className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-lg bg-zinc-950 text-white transition-transform group-hover:scale-105">
+              <Bike className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             </div>
             <span className="font-semibold tracking-tight text-sm sm:text-base text-zinc-950">
               {settings.name}
@@ -238,13 +238,22 @@ export function LandingClient({
             </a>
           </div>
 
-          <button
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="md:hidden rounded-lg border border-zinc-200 bg-zinc-50 p-2 text-zinc-900"
-            aria-label="Toggle Menu"
-          >
-            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+          <div className="flex md:hidden items-center gap-1.5">
+            <Link
+              href={currentUser ? (currentUser.role === "CUSTOMER" ? "/portal" : "/admin") : "/login"}
+              className="rounded-full border border-zinc-200 bg-zinc-50 p-2 text-zinc-800"
+              aria-label="Account"
+            >
+              <UserCircle className="h-4 w-4" />
+            </Link>
+            <button
+              onClick={() => setMenuOpen(!menuOpen)}
+              className="rounded-full border border-zinc-200 bg-zinc-50 p-2 text-zinc-900"
+              aria-label="Toggle Menu"
+            >
+              {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            </button>
+          </div>
         </div>
 
         {menuOpen && (
@@ -298,62 +307,64 @@ export function LandingClient({
       </header>
 
       {/* Monochrome White Editorial Hero */}
-      <section className="relative overflow-hidden pt-20 pb-20 sm:pt-28 sm:pb-28 px-4 sm:px-6">
+      <section className="relative overflow-hidden pt-12 pb-12 sm:pt-28 sm:pb-28 px-4 sm:px-6">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[500px] bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(0,0,0,0.045),transparent)]"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(0,0,0,0.04),transparent)]"
         />
-        <div className="relative mx-auto max-w-4xl text-center space-y-7">
-          <div className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-3.5 py-1.5 text-xs text-zinc-700">
-            <span className="h-1.5 w-1.5 rounded-full bg-black animate-pulse" />
+        <div className="relative mx-auto max-w-4xl text-center space-y-5 sm:space-y-7">
+          <div className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 text-[11px] sm:text-xs text-zinc-600">
+            <span className="h-1.5 w-1.5 rounded-full bg-zinc-900 animate-pulse" />
             <span>{settings.openingHours}</span>
           </div>
 
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-zinc-950 leading-[1.05]">
+          <h1 className="text-3xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-zinc-950 leading-[1.08]">
             {settings.tagline}
           </h1>
 
-          <p className="mx-auto max-w-2xl text-base sm:text-lg text-zinc-600 leading-relaxed">
+          <p className="mx-auto max-w-xl text-sm sm:text-lg text-zinc-600 leading-relaxed">
             {settings.aboutText}
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3 pt-1">
             <a href="#book" className="w-full sm:w-auto">
               <Button
                 size="lg"
-                className="w-full sm:w-auto rounded-full bg-black text-white hover:bg-zinc-800 px-8 h-12 text-sm font-semibold"
+                className="w-full sm:w-auto rounded-full bg-zinc-950 text-white hover:bg-zinc-800 px-8 h-11 sm:h-12 text-sm font-semibold"
               >
                 Book Service Now
                 <ArrowUpRight className="h-4 w-4" />
               </Button>
             </a>
-            <a href={telHref} className="w-full sm:w-auto">
-              <Button
-                size="lg"
-                variant="outline"
-                className="w-full sm:w-auto rounded-full h-12 px-6 border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-100 text-sm gap-2"
-              >
-                <Phone className="h-4 w-4" />
-                {settings.phone}
-              </Button>
-            </a>
-            <a href={waHref} target="_blank" rel="noreferrer" className="w-full sm:w-auto">
-              <Button
-                size="lg"
-                variant="ghost"
-                className="w-full sm:w-auto rounded-full h-12 px-6 text-sm text-zinc-700 hover:text-black hover:bg-zinc-100 gap-2"
-              >
-                <MessageCircle className="h-4 w-4" />
-                WhatsApp
-              </Button>
-            </a>
+            <div className="grid grid-cols-2 sm:flex gap-2 w-full sm:w-auto">
+              <a href={telHref} className="w-full sm:w-auto">
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="w-full sm:w-auto rounded-full h-11 sm:h-12 px-4 sm:px-6 border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-100 text-xs sm:text-sm gap-1.5"
+                >
+                  <Phone className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                  Call
+                </Button>
+              </a>
+              <a href={waHref} target="_blank" rel="noreferrer" className="w-full sm:w-auto">
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="w-full sm:w-auto rounded-full h-11 sm:h-12 px-4 sm:px-6 border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-100 text-xs sm:text-sm gap-1.5"
+                >
+                  <MessageCircle className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                  WhatsApp
+                </Button>
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Minimal Value Strip */}
-      <section id="about" className="border-y border-zinc-200 bg-zinc-50">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <section id="about" className="border-y border-zinc-200 bg-zinc-50/70">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-12 grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-8">
           {[
             {
               icon: ShieldCheck,
@@ -456,14 +467,14 @@ export function LandingClient({
             </div>
           </div>
 
-          {/* Pill Category Filter */}
-          <div className="flex flex-wrap gap-2">
+          {/* Pill Category Filter (horizontal scroll on mobile) */}
+          <div className="flex flex-nowrap overflow-x-auto sm:flex-wrap gap-2 pb-1 no-scrollbar">
             <button
               type="button"
               onClick={() => setPartCat("ALL")}
-              className={`rounded-full px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+              className={`shrink-0 rounded-full px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                 partCat === "ALL"
-                  ? "bg-black text-white"
+                  ? "bg-zinc-950 text-white"
                   : "border border-zinc-300 bg-white text-zinc-600 hover:text-black"
               }`}
             >
@@ -474,9 +485,9 @@ export function LandingClient({
                 key={c.id}
                 type="button"
                 onClick={() => setPartCat(c.id)}
-                className={`rounded-full px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                className={`shrink-0 rounded-full px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                   partCat === c.id
-                    ? "bg-black text-white"
+                    ? "bg-zinc-950 text-white"
                     : "border border-zinc-300 bg-white text-zinc-600 hover:text-black"
                 }`}
               >
