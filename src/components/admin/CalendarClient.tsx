@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { useRouter } from "next/navigation";
 import {
   ChevronLeft,
   ChevronRight,
@@ -68,7 +67,6 @@ export function CalendarClient({
   birthdays: BirthdayPerson[];
   customers: { id: string; name: string; phone: string }[];
 }) {
-  const router = useRouter();
   const [initY, initM] = todayStr.split("-").map(Number);
   const [year, setYear] = useState(initY);
   const [month, setMonth] = useState(initM); // 1-12
@@ -125,41 +123,47 @@ export function CalendarClient({
   async function handleAddReminder(e: React.FormEvent) {
     e.preventDefault();
     setSaving(true);
-    const res = await createReminder({
-      title,
-      remindDate: selectedDate,
-      type,
-      customerId,
-      notes,
-    });
-    setSaving(false);
-    if (res.error) return toast.error(res.error);
-    toast.success("Reminder added");
-    setTitle("");
-    setNotes("");
-    router.refresh();
+    try {
+      const res = await createReminder({
+        title,
+        remindDate: selectedDate,
+        type,
+        customerId,
+        notes,
+      });
+      if (res.error) return toast.error(res.error);
+      toast.success("Reminder added");
+      setTitle("");
+      setNotes("");
+    } catch {
+      toast.error("Failed to save reminder");
+    } finally {
+      setSaving(false);
+    }
   }
 
   async function handleToggle(id: string) {
     await toggleReminderComplete(id);
-    router.refresh();
   }
 
   async function handleDelete(id: string) {
     await deleteReminder(id);
     toast.success("Reminder deleted");
-    router.refresh();
   }
 
   async function handleSaveBirthday(e: React.FormEvent) {
     e.preventDefault();
     if (!bdayCustomerId || !bdayDate) return;
     setSaving(true);
-    await setCustomerBirthDate(bdayCustomerId, bdayDate);
-    setSaving(false);
-    toast.success("Birthday saved!");
-    setBdayDate("");
-    router.refresh();
+    try {
+      await setCustomerBirthDate(bdayCustomerId, bdayDate);
+      toast.success("Birthday saved!");
+      setBdayDate("");
+    } catch {
+      toast.error("Failed to save birthday");
+    } finally {
+      setSaving(false);
+    }
   }
 
   const selectedReminders = reminders.filter((r) => r.remindDate === selectedDate);

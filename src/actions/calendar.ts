@@ -35,7 +35,6 @@ export async function createReminder(input: unknown) {
   });
 
   revalidatePath("/admin/calendar");
-  revalidatePath("/admin");
   return { success: true };
 }
 
@@ -47,7 +46,6 @@ export async function toggleReminderComplete(id: string) {
     data: { isCompleted: !r.isCompleted },
   });
   revalidatePath("/admin/calendar");
-  revalidatePath("/admin");
   return { success: true };
 }
 
@@ -55,7 +53,6 @@ export async function deleteReminder(id: string) {
   await requireApiRole(["OWNER", "MANAGER", "STAFF"]);
   await prisma.reminder.delete({ where: { id } });
   revalidatePath("/admin/calendar");
-  revalidatePath("/admin");
   return { success: true };
 }
 
