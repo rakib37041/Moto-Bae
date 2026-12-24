@@ -71,6 +71,7 @@ export const ModelName = {
   Booking: 'Booking',
   ServiceJob: 'ServiceJob',
   ServiceJobPart: 'ServiceJobPart',
+  JobRevertRequest: 'JobRevertRequest',
   Payment: 'Payment',
   ExpenseCategory: 'ExpenseCategory',
   Expense: 'Expense',
@@ -408,6 +409,23 @@ export const ServiceJobPartScalarFieldEnum = {
 } as const
 
 export type ServiceJobPartScalarFieldEnum = (typeof ServiceJobPartScalarFieldEnum)[keyof typeof ServiceJobPartScalarFieldEnum]
+
+
+export const JobRevertRequestScalarFieldEnum = {
+  id: 'id',
+  jobId: 'jobId',
+  fromStatus: 'fromStatus',
+  toStatus: 'toStatus',
+  note: 'note',
+  status: 'status',
+  requestedById: 'requestedById',
+  reviewedById: 'reviewedById',
+  reviewNote: 'reviewNote',
+  createdAt: 'createdAt',
+  reviewedAt: 'reviewedAt'
+} as const
+
+export type JobRevertRequestScalarFieldEnum = (typeof JobRevertRequestScalarFieldEnum)[keyof typeof JobRevertRequestScalarFieldEnum]
 
 
 export const PaymentScalarFieldEnum = {

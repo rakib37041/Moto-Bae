@@ -34,6 +34,7 @@ export default async function AdminHomePage() {
     expensesToday,
     staffPaymentsToday,
     cashSupplierToday,
+    pendingReverts,
   ] = await Promise.all([
     prisma.sale.findMany({
       where: { isVoided: false, createdAt: { gte: start, lt: end } },
@@ -98,6 +99,17 @@ export default async function AdminHomePage() {
           _sum: { amountPaisa: true },
         })
       : Promise.resolve({ _sum: { amountPaisa: 0 } }),
+    user.role === "OWNER"
+      ? prisma.jobRevertRequest.findMany({
+          where: { status: "PENDING" },
+          include: {
+            job: { select: { id: true, jobNo: true } },
+            requestedBy: { select: { name: true } },
+          },
+          orderBy: { createdAt: "desc" },
+          take: 5,
+        })
+      : Promise.resolve([]),
   ]);
 
   const partsSalesPaisa = salesToday.reduce((sum, s) => sum + s.subtotalPaisa, 0);
@@ -190,6 +202,36 @@ export default async function AdminHomePage() {
           )}
         </div>
       </div>
+
+      {/* Pending Revert Requests (Owner Only) */}
+      {pendingReverts.length > 0 && (
+        <Card className="border-amber-300 bg-amber-50/70">
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-semibold text-amber-900 flex items-center gap-2">
+              <AlertTriangle className="h-4 w-4 text-amber-600" />
+              Status Revert Approvals Needed ({pendingReverts.length})
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-2">
+            {pendingReverts.map((r) => (
+              <Link
+                key={r.id}
+                href={`/admin/jobs/${r.job.id}`}
+                className="flex items-center justify-between rounded-lg border border-amber-200 bg-white px-3.5 py-2.5 text-sm hover:border-amber-400"
+              >
+                <div>
+                  <span className="font-semibold text-zinc-950">{r.job.jobNo}</span>
+                  <span className="text-zinc-600">
+                    {" "}• {r.fromStatus.replace("_", " ")} → {r.toStatus.replace("_", " ")} (by {r.requestedBy.name})
+                  </span>
+                  {r.note && <p className="text-xs text-zinc-500">Note: &ldquo;{r.note}&rdquo;</p>}
+                </div>
+                <span className="text-xs font-semibold text-orange-600 shrink-0">Review →</span>
+              </Link>
+            ))}
+          </CardContent>
+        </Card>
+      )}
 
       {/* KPI Grid */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">

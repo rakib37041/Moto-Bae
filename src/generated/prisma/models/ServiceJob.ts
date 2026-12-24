@@ -382,6 +382,7 @@ export type ServiceJobWhereInput = {
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   parts?: Prisma.ServiceJobPartListRelationFilter
   payments?: Prisma.PaymentListRelationFilter
+  revertRequests?: Prisma.JobRevertRequestListRelationFilter
 }
 
 export type ServiceJobOrderByWithRelationInput = {
@@ -413,6 +414,7 @@ export type ServiceJobOrderByWithRelationInput = {
   createdBy?: Prisma.UserOrderByWithRelationInput
   parts?: Prisma.ServiceJobPartOrderByRelationAggregateInput
   payments?: Prisma.PaymentOrderByRelationAggregateInput
+  revertRequests?: Prisma.JobRevertRequestOrderByRelationAggregateInput
 }
 
 export type ServiceJobWhereUniqueInput = Prisma.AtLeast<{
@@ -447,6 +449,7 @@ export type ServiceJobWhereUniqueInput = Prisma.AtLeast<{
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   parts?: Prisma.ServiceJobPartListRelationFilter
   payments?: Prisma.PaymentListRelationFilter
+  revertRequests?: Prisma.JobRevertRequestListRelationFilter
 }, "id" | "jobNo">
 
 export type ServiceJobOrderByWithAggregationInput = {
@@ -532,6 +535,7 @@ export type ServiceJobCreateInput = {
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedJobsInput
   parts?: Prisma.ServiceJobPartCreateNestedManyWithoutJobInput
   payments?: Prisma.PaymentCreateNestedManyWithoutJobInput
+  revertRequests?: Prisma.JobRevertRequestCreateNestedManyWithoutJobInput
 }
 
 export type ServiceJobUncheckedCreateInput = {
@@ -559,6 +563,7 @@ export type ServiceJobUncheckedCreateInput = {
   updatedAt?: Date | string
   parts?: Prisma.ServiceJobPartUncheckedCreateNestedManyWithoutJobInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutJobInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutJobInput
 }
 
 export type ServiceJobUpdateInput = {
@@ -586,6 +591,7 @@ export type ServiceJobUpdateInput = {
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedJobsNestedInput
   parts?: Prisma.ServiceJobPartUpdateManyWithoutJobNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutJobNestedInput
+  revertRequests?: Prisma.JobRevertRequestUpdateManyWithoutJobNestedInput
 }
 
 export type ServiceJobUncheckedUpdateInput = {
@@ -613,6 +619,7 @@ export type ServiceJobUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parts?: Prisma.ServiceJobPartUncheckedUpdateManyWithoutJobNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutJobNestedInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutJobNestedInput
 }
 
 export type ServiceJobCreateManyInput = {
@@ -987,6 +994,20 @@ export type ServiceJobUpdateOneRequiredWithoutPartsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ServiceJobUpdateToOneWithWhereWithoutPartsInput, Prisma.ServiceJobUpdateWithoutPartsInput>, Prisma.ServiceJobUncheckedUpdateWithoutPartsInput>
 }
 
+export type ServiceJobCreateNestedOneWithoutRevertRequestsInput = {
+  create?: Prisma.XOR<Prisma.ServiceJobCreateWithoutRevertRequestsInput, Prisma.ServiceJobUncheckedCreateWithoutRevertRequestsInput>
+  connectOrCreate?: Prisma.ServiceJobCreateOrConnectWithoutRevertRequestsInput
+  connect?: Prisma.ServiceJobWhereUniqueInput
+}
+
+export type ServiceJobUpdateOneRequiredWithoutRevertRequestsNestedInput = {
+  create?: Prisma.XOR<Prisma.ServiceJobCreateWithoutRevertRequestsInput, Prisma.ServiceJobUncheckedCreateWithoutRevertRequestsInput>
+  connectOrCreate?: Prisma.ServiceJobCreateOrConnectWithoutRevertRequestsInput
+  upsert?: Prisma.ServiceJobUpsertWithoutRevertRequestsInput
+  connect?: Prisma.ServiceJobWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ServiceJobUpdateToOneWithWhereWithoutRevertRequestsInput, Prisma.ServiceJobUpdateWithoutRevertRequestsInput>, Prisma.ServiceJobUncheckedUpdateWithoutRevertRequestsInput>
+}
+
 export type ServiceJobCreateNestedOneWithoutPaymentsInput = {
   create?: Prisma.XOR<Prisma.ServiceJobCreateWithoutPaymentsInput, Prisma.ServiceJobUncheckedCreateWithoutPaymentsInput>
   connectOrCreate?: Prisma.ServiceJobCreateOrConnectWithoutPaymentsInput
@@ -1027,6 +1048,7 @@ export type ServiceJobCreateWithoutAssignedMechanicInput = {
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedJobsInput
   parts?: Prisma.ServiceJobPartCreateNestedManyWithoutJobInput
   payments?: Prisma.PaymentCreateNestedManyWithoutJobInput
+  revertRequests?: Prisma.JobRevertRequestCreateNestedManyWithoutJobInput
 }
 
 export type ServiceJobUncheckedCreateWithoutAssignedMechanicInput = {
@@ -1053,6 +1075,7 @@ export type ServiceJobUncheckedCreateWithoutAssignedMechanicInput = {
   updatedAt?: Date | string
   parts?: Prisma.ServiceJobPartUncheckedCreateNestedManyWithoutJobInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutJobInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutJobInput
 }
 
 export type ServiceJobCreateOrConnectWithoutAssignedMechanicInput = {
@@ -1089,6 +1112,7 @@ export type ServiceJobCreateWithoutCreatedByInput = {
   assignedMechanic?: Prisma.UserCreateNestedOneWithoutAssignedJobsInput
   parts?: Prisma.ServiceJobPartCreateNestedManyWithoutJobInput
   payments?: Prisma.PaymentCreateNestedManyWithoutJobInput
+  revertRequests?: Prisma.JobRevertRequestCreateNestedManyWithoutJobInput
 }
 
 export type ServiceJobUncheckedCreateWithoutCreatedByInput = {
@@ -1115,6 +1139,7 @@ export type ServiceJobUncheckedCreateWithoutCreatedByInput = {
   updatedAt?: Date | string
   parts?: Prisma.ServiceJobPartUncheckedCreateNestedManyWithoutJobInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutJobInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutJobInput
 }
 
 export type ServiceJobCreateOrConnectWithoutCreatedByInput = {
@@ -1211,6 +1236,7 @@ export type ServiceJobCreateWithoutCustomerInput = {
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedJobsInput
   parts?: Prisma.ServiceJobPartCreateNestedManyWithoutJobInput
   payments?: Prisma.PaymentCreateNestedManyWithoutJobInput
+  revertRequests?: Prisma.JobRevertRequestCreateNestedManyWithoutJobInput
 }
 
 export type ServiceJobUncheckedCreateWithoutCustomerInput = {
@@ -1237,6 +1263,7 @@ export type ServiceJobUncheckedCreateWithoutCustomerInput = {
   updatedAt?: Date | string
   parts?: Prisma.ServiceJobPartUncheckedCreateNestedManyWithoutJobInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutJobInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutJobInput
 }
 
 export type ServiceJobCreateOrConnectWithoutCustomerInput = {
@@ -1289,6 +1316,7 @@ export type ServiceJobCreateWithoutBikeInput = {
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedJobsInput
   parts?: Prisma.ServiceJobPartCreateNestedManyWithoutJobInput
   payments?: Prisma.PaymentCreateNestedManyWithoutJobInput
+  revertRequests?: Prisma.JobRevertRequestCreateNestedManyWithoutJobInput
 }
 
 export type ServiceJobUncheckedCreateWithoutBikeInput = {
@@ -1315,6 +1343,7 @@ export type ServiceJobUncheckedCreateWithoutBikeInput = {
   updatedAt?: Date | string
   parts?: Prisma.ServiceJobPartUncheckedCreateNestedManyWithoutJobInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutJobInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutJobInput
 }
 
 export type ServiceJobCreateOrConnectWithoutBikeInput = {
@@ -1367,6 +1396,7 @@ export type ServiceJobCreateWithoutPartsInput = {
   assignedMechanic?: Prisma.UserCreateNestedOneWithoutAssignedJobsInput
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedJobsInput
   payments?: Prisma.PaymentCreateNestedManyWithoutJobInput
+  revertRequests?: Prisma.JobRevertRequestCreateNestedManyWithoutJobInput
 }
 
 export type ServiceJobUncheckedCreateWithoutPartsInput = {
@@ -1393,6 +1423,7 @@ export type ServiceJobUncheckedCreateWithoutPartsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutJobInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutJobInput
 }
 
 export type ServiceJobCreateOrConnectWithoutPartsInput = {
@@ -1435,6 +1466,7 @@ export type ServiceJobUpdateWithoutPartsInput = {
   assignedMechanic?: Prisma.UserUpdateOneWithoutAssignedJobsNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedJobsNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutJobNestedInput
+  revertRequests?: Prisma.JobRevertRequestUpdateManyWithoutJobNestedInput
 }
 
 export type ServiceJobUncheckedUpdateWithoutPartsInput = {
@@ -1460,6 +1492,131 @@ export type ServiceJobUncheckedUpdateWithoutPartsInput = {
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutJobNestedInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutJobNestedInput
+}
+
+export type ServiceJobCreateWithoutRevertRequestsInput = {
+  id?: string
+  jobNo: string
+  mileage?: number | null
+  problem: string
+  notes?: string | null
+  status?: $Enums.JobStatus
+  labourChargePaisa?: number
+  partsTotalPaisa?: number
+  discountPaisa?: number
+  totalPaisa?: number
+  paidPaisa?: number
+  duePaisa?: number
+  isVoided?: boolean
+  voidReason?: string | null
+  voidedAt?: Date | string | null
+  deliveredAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  customer: Prisma.CustomerCreateNestedOneWithoutJobsInput
+  bike: Prisma.BikeCreateNestedOneWithoutJobsInput
+  assignedMechanic?: Prisma.UserCreateNestedOneWithoutAssignedJobsInput
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedJobsInput
+  parts?: Prisma.ServiceJobPartCreateNestedManyWithoutJobInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutJobInput
+}
+
+export type ServiceJobUncheckedCreateWithoutRevertRequestsInput = {
+  id?: string
+  jobNo: string
+  customerId: string
+  bikeId: string
+  mileage?: number | null
+  problem: string
+  notes?: string | null
+  assignedMechanicId?: string | null
+  status?: $Enums.JobStatus
+  labourChargePaisa?: number
+  partsTotalPaisa?: number
+  discountPaisa?: number
+  totalPaisa?: number
+  paidPaisa?: number
+  duePaisa?: number
+  isVoided?: boolean
+  voidReason?: string | null
+  voidedAt?: Date | string | null
+  deliveredAt?: Date | string | null
+  createdById: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  parts?: Prisma.ServiceJobPartUncheckedCreateNestedManyWithoutJobInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutJobInput
+}
+
+export type ServiceJobCreateOrConnectWithoutRevertRequestsInput = {
+  where: Prisma.ServiceJobWhereUniqueInput
+  create: Prisma.XOR<Prisma.ServiceJobCreateWithoutRevertRequestsInput, Prisma.ServiceJobUncheckedCreateWithoutRevertRequestsInput>
+}
+
+export type ServiceJobUpsertWithoutRevertRequestsInput = {
+  update: Prisma.XOR<Prisma.ServiceJobUpdateWithoutRevertRequestsInput, Prisma.ServiceJobUncheckedUpdateWithoutRevertRequestsInput>
+  create: Prisma.XOR<Prisma.ServiceJobCreateWithoutRevertRequestsInput, Prisma.ServiceJobUncheckedCreateWithoutRevertRequestsInput>
+  where?: Prisma.ServiceJobWhereInput
+}
+
+export type ServiceJobUpdateToOneWithWhereWithoutRevertRequestsInput = {
+  where?: Prisma.ServiceJobWhereInput
+  data: Prisma.XOR<Prisma.ServiceJobUpdateWithoutRevertRequestsInput, Prisma.ServiceJobUncheckedUpdateWithoutRevertRequestsInput>
+}
+
+export type ServiceJobUpdateWithoutRevertRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  jobNo?: Prisma.StringFieldUpdateOperationsInput | string
+  mileage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  problem?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumJobStatusFieldUpdateOperationsInput | $Enums.JobStatus
+  labourChargePaisa?: Prisma.IntFieldUpdateOperationsInput | number
+  partsTotalPaisa?: Prisma.IntFieldUpdateOperationsInput | number
+  discountPaisa?: Prisma.IntFieldUpdateOperationsInput | number
+  totalPaisa?: Prisma.IntFieldUpdateOperationsInput | number
+  paidPaisa?: Prisma.IntFieldUpdateOperationsInput | number
+  duePaisa?: Prisma.IntFieldUpdateOperationsInput | number
+  isVoided?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutJobsNestedInput
+  bike?: Prisma.BikeUpdateOneRequiredWithoutJobsNestedInput
+  assignedMechanic?: Prisma.UserUpdateOneWithoutAssignedJobsNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedJobsNestedInput
+  parts?: Prisma.ServiceJobPartUpdateManyWithoutJobNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutJobNestedInput
+}
+
+export type ServiceJobUncheckedUpdateWithoutRevertRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  jobNo?: Prisma.StringFieldUpdateOperationsInput | string
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  bikeId?: Prisma.StringFieldUpdateOperationsInput | string
+  mileage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  problem?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedMechanicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumJobStatusFieldUpdateOperationsInput | $Enums.JobStatus
+  labourChargePaisa?: Prisma.IntFieldUpdateOperationsInput | number
+  partsTotalPaisa?: Prisma.IntFieldUpdateOperationsInput | number
+  discountPaisa?: Prisma.IntFieldUpdateOperationsInput | number
+  totalPaisa?: Prisma.IntFieldUpdateOperationsInput | number
+  paidPaisa?: Prisma.IntFieldUpdateOperationsInput | number
+  duePaisa?: Prisma.IntFieldUpdateOperationsInput | number
+  isVoided?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parts?: Prisma.ServiceJobPartUncheckedUpdateManyWithoutJobNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutJobNestedInput
 }
 
@@ -1487,6 +1644,7 @@ export type ServiceJobCreateWithoutPaymentsInput = {
   assignedMechanic?: Prisma.UserCreateNestedOneWithoutAssignedJobsInput
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedJobsInput
   parts?: Prisma.ServiceJobPartCreateNestedManyWithoutJobInput
+  revertRequests?: Prisma.JobRevertRequestCreateNestedManyWithoutJobInput
 }
 
 export type ServiceJobUncheckedCreateWithoutPaymentsInput = {
@@ -1513,6 +1671,7 @@ export type ServiceJobUncheckedCreateWithoutPaymentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   parts?: Prisma.ServiceJobPartUncheckedCreateNestedManyWithoutJobInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutJobInput
 }
 
 export type ServiceJobCreateOrConnectWithoutPaymentsInput = {
@@ -1555,6 +1714,7 @@ export type ServiceJobUpdateWithoutPaymentsInput = {
   assignedMechanic?: Prisma.UserUpdateOneWithoutAssignedJobsNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedJobsNestedInput
   parts?: Prisma.ServiceJobPartUpdateManyWithoutJobNestedInput
+  revertRequests?: Prisma.JobRevertRequestUpdateManyWithoutJobNestedInput
 }
 
 export type ServiceJobUncheckedUpdateWithoutPaymentsInput = {
@@ -1581,6 +1741,7 @@ export type ServiceJobUncheckedUpdateWithoutPaymentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parts?: Prisma.ServiceJobPartUncheckedUpdateManyWithoutJobNestedInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutJobNestedInput
 }
 
 export type ServiceJobCreateManyAssignedMechanicInput = {
@@ -1655,6 +1816,7 @@ export type ServiceJobUpdateWithoutAssignedMechanicInput = {
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedJobsNestedInput
   parts?: Prisma.ServiceJobPartUpdateManyWithoutJobNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutJobNestedInput
+  revertRequests?: Prisma.JobRevertRequestUpdateManyWithoutJobNestedInput
 }
 
 export type ServiceJobUncheckedUpdateWithoutAssignedMechanicInput = {
@@ -1681,6 +1843,7 @@ export type ServiceJobUncheckedUpdateWithoutAssignedMechanicInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parts?: Prisma.ServiceJobPartUncheckedUpdateManyWithoutJobNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutJobNestedInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutJobNestedInput
 }
 
 export type ServiceJobUncheckedUpdateManyWithoutAssignedMechanicInput = {
@@ -1731,6 +1894,7 @@ export type ServiceJobUpdateWithoutCreatedByInput = {
   assignedMechanic?: Prisma.UserUpdateOneWithoutAssignedJobsNestedInput
   parts?: Prisma.ServiceJobPartUpdateManyWithoutJobNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutJobNestedInput
+  revertRequests?: Prisma.JobRevertRequestUpdateManyWithoutJobNestedInput
 }
 
 export type ServiceJobUncheckedUpdateWithoutCreatedByInput = {
@@ -1757,6 +1921,7 @@ export type ServiceJobUncheckedUpdateWithoutCreatedByInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parts?: Prisma.ServiceJobPartUncheckedUpdateManyWithoutJobNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutJobNestedInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutJobNestedInput
 }
 
 export type ServiceJobUncheckedUpdateManyWithoutCreatedByInput = {
@@ -1831,6 +1996,7 @@ export type ServiceJobUpdateWithoutCustomerInput = {
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedJobsNestedInput
   parts?: Prisma.ServiceJobPartUpdateManyWithoutJobNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutJobNestedInput
+  revertRequests?: Prisma.JobRevertRequestUpdateManyWithoutJobNestedInput
 }
 
 export type ServiceJobUncheckedUpdateWithoutCustomerInput = {
@@ -1857,6 +2023,7 @@ export type ServiceJobUncheckedUpdateWithoutCustomerInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parts?: Prisma.ServiceJobPartUncheckedUpdateManyWithoutJobNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutJobNestedInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutJobNestedInput
 }
 
 export type ServiceJobUncheckedUpdateManyWithoutCustomerInput = {
@@ -1931,6 +2098,7 @@ export type ServiceJobUpdateWithoutBikeInput = {
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedJobsNestedInput
   parts?: Prisma.ServiceJobPartUpdateManyWithoutJobNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutJobNestedInput
+  revertRequests?: Prisma.JobRevertRequestUpdateManyWithoutJobNestedInput
 }
 
 export type ServiceJobUncheckedUpdateWithoutBikeInput = {
@@ -1957,6 +2125,7 @@ export type ServiceJobUncheckedUpdateWithoutBikeInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parts?: Prisma.ServiceJobPartUncheckedUpdateManyWithoutJobNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutJobNestedInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutJobNestedInput
 }
 
 export type ServiceJobUncheckedUpdateManyWithoutBikeInput = {
@@ -1991,11 +2160,13 @@ export type ServiceJobUncheckedUpdateManyWithoutBikeInput = {
 export type ServiceJobCountOutputType = {
   parts: number
   payments: number
+  revertRequests: number
 }
 
 export type ServiceJobCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   parts?: boolean | ServiceJobCountOutputTypeCountPartsArgs
   payments?: boolean | ServiceJobCountOutputTypeCountPaymentsArgs
+  revertRequests?: boolean | ServiceJobCountOutputTypeCountRevertRequestsArgs
 }
 
 /**
@@ -2020,6 +2191,13 @@ export type ServiceJobCountOutputTypeCountPartsArgs<ExtArgs extends runtime.Type
  */
 export type ServiceJobCountOutputTypeCountPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.PaymentWhereInput
+}
+
+/**
+ * ServiceJobCountOutputType without action
+ */
+export type ServiceJobCountOutputTypeCountRevertRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.JobRevertRequestWhereInput
 }
 
 
@@ -2052,6 +2230,7 @@ export type ServiceJobSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   parts?: boolean | Prisma.ServiceJob$partsArgs<ExtArgs>
   payments?: boolean | Prisma.ServiceJob$paymentsArgs<ExtArgs>
+  revertRequests?: boolean | Prisma.ServiceJob$revertRequestsArgs<ExtArgs>
   _count?: boolean | Prisma.ServiceJobCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["serviceJob"]>
 
@@ -2146,6 +2325,7 @@ export type ServiceJobInclude<ExtArgs extends runtime.Types.Extensions.InternalA
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   parts?: boolean | Prisma.ServiceJob$partsArgs<ExtArgs>
   payments?: boolean | Prisma.ServiceJob$paymentsArgs<ExtArgs>
+  revertRequests?: boolean | Prisma.ServiceJob$revertRequestsArgs<ExtArgs>
   _count?: boolean | Prisma.ServiceJobCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ServiceJobIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2170,6 +2350,7 @@ export type $ServiceJobPayload<ExtArgs extends runtime.Types.Extensions.Internal
     createdBy: Prisma.$UserPayload<ExtArgs>
     parts: Prisma.$ServiceJobPartPayload<ExtArgs>[]
     payments: Prisma.$PaymentPayload<ExtArgs>[]
+    revertRequests: Prisma.$JobRevertRequestPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2594,6 +2775,7 @@ export interface Prisma__ServiceJobClient<T, Null = never, ExtArgs extends runti
   createdBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   parts<T extends Prisma.ServiceJob$partsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ServiceJob$partsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ServiceJobPartPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   payments<T extends Prisma.ServiceJob$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ServiceJob$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  revertRequests<T extends Prisma.ServiceJob$revertRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ServiceJob$revertRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobRevertRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3110,6 +3292,30 @@ export type ServiceJob$paymentsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.PaymentScalarFieldEnum | Prisma.PaymentScalarFieldEnum[]
+}
+
+/**
+ * ServiceJob.revertRequests
+ */
+export type ServiceJob$revertRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the JobRevertRequest
+   */
+  select?: Prisma.JobRevertRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the JobRevertRequest
+   */
+  omit?: Prisma.JobRevertRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JobRevertRequestInclude<ExtArgs> | null
+  where?: Prisma.JobRevertRequestWhereInput
+  orderBy?: Prisma.JobRevertRequestOrderByWithRelationInput | Prisma.JobRevertRequestOrderByWithRelationInput[]
+  cursor?: Prisma.JobRevertRequestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.JobRevertRequestScalarFieldEnum | Prisma.JobRevertRequestScalarFieldEnum[]
 }
 
 /**

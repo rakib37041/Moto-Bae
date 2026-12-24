@@ -78,3 +78,12 @@ export const StaffPaymentType = {
 } as const
 
 export type StaffPaymentType = (typeof StaffPaymentType)[keyof typeof StaffPaymentType]
+
+
+export const RevertRequestStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type RevertRequestStatus = (typeof RevertRequestStatus)[keyof typeof RevertRequestStatus]

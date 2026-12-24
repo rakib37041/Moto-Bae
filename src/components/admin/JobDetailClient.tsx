@@ -12,6 +12,8 @@ import {
   CheckCircle2,
   Banknote,
   FileSpreadsheet,
+  RotateCcw,
+  Lock,
 } from "lucide-react";
 import { downloadExcelFile } from "@/lib/export-excel-client";
 import { toast } from "sonner";
@@ -21,6 +23,8 @@ import {
   updateJobDetails,
   recordJobPayment,
   voidServiceJob,
+  requestJobStatusRevert,
+  reviewJobRevertRequest,
 } from "@/actions/jobs";
 import { formatBdt } from "@/lib/money";
 import { formatDhakaDateTime } from "@/lib/timezone";
@@ -72,12 +76,26 @@ export function JobDetailClient({
   mechanics,
   garageInfo,
   canVoid,
+  userRole,
+  revertRequests,
 }: {
   job: JobData;
   availableParts: { id: string; name: string; sku: string; sellingPricePaisa: number; quantity: number }[];
   mechanics: { id: string; name: string }[];
   garageInfo: { name: string; address: string; phone: string; header: string; footer: string };
   canVoid: boolean;
+  userRole: string;
+  revertRequests: {
+    id: string;
+    fromStatus: string;
+    toStatus: string;
+    note: string | null;
+    status: string;
+    requestedByName: string;
+    reviewedByName: string | null;
+    reviewNote: string | null;
+    createdAt: string;
+  }[];
 }) {
   const router = useRouter();
   const [partId, setPartId] = useState(availableParts[0]?.id || "");
@@ -93,6 +111,20 @@ export function JobDetailClient({
   const [showPrint, setShowPrint] = useState(false);
   const [showVoid, setShowVoid] = useState(false);
   const [voidReason, setVoidReason] = useState("");
+  const [showRevertModal, setShowRevertModal] = useState(false);
+  const [revertTargetStatus, setRevertTargetStatus] = useState<"WAITING" | "IN_PROGRESS" | "READY">("WAITING");
+  const [revertNote, setRevertNote] = useState("");
+
+  const statuses: ("WAITING" | "IN_PROGRESS" | "READY" | "DELIVERED")[] = [
+    "WAITING",
+    "IN_PROGRESS",
+    "READY",
+    "DELIVERED",
+  ];
+  const currIdx = statuses.indexOf(job.status as typeof statuses[number]);
+  const prevStatuses = statuses.slice(0, Math.max(0, currIdx)) as ("WAITING" | "IN_PROGRESS" | "READY")[];
+  const pendingRevert = revertRequests.find((r) => r.status === "PENDING");
+  const isOwner = userRole === "OWNER";
 
   async function handleStatusChange(nextStatus: "WAITING" | "IN_PROGRESS" | "READY" | "DELIVERED") {
     setBusy(true);
@@ -100,6 +132,42 @@ export function JobDetailClient({
     setBusy(false);
     if (res.error) return toast.error(res.error);
     toast.success(`Job marked as ${nextStatus.replace("_", " ")}`);
+    router.refresh();
+  }
+
+  async function handleRevertSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    if (isOwner) {
+      const res = await updateJobDetails({
+        jobId: job.id,
+        status: revertTargetStatus,
+        revertNote,
+      });
+      setBusy(false);
+      if (res.error) return toast.error(res.error);
+      toast.success(`Status reverted to ${revertTargetStatus.replace("_", " ")}`);
+    } else {
+      const res = await requestJobStatusRevert({
+        jobId: job.id,
+        toStatus: revertTargetStatus,
+        note: revertNote,
+      });
+      setBusy(false);
+      if (res.error) return toast.error(res.error);
+      toast.success("Revert request sent to Owner for approval");
+    }
+    setShowRevertModal(false);
+    setRevertNote("");
+    router.refresh();
+  }
+
+  async function handleReviewRevert(requestId: string, decision: "APPROVED" | "REJECTED") {
+    setBusy(true);
+    const res = await reviewJobRevertRequest({ requestId, decision });
+    setBusy(false);
+    if (res.error) return toast.error(res.error);
+    toast.success(decision === "APPROVED" ? "Status reverted!" : "Revert request rejected");
     router.refresh();
   }
 
@@ -168,13 +236,6 @@ export function JobDetailClient({
     router.refresh();
   }
 
-  const statuses: ("WAITING" | "IN_PROGRESS" | "READY" | "DELIVERED")[] = [
-    "WAITING",
-    "IN_PROGRESS",
-    "READY",
-    "DELIVERED",
-  ];
-
   return (
     <div className="space-y-6">
       <div className="no-print flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -211,20 +272,85 @@ export function JobDetailClient({
       {/* Status Stepper */}
       {!job.isVoided && (
         <Card className="no-print">
-          <CardContent className="p-4 flex flex-wrap gap-2">
-            {statuses.map((st) => (
-              <Button
-                key={st}
-                size="lg"
-                variant={job.status === st ? "default" : "outline"}
-                disabled={busy || job.status === st}
-                onClick={() => handleStatusChange(st)}
-                className="flex-1 min-w-[120px]"
-              >
-                {job.status === st && <CheckCircle2 className="h-4 w-4" />}
-                {st.replace("_", " ")}
-              </Button>
-            ))}
+          <CardContent className="p-4 space-y-3">
+            <div className="flex flex-wrap gap-2">
+              {statuses.map((st, idx) => {
+                const isCurrent = job.status === st;
+                const isPrevious = idx < currIdx;
+                return (
+                  <Button
+                    key={st}
+                    size="lg"
+                    variant={isCurrent ? "default" : "outline"}
+                    disabled={busy || isCurrent || isPrevious}
+                    onClick={() => handleStatusChange(st)}
+                    className={`flex-1 min-w-[120px] ${
+                      isPrevious ? "opacity-45 cursor-not-allowed" : ""
+                    }`}
+                  >
+                    {isCurrent && <CheckCircle2 className="h-4 w-4" />}
+                    {isPrevious && <Lock className="h-3.5 w-3.5" />}
+                    {st.replace("_", " ")}
+                  </Button>
+                );
+              })}
+            </div>
+
+            {prevStatuses.length > 0 && !pendingRevert && (
+              <div className="flex justify-end">
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="ghost"
+                  className="text-xs text-zinc-600 hover:text-zinc-950 gap-1.5"
+                  onClick={() => {
+                    setRevertTargetStatus(prevStatuses[prevStatuses.length - 1]);
+                    setShowRevertModal(true);
+                  }}
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  {isOwner ? "Revert to Previous Status" : "Request Revert (Needs Owner Approval)"}
+                </Button>
+              </div>
+            )}
+
+            {pendingRevert && (
+              <div className="rounded-xl border border-amber-200 bg-amber-50 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="space-y-0.5 text-sm">
+                  <p className="font-semibold text-amber-900">
+                    Revert Request: {pendingRevert.fromStatus.replace("_", " ")} →{" "}
+                    {pendingRevert.toStatus.replace("_", " ")}
+                  </p>
+                  <p className="text-xs text-amber-800">
+                    Requested by {pendingRevert.requestedByName}
+                    {pendingRevert.note ? ` • Note: "${pendingRevert.note}"` : ""}
+                  </p>
+                </div>
+                {isOwner ? (
+                  <div className="flex gap-2 shrink-0">
+                    <Button
+                      size="sm"
+                      disabled={busy}
+                      onClick={() => handleReviewRevert(pendingRevert.id, "APPROVED")}
+                    >
+                      Approve &amp; Revert
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      disabled={busy}
+                      onClick={() => handleReviewRevert(pendingRevert.id, "REJECTED")}
+                    >
+                      Reject
+                    </Button>
+                  </div>
+                ) : (
+                  <span className="text-xs font-semibold text-amber-700 shrink-0">
+                    Awaiting Owner Approval
+                  </span>
+                )}
+              </div>
+            )}
           </CardContent>
         </Card>
       )}
@@ -552,6 +678,62 @@ export function JobDetailClient({
           />
         </div>
       </ConfirmDialog>
+
+      {showRevertModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
+          <div className="w-full max-w-md rounded-xl border border-zinc-200 bg-white p-6 shadow-2xl">
+            <h2 className="text-lg font-bold text-zinc-950 mb-1">
+              {isOwner ? "Revert Job Status" : "Request Status Revert"}
+            </h2>
+            <p className="text-xs text-zinc-500 mb-4">
+              {isOwner
+                ? "Select the previous status to revert this job to."
+                : "Moving a job backward requires Owner approval. You can include an optional note."}
+            </p>
+            <form onSubmit={handleRevertSubmit} className="space-y-4">
+              <div className="space-y-1.5">
+                <Label>Target Previous Status</Label>
+                <Select
+                  value={revertTargetStatus}
+                  onChange={(e) =>
+                    setRevertTargetStatus(e.target.value as typeof revertTargetStatus)
+                  }
+                >
+                  {prevStatuses.map((st) => (
+                    <option key={st} value={st}>
+                      {st.replace("_", " ")}
+                    </option>
+                  ))}
+                </Select>
+              </div>
+              <div className="space-y-1.5">
+                <Label>Note (Optional)</Label>
+                <Input
+                  value={revertNote}
+                  onChange={(e) => setRevertNote(e.target.value)}
+                  placeholder="e.g. Customer asked for an extra check..."
+                />
+              </div>
+              <div className="flex justify-end gap-2 pt-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => setShowRevertModal(false)}
+                >
+                  Cancel
+                </Button>
+                <Button type="submit" disabled={busy}>
+                  {busy
+                    ? "Sending..."
+                    : isOwner
+                    ? "Revert Status"
+                    : "Send Request to Owner"}
+                </Button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

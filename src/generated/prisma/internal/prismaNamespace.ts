@@ -417,6 +417,7 @@ export const ModelName = {
   Booking: 'Booking',
   ServiceJob: 'ServiceJob',
   ServiceJobPart: 'ServiceJobPart',
+  JobRevertRequest: 'JobRevertRequest',
   Payment: 'Payment',
   ExpenseCategory: 'ExpenseCategory',
   Expense: 'Expense',
@@ -443,7 +444,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "account" | "verification" | "partCategory" | "part" | "stockMovement" | "supplier" | "purchase" | "purchaseItem" | "supplierPayment" | "customer" | "bike" | "sale" | "saleItem" | "saleReturn" | "saleReturnItem" | "booking" | "serviceJob" | "serviceJobPart" | "payment" | "expenseCategory" | "expense" | "staffPayment" | "dailyClosing" | "garageSettings" | "landingService" | "galleryItem" | "review" | "faqItem" | "auditLog"
+    modelProps: "user" | "session" | "account" | "verification" | "partCategory" | "part" | "stockMovement" | "supplier" | "purchase" | "purchaseItem" | "supplierPayment" | "customer" | "bike" | "sale" | "saleItem" | "saleReturn" | "saleReturnItem" | "booking" | "serviceJob" | "serviceJobPart" | "jobRevertRequest" | "payment" | "expenseCategory" | "expense" | "staffPayment" | "dailyClosing" | "garageSettings" | "landingService" | "galleryItem" | "review" | "faqItem" | "auditLog"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1927,6 +1928,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    JobRevertRequest: {
+      payload: Prisma.$JobRevertRequestPayload<ExtArgs>
+      fields: Prisma.JobRevertRequestFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.JobRevertRequestFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobRevertRequestPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.JobRevertRequestFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobRevertRequestPayload>
+        }
+        findFirst: {
+          args: Prisma.JobRevertRequestFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobRevertRequestPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.JobRevertRequestFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobRevertRequestPayload>
+        }
+        findMany: {
+          args: Prisma.JobRevertRequestFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobRevertRequestPayload>[]
+        }
+        create: {
+          args: Prisma.JobRevertRequestCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobRevertRequestPayload>
+        }
+        createMany: {
+          args: Prisma.JobRevertRequestCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.JobRevertRequestCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobRevertRequestPayload>[]
+        }
+        delete: {
+          args: Prisma.JobRevertRequestDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobRevertRequestPayload>
+        }
+        update: {
+          args: Prisma.JobRevertRequestUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobRevertRequestPayload>
+        }
+        deleteMany: {
+          args: Prisma.JobRevertRequestDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.JobRevertRequestUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.JobRevertRequestUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobRevertRequestPayload>[]
+        }
+        upsert: {
+          args: Prisma.JobRevertRequestUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobRevertRequestPayload>
+        }
+        aggregate: {
+          args: Prisma.JobRevertRequestAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateJobRevertRequest>
+        }
+        groupBy: {
+          args: Prisma.JobRevertRequestGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.JobRevertRequestGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.JobRevertRequestCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.JobRevertRequestCountAggregateOutputType> | number
+        }
+      }
+    }
     Payment: {
       payload: Prisma.$PaymentPayload<ExtArgs>
       fields: Prisma.PaymentFieldRefs
@@ -3090,6 +3165,23 @@ export const ServiceJobPartScalarFieldEnum = {
 export type ServiceJobPartScalarFieldEnum = (typeof ServiceJobPartScalarFieldEnum)[keyof typeof ServiceJobPartScalarFieldEnum]
 
 
+export const JobRevertRequestScalarFieldEnum = {
+  id: 'id',
+  jobId: 'jobId',
+  fromStatus: 'fromStatus',
+  toStatus: 'toStatus',
+  note: 'note',
+  status: 'status',
+  requestedById: 'requestedById',
+  reviewedById: 'reviewedById',
+  reviewNote: 'reviewNote',
+  createdAt: 'createdAt',
+  reviewedAt: 'reviewedAt'
+} as const
+
+export type JobRevertRequestScalarFieldEnum = (typeof JobRevertRequestScalarFieldEnum)[keyof typeof JobRevertRequestScalarFieldEnum]
+
+
 export const PaymentScalarFieldEnum = {
   id: 'id',
   saleId: 'saleId',
@@ -3429,6 +3521,20 @@ export type ListEnumJobStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$Pr
 
 
 /**
+ * Reference to a field of type 'RevertRequestStatus'
+ */
+export type EnumRevertRequestStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RevertRequestStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'RevertRequestStatus[]'
+ */
+export type ListEnumRevertRequestStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RevertRequestStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'StaffPaymentType'
  */
 export type EnumStaffPaymentTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StaffPaymentType'>
@@ -3640,6 +3746,7 @@ export type GlobalOmitConfig = {
   booking?: Prisma.BookingOmit
   serviceJob?: Prisma.ServiceJobOmit
   serviceJobPart?: Prisma.ServiceJobPartOmit
+  jobRevertRequest?: Prisma.JobRevertRequestOmit
   payment?: Prisma.PaymentOmit
   expenseCategory?: Prisma.ExpenseCategoryOmit
   expense?: Prisma.ExpenseOmit

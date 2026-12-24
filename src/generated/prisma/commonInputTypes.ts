@@ -304,6 +304,23 @@ export type EnumJobStatusWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumJobStatusFilter<$PrismaModel>
 }
 
+export type EnumRevertRequestStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.RevertRequestStatus | Prisma.EnumRevertRequestStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.RevertRequestStatus[] | Prisma.ListEnumRevertRequestStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.RevertRequestStatus[] | Prisma.ListEnumRevertRequestStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumRevertRequestStatusFilter<$PrismaModel> | $Enums.RevertRequestStatus
+}
+
+export type EnumRevertRequestStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.RevertRequestStatus | Prisma.EnumRevertRequestStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.RevertRequestStatus[] | Prisma.ListEnumRevertRequestStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.RevertRequestStatus[] | Prisma.ListEnumRevertRequestStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumRevertRequestStatusWithAggregatesFilter<$PrismaModel> | $Enums.RevertRequestStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumRevertRequestStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumRevertRequestStatusFilter<$PrismaModel>
+}
+
 export type EnumStaffPaymentTypeFilter<$PrismaModel = never> = {
   equals?: $Enums.StaffPaymentType | Prisma.EnumStaffPaymentTypeFieldRefInput<$PrismaModel>
   in?: $Enums.StaffPaymentType[] | Prisma.ListEnumStaffPaymentTypeFieldRefInput<$PrismaModel>
@@ -673,6 +690,23 @@ export type NestedEnumJobStatusWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumJobStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumJobStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumRevertRequestStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.RevertRequestStatus | Prisma.EnumRevertRequestStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.RevertRequestStatus[] | Prisma.ListEnumRevertRequestStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.RevertRequestStatus[] | Prisma.ListEnumRevertRequestStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumRevertRequestStatusFilter<$PrismaModel> | $Enums.RevertRequestStatus
+}
+
+export type NestedEnumRevertRequestStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.RevertRequestStatus | Prisma.EnumRevertRequestStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.RevertRequestStatus[] | Prisma.ListEnumRevertRequestStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.RevertRequestStatus[] | Prisma.ListEnumRevertRequestStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumRevertRequestStatusWithAggregatesFilter<$PrismaModel> | $Enums.RevertRequestStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumRevertRequestStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumRevertRequestStatusFilter<$PrismaModel>
 }
 
 export type NestedEnumStaffPaymentTypeFilter<$PrismaModel = never> = {

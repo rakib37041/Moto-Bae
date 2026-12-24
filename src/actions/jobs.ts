@@ -211,6 +211,13 @@ export async function removePartFromJob(jobPartId: string) {
   }
 }
 
+const JOB_STATUS_ORDER: Record<string, number> = {
+  WAITING: 0,
+  IN_PROGRESS: 1,
+  READY: 2,
+  DELIVERED: 3,
+};
+
 export async function updateJobDetails(params: {
   jobId: string;
   status?: JobStatus;
@@ -218,6 +225,7 @@ export async function updateJobDetails(params: {
   labourChargeBdt?: string | number;
   discountBdt?: string | number;
   notes?: string;
+  revertNote?: string;
 }) {
   const user = await requireApiRole(["OWNER", "MANAGER", "STAFF"]);
 
@@ -227,6 +235,16 @@ export async function updateJobDetails(params: {
         where: { id: params.jobId },
       });
       if (job.isVoided) throw new Error("Job is voided");
+
+      if (params.status && params.status !== job.status) {
+        const currIdx = JOB_STATUS_ORDER[job.status] ?? 0;
+        const nextIdx = JOB_STATUS_ORDER[params.status] ?? 0;
+        if (nextIdx < currIdx && user.role !== "OWNER") {
+          throw new Error(
+            "Only the Owner can revert to a previous status. Please submit a revert request."
+          );
+        }
+      }
 
       const labourChargePaisa =
         params.labourChargeBdt !== undefined
@@ -272,7 +290,13 @@ export async function updateJobDetails(params: {
         action: "JOB_UPDATED",
         entityType: "ServiceJob",
         entityId: job.id,
-        details: { status: newStatus, labourChargePaisa, discountPaisa },
+        details: {
+          fromStatus: job.status,
+          status: newStatus,
+          labourChargePaisa,
+          discountPaisa,
+          ...(params.revertNote ? { revertNote: params.revertNote } : {}),
+        },
       });
     });
 
@@ -485,4 +509,125 @@ export async function updateBookingStatus(
   });
   revalidatePath("/admin/daily-service");
   return { success: true };
+}
+
+export async function requestJobStatusRevert(params: {
+  jobId: string;
+  toStatus: "WAITING" | "IN_PROGRESS" | "READY";
+  note?: string;
+}) {
+  const user = await requireApiRole(["OWNER", "MANAGER", "STAFF"]);
+
+  try {
+    const job = await prisma.serviceJob.findUniqueOrThrow({
+      where: { id: params.jobId },
+    });
+    if (job.isVoided) return { error: "Job is voided" };
+
+    const currIdx = JOB_STATUS_ORDER[job.status] ?? 0;
+    const targetIdx = JOB_STATUS_ORDER[params.toStatus] ?? 0;
+    if (targetIdx >= currIdx) {
+      return { error: "Selected status is not a previous status" };
+    }
+
+    const existing = await prisma.jobRevertRequest.findFirst({
+      where: { jobId: job.id, status: "PENDING" },
+    });
+    if (existing) {
+      return { error: "A revert request is already pending Owner approval" };
+    }
+
+    const req = await prisma.jobRevertRequest.create({
+      data: {
+        jobId: job.id,
+        fromStatus: job.status,
+        toStatus: params.toStatus,
+        note: params.note?.trim() || null,
+        requestedById: user.id,
+      },
+    });
+
+    await writeAuditLog({
+      userId: user.id,
+      action: "JOB_REVERT_REQUESTED",
+      entityType: "JobRevertRequest",
+      entityId: req.id,
+      details: {
+        jobNo: job.jobNo,
+        fromStatus: job.status,
+        toStatus: params.toStatus,
+        note: params.note?.trim() || null,
+      },
+    });
+
+    revalidatePath(`/admin/jobs/${job.id}`);
+    revalidatePath("/admin");
+    return { success: true };
+  } catch (err) {
+    return { error: err instanceof Error ? err.message : "Failed to submit request" };
+  }
+}
+
+export async function reviewJobRevertRequest(params: {
+  requestId: string;
+  decision: "APPROVED" | "REJECTED";
+  reviewNote?: string;
+}) {
+  const owner = await requireApiRole(["OWNER"]);
+
+  try {
+    const jobId = await prisma.$transaction(async (tx) => {
+      const req = await tx.jobRevertRequest.findUniqueOrThrow({
+        where: { id: params.requestId },
+        include: { job: true },
+      });
+      if (req.status !== "PENDING") {
+        throw new Error("This request has already been reviewed");
+      }
+
+      await tx.jobRevertRequest.update({
+        where: { id: req.id },
+        data: {
+          status: params.decision,
+          reviewedById: owner.id,
+          reviewNote: params.reviewNote?.trim() || null,
+          reviewedAt: new Date(),
+        },
+      });
+
+      if (params.decision === "APPROVED") {
+        await tx.serviceJob.update({
+          where: { id: req.jobId },
+          data: {
+            status: req.toStatus,
+            deliveredAt: req.toStatus === "DELIVERED" ? req.job.deliveredAt : null,
+          },
+        });
+      }
+
+      await writeAuditLog({
+        tx,
+        userId: owner.id,
+        action: `JOB_REVERT_${params.decision}`,
+        entityType: "JobRevertRequest",
+        entityId: req.id,
+        details: {
+          jobNo: req.job.jobNo,
+          fromStatus: req.fromStatus,
+          toStatus: req.toStatus,
+          reviewNote: params.reviewNote?.trim() || null,
+        },
+      });
+
+      return req.jobId;
+    });
+
+    revalidatePath(`/admin/jobs/${jobId}`);
+    revalidatePath("/admin/jobs");
+    revalidatePath("/admin/daily-service");
+    revalidatePath("/admin");
+    return { success: true };
+  } catch (err) {
+    return { error: err instanceof Error ? err.message : "Failed to review request" };
+  }
 }

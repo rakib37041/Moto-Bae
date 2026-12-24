@@ -118,6 +118,11 @@ export type ServiceJob = Prisma.ServiceJobModel
  */
 export type ServiceJobPart = Prisma.ServiceJobPartModel
 /**
+ * Model JobRevertRequest
+ * 
+ */
+export type JobRevertRequest = Prisma.JobRevertRequestModel
+/**
  * Model Payment
  * 
  */

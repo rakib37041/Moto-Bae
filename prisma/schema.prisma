@@ -57,6 +57,12 @@ enum StaffPaymentType {
   BONUS
 }
 
+enum RevertRequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
 // ==========================================
 // AUTHENTICATION & USERS (Better Auth + RBAC)
 // ==========================================
@@ -89,6 +95,8 @@ model User {
   saleReturns      SaleReturn[]
   dailyClosings    DailyClosing[]
   auditLogs        AuditLog[]
+  revertRequests   JobRevertRequest[] @relation("RevertRequester")
+  revertReviews    JobRevertRequest[] @relation("RevertReviewer")
 
   @@map("user")
 }
@@ -420,8 +428,9 @@ model ServiceJob {
   createdAt          DateTime  @default(now())
   updatedAt          DateTime  @updatedAt
 
-  parts    ServiceJobPart[]
-  payments Payment[]
+  parts          ServiceJobPart[]
+  payments       Payment[]
+  revertRequests JobRevertRequest[]
 
   @@index([status, createdAt])
   @@index([customerId])
@@ -440,6 +449,26 @@ model ServiceJobPart {
   totalPaisa     Int
 
   @@index([partId])
+}
+
+model JobRevertRequest {
+  id            String              @id @default(cuid())
+  jobId         String
+  job           ServiceJob          @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  fromStatus    JobStatus
+  toStatus      JobStatus
+  note          String?
+  status        RevertRequestStatus @default(PENDING)
+  requestedById String
+  requestedBy   User                @relation("RevertRequester", fields: [requestedById], references: [id])
+  reviewedById  String?
+  reviewedBy    User?               @relation("RevertReviewer", fields: [reviewedById], references: [id])
+  reviewNote    String?
+  createdAt     DateTime            @default(now())
+  reviewedAt    DateTime?
+
+  @@index([jobId, status])
+  @@index([status, createdAt])
 }
 
 // ==========================================

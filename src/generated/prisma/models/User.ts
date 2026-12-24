@@ -279,6 +279,8 @@ export type UserWhereInput = {
   saleReturns?: Prisma.SaleReturnListRelationFilter
   dailyClosings?: Prisma.DailyClosingListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
+  revertRequests?: Prisma.JobRevertRequestListRelationFilter
+  revertReviews?: Prisma.JobRevertRequestListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -308,6 +310,8 @@ export type UserOrderByWithRelationInput = {
   saleReturns?: Prisma.SaleReturnOrderByRelationAggregateInput
   dailyClosings?: Prisma.DailyClosingOrderByRelationAggregateInput
   auditLogs?: Prisma.AuditLogOrderByRelationAggregateInput
+  revertRequests?: Prisma.JobRevertRequestOrderByRelationAggregateInput
+  revertReviews?: Prisma.JobRevertRequestOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -340,6 +344,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   saleReturns?: Prisma.SaleReturnListRelationFilter
   dailyClosings?: Prisma.DailyClosingListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
+  revertRequests?: Prisma.JobRevertRequestListRelationFilter
+  revertReviews?: Prisma.JobRevertRequestListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -405,6 +411,8 @@ export type UserCreateInput = {
   saleReturns?: Prisma.SaleReturnCreateNestedManyWithoutCreatedByInput
   dailyClosings?: Prisma.DailyClosingCreateNestedManyWithoutClosedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  revertRequests?: Prisma.JobRevertRequestCreateNestedManyWithoutRequestedByInput
+  revertReviews?: Prisma.JobRevertRequestCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -434,6 +442,8 @@ export type UserUncheckedCreateInput = {
   saleReturns?: Prisma.SaleReturnUncheckedCreateNestedManyWithoutCreatedByInput
   dailyClosings?: Prisma.DailyClosingUncheckedCreateNestedManyWithoutClosedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  revertReviews?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUpdateInput = {
@@ -463,6 +473,8 @@ export type UserUpdateInput = {
   saleReturns?: Prisma.SaleReturnUpdateManyWithoutCreatedByNestedInput
   dailyClosings?: Prisma.DailyClosingUpdateManyWithoutClosedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  revertRequests?: Prisma.JobRevertRequestUpdateManyWithoutRequestedByNestedInput
+  revertReviews?: Prisma.JobRevertRequestUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -492,6 +504,8 @@ export type UserUncheckedUpdateInput = {
   saleReturns?: Prisma.SaleReturnUncheckedUpdateManyWithoutCreatedByNestedInput
   dailyClosings?: Prisma.DailyClosingUncheckedUpdateManyWithoutClosedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  revertReviews?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -752,6 +766,36 @@ export type UserUpdateOneRequiredWithoutCreatedJobsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedJobsInput, Prisma.UserUpdateWithoutCreatedJobsInput>, Prisma.UserUncheckedUpdateWithoutCreatedJobsInput>
 }
 
+export type UserCreateNestedOneWithoutRevertRequestsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRevertRequestsInput, Prisma.UserUncheckedCreateWithoutRevertRequestsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRevertRequestsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutRevertReviewsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRevertReviewsInput, Prisma.UserUncheckedCreateWithoutRevertReviewsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRevertReviewsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutRevertRequestsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRevertRequestsInput, Prisma.UserUncheckedCreateWithoutRevertRequestsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRevertRequestsInput
+  upsert?: Prisma.UserUpsertWithoutRevertRequestsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRevertRequestsInput, Prisma.UserUpdateWithoutRevertRequestsInput>, Prisma.UserUncheckedUpdateWithoutRevertRequestsInput>
+}
+
+export type UserUpdateOneWithoutRevertReviewsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRevertReviewsInput, Prisma.UserUncheckedCreateWithoutRevertReviewsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRevertReviewsInput
+  upsert?: Prisma.UserUpsertWithoutRevertReviewsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRevertReviewsInput, Prisma.UserUpdateWithoutRevertReviewsInput>, Prisma.UserUncheckedUpdateWithoutRevertReviewsInput>
+}
+
 export type UserCreateNestedOneWithoutPaymentsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutPaymentsInput, Prisma.UserUncheckedCreateWithoutPaymentsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutPaymentsInput
@@ -862,6 +906,8 @@ export type UserCreateWithoutSessionsInput = {
   saleReturns?: Prisma.SaleReturnCreateNestedManyWithoutCreatedByInput
   dailyClosings?: Prisma.DailyClosingCreateNestedManyWithoutClosedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  revertRequests?: Prisma.JobRevertRequestCreateNestedManyWithoutRequestedByInput
+  revertReviews?: Prisma.JobRevertRequestCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -890,6 +936,8 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   saleReturns?: Prisma.SaleReturnUncheckedCreateNestedManyWithoutCreatedByInput
   dailyClosings?: Prisma.DailyClosingUncheckedCreateNestedManyWithoutClosedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  revertReviews?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -934,6 +982,8 @@ export type UserUpdateWithoutSessionsInput = {
   saleReturns?: Prisma.SaleReturnUpdateManyWithoutCreatedByNestedInput
   dailyClosings?: Prisma.DailyClosingUpdateManyWithoutClosedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  revertRequests?: Prisma.JobRevertRequestUpdateManyWithoutRequestedByNestedInput
+  revertReviews?: Prisma.JobRevertRequestUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -962,6 +1012,8 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   saleReturns?: Prisma.SaleReturnUncheckedUpdateManyWithoutCreatedByNestedInput
   dailyClosings?: Prisma.DailyClosingUncheckedUpdateManyWithoutClosedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  revertReviews?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserCreateWithoutAccountsInput = {
@@ -990,6 +1042,8 @@ export type UserCreateWithoutAccountsInput = {
   saleReturns?: Prisma.SaleReturnCreateNestedManyWithoutCreatedByInput
   dailyClosings?: Prisma.DailyClosingCreateNestedManyWithoutClosedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  revertRequests?: Prisma.JobRevertRequestCreateNestedManyWithoutRequestedByInput
+  revertReviews?: Prisma.JobRevertRequestCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateWithoutAccountsInput = {
@@ -1018,6 +1072,8 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   saleReturns?: Prisma.SaleReturnUncheckedCreateNestedManyWithoutCreatedByInput
   dailyClosings?: Prisma.DailyClosingUncheckedCreateNestedManyWithoutClosedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  revertReviews?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserCreateOrConnectWithoutAccountsInput = {
@@ -1062,6 +1118,8 @@ export type UserUpdateWithoutAccountsInput = {
   saleReturns?: Prisma.SaleReturnUpdateManyWithoutCreatedByNestedInput
   dailyClosings?: Prisma.DailyClosingUpdateManyWithoutClosedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  revertRequests?: Prisma.JobRevertRequestUpdateManyWithoutRequestedByNestedInput
+  revertReviews?: Prisma.JobRevertRequestUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -1090,6 +1148,8 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   saleReturns?: Prisma.SaleReturnUncheckedUpdateManyWithoutCreatedByNestedInput
   dailyClosings?: Prisma.DailyClosingUncheckedUpdateManyWithoutClosedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  revertReviews?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserCreateWithoutStockMovementsInput = {
@@ -1118,6 +1178,8 @@ export type UserCreateWithoutStockMovementsInput = {
   saleReturns?: Prisma.SaleReturnCreateNestedManyWithoutCreatedByInput
   dailyClosings?: Prisma.DailyClosingCreateNestedManyWithoutClosedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  revertRequests?: Prisma.JobRevertRequestCreateNestedManyWithoutRequestedByInput
+  revertReviews?: Prisma.JobRevertRequestCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateWithoutStockMovementsInput = {
@@ -1146,6 +1208,8 @@ export type UserUncheckedCreateWithoutStockMovementsInput = {
   saleReturns?: Prisma.SaleReturnUncheckedCreateNestedManyWithoutCreatedByInput
   dailyClosings?: Prisma.DailyClosingUncheckedCreateNestedManyWithoutClosedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  revertReviews?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserCreateOrConnectWithoutStockMovementsInput = {
@@ -1190,6 +1254,8 @@ export type UserUpdateWithoutStockMovementsInput = {
   saleReturns?: Prisma.SaleReturnUpdateManyWithoutCreatedByNestedInput
   dailyClosings?: Prisma.DailyClosingUpdateManyWithoutClosedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  revertRequests?: Prisma.JobRevertRequestUpdateManyWithoutRequestedByNestedInput
+  revertReviews?: Prisma.JobRevertRequestUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutStockMovementsInput = {
@@ -1218,6 +1284,8 @@ export type UserUncheckedUpdateWithoutStockMovementsInput = {
   saleReturns?: Prisma.SaleReturnUncheckedUpdateManyWithoutCreatedByNestedInput
   dailyClosings?: Prisma.DailyClosingUncheckedUpdateManyWithoutClosedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  revertReviews?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserCreateWithoutPurchasesInput = {
@@ -1246,6 +1314,8 @@ export type UserCreateWithoutPurchasesInput = {
   saleReturns?: Prisma.SaleReturnCreateNestedManyWithoutCreatedByInput
   dailyClosings?: Prisma.DailyClosingCreateNestedManyWithoutClosedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  revertRequests?: Prisma.JobRevertRequestCreateNestedManyWithoutRequestedByInput
+  revertReviews?: Prisma.JobRevertRequestCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateWithoutPurchasesInput = {
@@ -1274,6 +1344,8 @@ export type UserUncheckedCreateWithoutPurchasesInput = {
   saleReturns?: Prisma.SaleReturnUncheckedCreateNestedManyWithoutCreatedByInput
   dailyClosings?: Prisma.DailyClosingUncheckedCreateNestedManyWithoutClosedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  revertReviews?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserCreateOrConnectWithoutPurchasesInput = {
@@ -1318,6 +1390,8 @@ export type UserUpdateWithoutPurchasesInput = {
   saleReturns?: Prisma.SaleReturnUpdateManyWithoutCreatedByNestedInput
   dailyClosings?: Prisma.DailyClosingUpdateManyWithoutClosedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  revertRequests?: Prisma.JobRevertRequestUpdateManyWithoutRequestedByNestedInput
+  revertReviews?: Prisma.JobRevertRequestUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPurchasesInput = {
@@ -1346,6 +1420,8 @@ export type UserUncheckedUpdateWithoutPurchasesInput = {
   saleReturns?: Prisma.SaleReturnUncheckedUpdateManyWithoutCreatedByNestedInput
   dailyClosings?: Prisma.DailyClosingUncheckedUpdateManyWithoutClosedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  revertReviews?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserCreateWithoutSupplierPaymentsInput = {
@@ -1374,6 +1450,8 @@ export type UserCreateWithoutSupplierPaymentsInput = {
   saleReturns?: Prisma.SaleReturnCreateNestedManyWithoutCreatedByInput
   dailyClosings?: Prisma.DailyClosingCreateNestedManyWithoutClosedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  revertRequests?: Prisma.JobRevertRequestCreateNestedManyWithoutRequestedByInput
+  revertReviews?: Prisma.JobRevertRequestCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateWithoutSupplierPaymentsInput = {
@@ -1402,6 +1480,8 @@ export type UserUncheckedCreateWithoutSupplierPaymentsInput = {
   saleReturns?: Prisma.SaleReturnUncheckedCreateNestedManyWithoutCreatedByInput
   dailyClosings?: Prisma.DailyClosingUncheckedCreateNestedManyWithoutClosedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  revertReviews?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserCreateOrConnectWithoutSupplierPaymentsInput = {
@@ -1446,6 +1526,8 @@ export type UserUpdateWithoutSupplierPaymentsInput = {
   saleReturns?: Prisma.SaleReturnUpdateManyWithoutCreatedByNestedInput
   dailyClosings?: Prisma.DailyClosingUpdateManyWithoutClosedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  revertRequests?: Prisma.JobRevertRequestUpdateManyWithoutRequestedByNestedInput
+  revertReviews?: Prisma.JobRevertRequestUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSupplierPaymentsInput = {
@@ -1474,6 +1556,8 @@ export type UserUncheckedUpdateWithoutSupplierPaymentsInput = {
   saleReturns?: Prisma.SaleReturnUncheckedUpdateManyWithoutCreatedByNestedInput
   dailyClosings?: Prisma.DailyClosingUncheckedUpdateManyWithoutClosedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  revertReviews?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserCreateWithoutSalesInput = {
@@ -1502,6 +1586,8 @@ export type UserCreateWithoutSalesInput = {
   saleReturns?: Prisma.SaleReturnCreateNestedManyWithoutCreatedByInput
   dailyClosings?: Prisma.DailyClosingCreateNestedManyWithoutClosedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  revertRequests?: Prisma.JobRevertRequestCreateNestedManyWithoutRequestedByInput
+  revertReviews?: Prisma.JobRevertRequestCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateWithoutSalesInput = {
@@ -1530,6 +1616,8 @@ export type UserUncheckedCreateWithoutSalesInput = {
   saleReturns?: Prisma.SaleReturnUncheckedCreateNestedManyWithoutCreatedByInput
   dailyClosings?: Prisma.DailyClosingUncheckedCreateNestedManyWithoutClosedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  revertReviews?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserCreateOrConnectWithoutSalesInput = {
@@ -1574,6 +1662,8 @@ export type UserUpdateWithoutSalesInput = {
   saleReturns?: Prisma.SaleReturnUpdateManyWithoutCreatedByNestedInput
   dailyClosings?: Prisma.DailyClosingUpdateManyWithoutClosedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  revertRequests?: Prisma.JobRevertRequestUpdateManyWithoutRequestedByNestedInput
+  revertReviews?: Prisma.JobRevertRequestUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSalesInput = {
@@ -1602,6 +1692,8 @@ export type UserUncheckedUpdateWithoutSalesInput = {
   saleReturns?: Prisma.SaleReturnUncheckedUpdateManyWithoutCreatedByNestedInput
   dailyClosings?: Prisma.DailyClosingUncheckedUpdateManyWithoutClosedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  revertReviews?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserCreateWithoutSaleReturnsInput = {
@@ -1630,6 +1722,8 @@ export type UserCreateWithoutSaleReturnsInput = {
   payments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
   dailyClosings?: Prisma.DailyClosingCreateNestedManyWithoutClosedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  revertRequests?: Prisma.JobRevertRequestCreateNestedManyWithoutRequestedByInput
+  revertReviews?: Prisma.JobRevertRequestCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateWithoutSaleReturnsInput = {
@@ -1658,6 +1752,8 @@ export type UserUncheckedCreateWithoutSaleReturnsInput = {
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
   dailyClosings?: Prisma.DailyClosingUncheckedCreateNestedManyWithoutClosedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  revertReviews?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserCreateOrConnectWithoutSaleReturnsInput = {
@@ -1702,6 +1798,8 @@ export type UserUpdateWithoutSaleReturnsInput = {
   payments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
   dailyClosings?: Prisma.DailyClosingUpdateManyWithoutClosedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  revertRequests?: Prisma.JobRevertRequestUpdateManyWithoutRequestedByNestedInput
+  revertReviews?: Prisma.JobRevertRequestUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSaleReturnsInput = {
@@ -1730,6 +1828,8 @@ export type UserUncheckedUpdateWithoutSaleReturnsInput = {
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
   dailyClosings?: Prisma.DailyClosingUncheckedUpdateManyWithoutClosedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  revertReviews?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserCreateWithoutAssignedJobsInput = {
@@ -1758,6 +1858,8 @@ export type UserCreateWithoutAssignedJobsInput = {
   saleReturns?: Prisma.SaleReturnCreateNestedManyWithoutCreatedByInput
   dailyClosings?: Prisma.DailyClosingCreateNestedManyWithoutClosedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  revertRequests?: Prisma.JobRevertRequestCreateNestedManyWithoutRequestedByInput
+  revertReviews?: Prisma.JobRevertRequestCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateWithoutAssignedJobsInput = {
@@ -1786,6 +1888,8 @@ export type UserUncheckedCreateWithoutAssignedJobsInput = {
   saleReturns?: Prisma.SaleReturnUncheckedCreateNestedManyWithoutCreatedByInput
   dailyClosings?: Prisma.DailyClosingUncheckedCreateNestedManyWithoutClosedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  revertReviews?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserCreateOrConnectWithoutAssignedJobsInput = {
@@ -1819,6 +1923,8 @@ export type UserCreateWithoutCreatedJobsInput = {
   saleReturns?: Prisma.SaleReturnCreateNestedManyWithoutCreatedByInput
   dailyClosings?: Prisma.DailyClosingCreateNestedManyWithoutClosedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  revertRequests?: Prisma.JobRevertRequestCreateNestedManyWithoutRequestedByInput
+  revertReviews?: Prisma.JobRevertRequestCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedJobsInput = {
@@ -1847,6 +1953,8 @@ export type UserUncheckedCreateWithoutCreatedJobsInput = {
   saleReturns?: Prisma.SaleReturnUncheckedCreateNestedManyWithoutCreatedByInput
   dailyClosings?: Prisma.DailyClosingUncheckedCreateNestedManyWithoutClosedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  revertReviews?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedJobsInput = {
@@ -1891,6 +1999,8 @@ export type UserUpdateWithoutAssignedJobsInput = {
   saleReturns?: Prisma.SaleReturnUpdateManyWithoutCreatedByNestedInput
   dailyClosings?: Prisma.DailyClosingUpdateManyWithoutClosedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  revertRequests?: Prisma.JobRevertRequestUpdateManyWithoutRequestedByNestedInput
+  revertReviews?: Prisma.JobRevertRequestUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssignedJobsInput = {
@@ -1919,6 +2029,8 @@ export type UserUncheckedUpdateWithoutAssignedJobsInput = {
   saleReturns?: Prisma.SaleReturnUncheckedUpdateManyWithoutCreatedByNestedInput
   dailyClosings?: Prisma.DailyClosingUncheckedUpdateManyWithoutClosedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  revertReviews?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUpsertWithoutCreatedJobsInput = {
@@ -1958,6 +2070,8 @@ export type UserUpdateWithoutCreatedJobsInput = {
   saleReturns?: Prisma.SaleReturnUpdateManyWithoutCreatedByNestedInput
   dailyClosings?: Prisma.DailyClosingUpdateManyWithoutClosedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  revertRequests?: Prisma.JobRevertRequestUpdateManyWithoutRequestedByNestedInput
+  revertReviews?: Prisma.JobRevertRequestUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedJobsInput = {
@@ -1986,6 +2100,280 @@ export type UserUncheckedUpdateWithoutCreatedJobsInput = {
   saleReturns?: Prisma.SaleReturnUncheckedUpdateManyWithoutCreatedByNestedInput
   dailyClosings?: Prisma.DailyClosingUncheckedUpdateManyWithoutClosedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  revertReviews?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserCreateWithoutRevertRequestsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  phone?: string | null
+  baseSalaryPaisa?: number
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  assignedJobs?: Prisma.ServiceJobCreateNestedManyWithoutAssignedMechanicInput
+  createdJobs?: Prisma.ServiceJobCreateNestedManyWithoutCreatedByInput
+  sales?: Prisma.SaleCreateNestedManyWithoutCreatedByInput
+  expenses?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
+  staffPayments?: Prisma.StaffPaymentCreateNestedManyWithoutUserInput
+  staffPaymentsBy?: Prisma.StaffPaymentCreateNestedManyWithoutCreatedByInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  purchases?: Prisma.PurchaseCreateNestedManyWithoutCreatedByInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutCreatedByInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
+  saleReturns?: Prisma.SaleReturnCreateNestedManyWithoutCreatedByInput
+  dailyClosings?: Prisma.DailyClosingCreateNestedManyWithoutClosedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  revertReviews?: Prisma.JobRevertRequestCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserUncheckedCreateWithoutRevertRequestsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  phone?: string | null
+  baseSalaryPaisa?: number
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  assignedJobs?: Prisma.ServiceJobUncheckedCreateNestedManyWithoutAssignedMechanicInput
+  createdJobs?: Prisma.ServiceJobUncheckedCreateNestedManyWithoutCreatedByInput
+  sales?: Prisma.SaleUncheckedCreateNestedManyWithoutCreatedByInput
+  expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
+  staffPayments?: Prisma.StaffPaymentUncheckedCreateNestedManyWithoutUserInput
+  staffPaymentsBy?: Prisma.StaffPaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  purchases?: Prisma.PurchaseUncheckedCreateNestedManyWithoutCreatedByInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  saleReturns?: Prisma.SaleReturnUncheckedCreateNestedManyWithoutCreatedByInput
+  dailyClosings?: Prisma.DailyClosingUncheckedCreateNestedManyWithoutClosedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  revertReviews?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserCreateOrConnectWithoutRevertRequestsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutRevertRequestsInput, Prisma.UserUncheckedCreateWithoutRevertRequestsInput>
+}
+
+export type UserCreateWithoutRevertReviewsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  phone?: string | null
+  baseSalaryPaisa?: number
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  assignedJobs?: Prisma.ServiceJobCreateNestedManyWithoutAssignedMechanicInput
+  createdJobs?: Prisma.ServiceJobCreateNestedManyWithoutCreatedByInput
+  sales?: Prisma.SaleCreateNestedManyWithoutCreatedByInput
+  expenses?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
+  staffPayments?: Prisma.StaffPaymentCreateNestedManyWithoutUserInput
+  staffPaymentsBy?: Prisma.StaffPaymentCreateNestedManyWithoutCreatedByInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  purchases?: Prisma.PurchaseCreateNestedManyWithoutCreatedByInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutCreatedByInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
+  saleReturns?: Prisma.SaleReturnCreateNestedManyWithoutCreatedByInput
+  dailyClosings?: Prisma.DailyClosingCreateNestedManyWithoutClosedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  revertRequests?: Prisma.JobRevertRequestCreateNestedManyWithoutRequestedByInput
+}
+
+export type UserUncheckedCreateWithoutRevertReviewsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  phone?: string | null
+  baseSalaryPaisa?: number
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  assignedJobs?: Prisma.ServiceJobUncheckedCreateNestedManyWithoutAssignedMechanicInput
+  createdJobs?: Prisma.ServiceJobUncheckedCreateNestedManyWithoutCreatedByInput
+  sales?: Prisma.SaleUncheckedCreateNestedManyWithoutCreatedByInput
+  expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
+  staffPayments?: Prisma.StaffPaymentUncheckedCreateNestedManyWithoutUserInput
+  staffPaymentsBy?: Prisma.StaffPaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  purchases?: Prisma.PurchaseUncheckedCreateNestedManyWithoutCreatedByInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  saleReturns?: Prisma.SaleReturnUncheckedCreateNestedManyWithoutCreatedByInput
+  dailyClosings?: Prisma.DailyClosingUncheckedCreateNestedManyWithoutClosedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutRequestedByInput
+}
+
+export type UserCreateOrConnectWithoutRevertReviewsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutRevertReviewsInput, Prisma.UserUncheckedCreateWithoutRevertReviewsInput>
+}
+
+export type UserUpsertWithoutRevertRequestsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutRevertRequestsInput, Prisma.UserUncheckedUpdateWithoutRevertRequestsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutRevertRequestsInput, Prisma.UserUncheckedCreateWithoutRevertRequestsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutRevertRequestsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutRevertRequestsInput, Prisma.UserUncheckedUpdateWithoutRevertRequestsInput>
+}
+
+export type UserUpdateWithoutRevertRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseSalaryPaisa?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  assignedJobs?: Prisma.ServiceJobUpdateManyWithoutAssignedMechanicNestedInput
+  createdJobs?: Prisma.ServiceJobUpdateManyWithoutCreatedByNestedInput
+  sales?: Prisma.SaleUpdateManyWithoutCreatedByNestedInput
+  expenses?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
+  staffPayments?: Prisma.StaffPaymentUpdateManyWithoutUserNestedInput
+  staffPaymentsBy?: Prisma.StaffPaymentUpdateManyWithoutCreatedByNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  purchases?: Prisma.PurchaseUpdateManyWithoutCreatedByNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutCreatedByNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
+  saleReturns?: Prisma.SaleReturnUpdateManyWithoutCreatedByNestedInput
+  dailyClosings?: Prisma.DailyClosingUpdateManyWithoutClosedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  revertReviews?: Prisma.JobRevertRequestUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutRevertRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseSalaryPaisa?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  assignedJobs?: Prisma.ServiceJobUncheckedUpdateManyWithoutAssignedMechanicNestedInput
+  createdJobs?: Prisma.ServiceJobUncheckedUpdateManyWithoutCreatedByNestedInput
+  sales?: Prisma.SaleUncheckedUpdateManyWithoutCreatedByNestedInput
+  expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
+  staffPayments?: Prisma.StaffPaymentUncheckedUpdateManyWithoutUserNestedInput
+  staffPaymentsBy?: Prisma.StaffPaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  purchases?: Prisma.PurchaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  saleReturns?: Prisma.SaleReturnUncheckedUpdateManyWithoutCreatedByNestedInput
+  dailyClosings?: Prisma.DailyClosingUncheckedUpdateManyWithoutClosedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  revertReviews?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserUpsertWithoutRevertReviewsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutRevertReviewsInput, Prisma.UserUncheckedUpdateWithoutRevertReviewsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutRevertReviewsInput, Prisma.UserUncheckedCreateWithoutRevertReviewsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutRevertReviewsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutRevertReviewsInput, Prisma.UserUncheckedUpdateWithoutRevertReviewsInput>
+}
+
+export type UserUpdateWithoutRevertReviewsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseSalaryPaisa?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  assignedJobs?: Prisma.ServiceJobUpdateManyWithoutAssignedMechanicNestedInput
+  createdJobs?: Prisma.ServiceJobUpdateManyWithoutCreatedByNestedInput
+  sales?: Prisma.SaleUpdateManyWithoutCreatedByNestedInput
+  expenses?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
+  staffPayments?: Prisma.StaffPaymentUpdateManyWithoutUserNestedInput
+  staffPaymentsBy?: Prisma.StaffPaymentUpdateManyWithoutCreatedByNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  purchases?: Prisma.PurchaseUpdateManyWithoutCreatedByNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutCreatedByNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
+  saleReturns?: Prisma.SaleReturnUpdateManyWithoutCreatedByNestedInput
+  dailyClosings?: Prisma.DailyClosingUpdateManyWithoutClosedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  revertRequests?: Prisma.JobRevertRequestUpdateManyWithoutRequestedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutRevertReviewsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseSalaryPaisa?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  assignedJobs?: Prisma.ServiceJobUncheckedUpdateManyWithoutAssignedMechanicNestedInput
+  createdJobs?: Prisma.ServiceJobUncheckedUpdateManyWithoutCreatedByNestedInput
+  sales?: Prisma.SaleUncheckedUpdateManyWithoutCreatedByNestedInput
+  expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
+  staffPayments?: Prisma.StaffPaymentUncheckedUpdateManyWithoutUserNestedInput
+  staffPaymentsBy?: Prisma.StaffPaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  purchases?: Prisma.PurchaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  saleReturns?: Prisma.SaleReturnUncheckedUpdateManyWithoutCreatedByNestedInput
+  dailyClosings?: Prisma.DailyClosingUncheckedUpdateManyWithoutClosedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutRequestedByNestedInput
 }
 
 export type UserCreateWithoutPaymentsInput = {
@@ -2014,6 +2402,8 @@ export type UserCreateWithoutPaymentsInput = {
   saleReturns?: Prisma.SaleReturnCreateNestedManyWithoutCreatedByInput
   dailyClosings?: Prisma.DailyClosingCreateNestedManyWithoutClosedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  revertRequests?: Prisma.JobRevertRequestCreateNestedManyWithoutRequestedByInput
+  revertReviews?: Prisma.JobRevertRequestCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateWithoutPaymentsInput = {
@@ -2042,6 +2432,8 @@ export type UserUncheckedCreateWithoutPaymentsInput = {
   saleReturns?: Prisma.SaleReturnUncheckedCreateNestedManyWithoutCreatedByInput
   dailyClosings?: Prisma.DailyClosingUncheckedCreateNestedManyWithoutClosedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  revertReviews?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserCreateOrConnectWithoutPaymentsInput = {
@@ -2086,6 +2478,8 @@ export type UserUpdateWithoutPaymentsInput = {
   saleReturns?: Prisma.SaleReturnUpdateManyWithoutCreatedByNestedInput
   dailyClosings?: Prisma.DailyClosingUpdateManyWithoutClosedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  revertRequests?: Prisma.JobRevertRequestUpdateManyWithoutRequestedByNestedInput
+  revertReviews?: Prisma.JobRevertRequestUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPaymentsInput = {
@@ -2114,6 +2508,8 @@ export type UserUncheckedUpdateWithoutPaymentsInput = {
   saleReturns?: Prisma.SaleReturnUncheckedUpdateManyWithoutCreatedByNestedInput
   dailyClosings?: Prisma.DailyClosingUncheckedUpdateManyWithoutClosedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  revertReviews?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserCreateWithoutExpensesInput = {
@@ -2142,6 +2538,8 @@ export type UserCreateWithoutExpensesInput = {
   saleReturns?: Prisma.SaleReturnCreateNestedManyWithoutCreatedByInput
   dailyClosings?: Prisma.DailyClosingCreateNestedManyWithoutClosedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  revertRequests?: Prisma.JobRevertRequestCreateNestedManyWithoutRequestedByInput
+  revertReviews?: Prisma.JobRevertRequestCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateWithoutExpensesInput = {
@@ -2170,6 +2568,8 @@ export type UserUncheckedCreateWithoutExpensesInput = {
   saleReturns?: Prisma.SaleReturnUncheckedCreateNestedManyWithoutCreatedByInput
   dailyClosings?: Prisma.DailyClosingUncheckedCreateNestedManyWithoutClosedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  revertReviews?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserCreateOrConnectWithoutExpensesInput = {
@@ -2214,6 +2614,8 @@ export type UserUpdateWithoutExpensesInput = {
   saleReturns?: Prisma.SaleReturnUpdateManyWithoutCreatedByNestedInput
   dailyClosings?: Prisma.DailyClosingUpdateManyWithoutClosedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  revertRequests?: Prisma.JobRevertRequestUpdateManyWithoutRequestedByNestedInput
+  revertReviews?: Prisma.JobRevertRequestUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutExpensesInput = {
@@ -2242,6 +2644,8 @@ export type UserUncheckedUpdateWithoutExpensesInput = {
   saleReturns?: Prisma.SaleReturnUncheckedUpdateManyWithoutCreatedByNestedInput
   dailyClosings?: Prisma.DailyClosingUncheckedUpdateManyWithoutClosedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  revertReviews?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserCreateWithoutStaffPaymentsInput = {
@@ -2270,6 +2674,8 @@ export type UserCreateWithoutStaffPaymentsInput = {
   saleReturns?: Prisma.SaleReturnCreateNestedManyWithoutCreatedByInput
   dailyClosings?: Prisma.DailyClosingCreateNestedManyWithoutClosedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  revertRequests?: Prisma.JobRevertRequestCreateNestedManyWithoutRequestedByInput
+  revertReviews?: Prisma.JobRevertRequestCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateWithoutStaffPaymentsInput = {
@@ -2298,6 +2704,8 @@ export type UserUncheckedCreateWithoutStaffPaymentsInput = {
   saleReturns?: Prisma.SaleReturnUncheckedCreateNestedManyWithoutCreatedByInput
   dailyClosings?: Prisma.DailyClosingUncheckedCreateNestedManyWithoutClosedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  revertReviews?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserCreateOrConnectWithoutStaffPaymentsInput = {
@@ -2331,6 +2739,8 @@ export type UserCreateWithoutStaffPaymentsByInput = {
   saleReturns?: Prisma.SaleReturnCreateNestedManyWithoutCreatedByInput
   dailyClosings?: Prisma.DailyClosingCreateNestedManyWithoutClosedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  revertRequests?: Prisma.JobRevertRequestCreateNestedManyWithoutRequestedByInput
+  revertReviews?: Prisma.JobRevertRequestCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateWithoutStaffPaymentsByInput = {
@@ -2359,6 +2769,8 @@ export type UserUncheckedCreateWithoutStaffPaymentsByInput = {
   saleReturns?: Prisma.SaleReturnUncheckedCreateNestedManyWithoutCreatedByInput
   dailyClosings?: Prisma.DailyClosingUncheckedCreateNestedManyWithoutClosedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  revertReviews?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserCreateOrConnectWithoutStaffPaymentsByInput = {
@@ -2403,6 +2815,8 @@ export type UserUpdateWithoutStaffPaymentsInput = {
   saleReturns?: Prisma.SaleReturnUpdateManyWithoutCreatedByNestedInput
   dailyClosings?: Prisma.DailyClosingUpdateManyWithoutClosedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  revertRequests?: Prisma.JobRevertRequestUpdateManyWithoutRequestedByNestedInput
+  revertReviews?: Prisma.JobRevertRequestUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutStaffPaymentsInput = {
@@ -2431,6 +2845,8 @@ export type UserUncheckedUpdateWithoutStaffPaymentsInput = {
   saleReturns?: Prisma.SaleReturnUncheckedUpdateManyWithoutCreatedByNestedInput
   dailyClosings?: Prisma.DailyClosingUncheckedUpdateManyWithoutClosedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  revertReviews?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUpsertWithoutStaffPaymentsByInput = {
@@ -2470,6 +2886,8 @@ export type UserUpdateWithoutStaffPaymentsByInput = {
   saleReturns?: Prisma.SaleReturnUpdateManyWithoutCreatedByNestedInput
   dailyClosings?: Prisma.DailyClosingUpdateManyWithoutClosedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  revertRequests?: Prisma.JobRevertRequestUpdateManyWithoutRequestedByNestedInput
+  revertReviews?: Prisma.JobRevertRequestUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutStaffPaymentsByInput = {
@@ -2498,6 +2916,8 @@ export type UserUncheckedUpdateWithoutStaffPaymentsByInput = {
   saleReturns?: Prisma.SaleReturnUncheckedUpdateManyWithoutCreatedByNestedInput
   dailyClosings?: Prisma.DailyClosingUncheckedUpdateManyWithoutClosedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  revertReviews?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserCreateWithoutDailyClosingsInput = {
@@ -2526,6 +2946,8 @@ export type UserCreateWithoutDailyClosingsInput = {
   payments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
   saleReturns?: Prisma.SaleReturnCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  revertRequests?: Prisma.JobRevertRequestCreateNestedManyWithoutRequestedByInput
+  revertReviews?: Prisma.JobRevertRequestCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateWithoutDailyClosingsInput = {
@@ -2554,6 +2976,8 @@ export type UserUncheckedCreateWithoutDailyClosingsInput = {
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
   saleReturns?: Prisma.SaleReturnUncheckedCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  revertReviews?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserCreateOrConnectWithoutDailyClosingsInput = {
@@ -2598,6 +3022,8 @@ export type UserUpdateWithoutDailyClosingsInput = {
   payments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
   saleReturns?: Prisma.SaleReturnUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  revertRequests?: Prisma.JobRevertRequestUpdateManyWithoutRequestedByNestedInput
+  revertReviews?: Prisma.JobRevertRequestUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDailyClosingsInput = {
@@ -2626,6 +3052,8 @@ export type UserUncheckedUpdateWithoutDailyClosingsInput = {
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
   saleReturns?: Prisma.SaleReturnUncheckedUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  revertReviews?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserCreateWithoutAuditLogsInput = {
@@ -2654,6 +3082,8 @@ export type UserCreateWithoutAuditLogsInput = {
   payments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
   saleReturns?: Prisma.SaleReturnCreateNestedManyWithoutCreatedByInput
   dailyClosings?: Prisma.DailyClosingCreateNestedManyWithoutClosedByInput
+  revertRequests?: Prisma.JobRevertRequestCreateNestedManyWithoutRequestedByInput
+  revertReviews?: Prisma.JobRevertRequestCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateWithoutAuditLogsInput = {
@@ -2682,6 +3112,8 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
   saleReturns?: Prisma.SaleReturnUncheckedCreateNestedManyWithoutCreatedByInput
   dailyClosings?: Prisma.DailyClosingUncheckedCreateNestedManyWithoutClosedByInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  revertReviews?: Prisma.JobRevertRequestUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserCreateOrConnectWithoutAuditLogsInput = {
@@ -2726,6 +3158,8 @@ export type UserUpdateWithoutAuditLogsInput = {
   payments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
   saleReturns?: Prisma.SaleReturnUpdateManyWithoutCreatedByNestedInput
   dailyClosings?: Prisma.DailyClosingUpdateManyWithoutClosedByNestedInput
+  revertRequests?: Prisma.JobRevertRequestUpdateManyWithoutRequestedByNestedInput
+  revertReviews?: Prisma.JobRevertRequestUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuditLogsInput = {
@@ -2754,6 +3188,8 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
   saleReturns?: Prisma.SaleReturnUncheckedUpdateManyWithoutCreatedByNestedInput
   dailyClosings?: Prisma.DailyClosingUncheckedUpdateManyWithoutClosedByNestedInput
+  revertRequests?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  revertReviews?: Prisma.JobRevertRequestUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 
@@ -2777,6 +3213,8 @@ export type UserCountOutputType = {
   saleReturns: number
   dailyClosings: number
   auditLogs: number
+  revertRequests: number
+  revertReviews: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2795,6 +3233,8 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   saleReturns?: boolean | UserCountOutputTypeCountSaleReturnsArgs
   dailyClosings?: boolean | UserCountOutputTypeCountDailyClosingsArgs
   auditLogs?: boolean | UserCountOutputTypeCountAuditLogsArgs
+  revertRequests?: boolean | UserCountOutputTypeCountRevertRequestsArgs
+  revertReviews?: boolean | UserCountOutputTypeCountRevertReviewsArgs
 }
 
 /**
@@ -2912,6 +3352,20 @@ export type UserCountOutputTypeCountAuditLogsArgs<ExtArgs extends runtime.Types.
   where?: Prisma.AuditLogWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountRevertRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.JobRevertRequestWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountRevertReviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.JobRevertRequestWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2940,6 +3394,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   saleReturns?: boolean | Prisma.User$saleReturnsArgs<ExtArgs>
   dailyClosings?: boolean | Prisma.User$dailyClosingsArgs<ExtArgs>
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
+  revertRequests?: boolean | Prisma.User$revertRequestsArgs<ExtArgs>
+  revertReviews?: boolean | Prisma.User$revertReviewsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -3002,6 +3458,8 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   saleReturns?: boolean | Prisma.User$saleReturnsArgs<ExtArgs>
   dailyClosings?: boolean | Prisma.User$dailyClosingsArgs<ExtArgs>
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
+  revertRequests?: boolean | Prisma.User$revertRequestsArgs<ExtArgs>
+  revertReviews?: boolean | Prisma.User$revertReviewsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -3025,6 +3483,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     saleReturns: Prisma.$SaleReturnPayload<ExtArgs>[]
     dailyClosings: Prisma.$DailyClosingPayload<ExtArgs>[]
     auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
+    revertRequests: Prisma.$JobRevertRequestPayload<ExtArgs>[]
+    revertReviews: Prisma.$JobRevertRequestPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -3447,6 +3907,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   saleReturns<T extends Prisma.User$saleReturnsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$saleReturnsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SaleReturnPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   dailyClosings<T extends Prisma.User$dailyClosingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$dailyClosingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DailyClosingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   auditLogs<T extends Prisma.User$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  revertRequests<T extends Prisma.User$revertRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$revertRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobRevertRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  revertReviews<T extends Prisma.User$revertReviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$revertReviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobRevertRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4237,6 +4699,54 @@ export type User$auditLogsArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.AuditLogScalarFieldEnum | Prisma.AuditLogScalarFieldEnum[]
+}
+
+/**
+ * User.revertRequests
+ */
+export type User$revertRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the JobRevertRequest
+   */
+  select?: Prisma.JobRevertRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the JobRevertRequest
+   */
+  omit?: Prisma.JobRevertRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JobRevertRequestInclude<ExtArgs> | null
+  where?: Prisma.JobRevertRequestWhereInput
+  orderBy?: Prisma.JobRevertRequestOrderByWithRelationInput | Prisma.JobRevertRequestOrderByWithRelationInput[]
+  cursor?: Prisma.JobRevertRequestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.JobRevertRequestScalarFieldEnum | Prisma.JobRevertRequestScalarFieldEnum[]
+}
+
+/**
+ * User.revertReviews
+ */
+export type User$revertReviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the JobRevertRequest
+   */
+  select?: Prisma.JobRevertRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the JobRevertRequest
+   */
+  omit?: Prisma.JobRevertRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JobRevertRequestInclude<ExtArgs> | null
+  where?: Prisma.JobRevertRequestWhereInput
+  orderBy?: Prisma.JobRevertRequestOrderByWithRelationInput | Prisma.JobRevertRequestOrderByWithRelationInput[]
+  cursor?: Prisma.JobRevertRequestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.JobRevertRequestScalarFieldEnum | Prisma.JobRevertRequestScalarFieldEnum[]
 }
 
 /**

@@ -14,7 +14,7 @@ export default async function JobDetailPage({
   const perms = ROLE_PERMISSIONS[user.role];
   const { id } = await params;
 
-  const [job, parts, mechanics, settings] = await Promise.all([
+  const [job, parts, mechanics, settings, revertRequests] = await Promise.all([
     prisma.serviceJob.findUnique({
       where: { id },
       include: {
@@ -35,6 +35,15 @@ export default async function JobDetailPage({
       orderBy: { name: "asc" },
     }),
     prisma.garageSettings.findUnique({ where: { id: "default" } }),
+    prisma.jobRevertRequest.findMany({
+      where: { jobId: id },
+      include: {
+        requestedBy: { select: { name: true } },
+        reviewedBy: { select: { name: true } },
+      },
+      orderBy: { createdAt: "desc" },
+      take: 10,
+    }),
   ]);
 
   if (!job) notFound();
@@ -84,6 +93,18 @@ export default async function JobDetailPage({
         footer: settings?.invoiceFooter || "",
       }}
       canVoid={perms.canVoidFinancials}
+      userRole={user.role}
+      revertRequests={revertRequests.map((r) => ({
+        id: r.id,
+        fromStatus: r.fromStatus,
+        toStatus: r.toStatus,
+        note: r.note,
+        status: r.status,
+        requestedByName: r.requestedBy.name,
+        reviewedByName: r.reviewedBy?.name ?? null,
+        reviewNote: r.reviewNote,
+        createdAt: r.createdAt.toISOString(),
+      }))}
     />
   );
 }
