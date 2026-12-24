@@ -162,25 +162,25 @@ export function LandingClient({
   const waHref = `https://wa.me/${settings.whatsapp.replace(/\D/g, "")}`;
 
   return (
-    <div className="min-h-screen bg-black text-white antialiased">
-      {/* Minimal Monochrome Sticky Header */}
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-black/80 backdrop-blur-xl">
+    <div className="min-h-screen bg-white text-zinc-950 antialiased">
+      {/* Minimal White Glass Sticky Header */}
+      <header className="sticky top-0 z-40 border-b border-zinc-200 bg-white/85 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
           <a href="#" className="flex items-center gap-2.5 group">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-black transition-transform group-hover:scale-105">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-black text-white transition-transform group-hover:scale-105">
               <Bike className="h-4 w-4" />
             </div>
-            <span className="font-semibold tracking-tight text-sm sm:text-base text-white">
+            <span className="font-semibold tracking-tight text-sm sm:text-base text-zinc-950">
               {settings.name}
             </span>
           </a>
 
-          <nav className="hidden md:flex items-center gap-7 text-[13px] font-medium text-zinc-400">
+          <nav className="hidden md:flex items-center gap-7 text-[13px] font-medium text-zinc-600">
             {navLinks.map((l) => (
               <a
                 key={l.href}
                 href={l.href}
-                className="hover:text-white transition-colors"
+                className="hover:text-black transition-colors"
               >
                 {l.label}
               </a>
@@ -194,7 +194,7 @@ export function LandingClient({
                   <Button
                     size="sm"
                     variant="outline"
-                    className="h-9 rounded-full border-white/15 bg-white/5 px-4 text-xs text-white hover:bg-white/10"
+                    className="h-9 rounded-full border-zinc-300 bg-white px-4 text-xs text-zinc-900 hover:bg-zinc-100"
                   >
                     <LayoutDashboard className="h-3.5 w-3.5" />
                     {currentUser.role === "CUSTOMER"
@@ -205,7 +205,7 @@ export function LandingClient({
                 <Button
                   size="sm"
                   variant="ghost"
-                  className="h-9 w-9 rounded-full p-0 text-zinc-400 hover:text-white"
+                  className="h-9 w-9 rounded-full p-0 text-zinc-500 hover:text-black hover:bg-zinc-100"
                   title="Sign Out"
                   onClick={async () => {
                     await signOut();
@@ -221,7 +221,7 @@ export function LandingClient({
                 <Button
                   size="sm"
                   variant="ghost"
-                  className="h-9 rounded-full px-3.5 text-xs text-zinc-300 hover:text-white"
+                  className="h-9 rounded-full px-3.5 text-xs text-zinc-700 hover:text-black hover:bg-zinc-100"
                 >
                   <UserCircle className="h-4 w-4" />
                   Account
@@ -231,7 +231,7 @@ export function LandingClient({
             <a href="#book">
               <Button
                 size="sm"
-                className="h-9 rounded-full bg-white text-black hover:bg-zinc-200 px-4 text-xs font-semibold"
+                className="h-9 rounded-full bg-black text-white hover:bg-zinc-800 px-4 text-xs font-semibold"
               >
                 Book Service
               </Button>
@@ -240,7 +240,7 @@ export function LandingClient({
 
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            className="md:hidden rounded-lg border border-white/15 bg-white/5 p-2 text-white"
+            className="md:hidden rounded-lg border border-zinc-200 bg-zinc-50 p-2 text-zinc-900"
             aria-label="Toggle Menu"
           >
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -248,25 +248,25 @@ export function LandingClient({
         </div>
 
         {menuOpen && (
-          <div className="md:hidden border-t border-white/10 bg-black/95 px-4 py-4 space-y-1.5 backdrop-blur-xl">
+          <div className="md:hidden border-t border-zinc-200 bg-white px-4 py-4 space-y-1.5">
             {navLinks.map((l) => (
               <a
                 key={l.href}
                 href={l.href}
                 onClick={() => setMenuOpen(false)}
-                className="block rounded-lg px-3 py-2.5 text-sm font-medium text-zinc-300 hover:bg-white/5 hover:text-white"
+                className="block rounded-lg px-3 py-2.5 text-sm font-medium text-zinc-700 hover:bg-zinc-100 hover:text-black"
               >
                 {l.label}
               </a>
             ))}
             <div className="pt-3 flex gap-2">
               <a href={telHref} className="flex-1">
-                <Button variant="outline" className="w-full rounded-full border-white/15 bg-transparent text-white hover:bg-white/10 gap-1.5">
+                <Button variant="outline" className="w-full rounded-full border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-100 gap-1.5">
                   <Phone className="h-4 w-4" /> Call
                 </Button>
               </a>
               <a href="#book" onClick={() => setMenuOpen(false)} className="flex-1">
-                <Button className="w-full rounded-full bg-white text-black hover:bg-zinc-200">
+                <Button className="w-full rounded-full bg-black text-white hover:bg-zinc-800">
                   Book Service
                 </Button>
               </a>
@@ -277,7 +277,7 @@ export function LandingClient({
                   href={currentUser.role === "CUSTOMER" ? "/portal" : "/admin"}
                   onClick={() => setMenuOpen(false)}
                 >
-                  <Button variant="secondary" className="w-full rounded-full bg-zinc-900 text-white hover:bg-zinc-800 gap-2">
+                  <Button variant="secondary" className="w-full rounded-full bg-zinc-100 text-zinc-900 hover:bg-zinc-200 gap-2">
                     <LayoutDashboard className="h-4 w-4" />
                     {currentUser.role === "CUSTOMER"
                       ? "My Portal"
@@ -286,7 +286,7 @@ export function LandingClient({
                 </Link>
               ) : (
                 <Link href="/login" onClick={() => setMenuOpen(false)}>
-                  <Button variant="secondary" className="w-full rounded-full bg-zinc-900 text-white hover:bg-zinc-800 gap-2">
+                  <Button variant="secondary" className="w-full rounded-full bg-zinc-100 text-zinc-900 hover:bg-zinc-200 gap-2">
                     <UserCircle className="h-4 w-4" />
                     Account / Sign In
                   </Button>
@@ -297,23 +297,23 @@ export function LandingClient({
         )}
       </header>
 
-      {/* Monochrome Editorial Hero */}
+      {/* Monochrome White Editorial Hero */}
       <section className="relative overflow-hidden pt-20 pb-20 sm:pt-28 sm:pb-28 px-4 sm:px-6">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[500px] bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(255,255,255,0.08),transparent)]"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[500px] bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(0,0,0,0.045),transparent)]"
         />
         <div className="relative mx-auto max-w-4xl text-center space-y-7">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs text-zinc-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
+          <div className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-3.5 py-1.5 text-xs text-zinc-700">
+            <span className="h-1.5 w-1.5 rounded-full bg-black animate-pulse" />
             <span>{settings.openingHours}</span>
           </div>
 
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.05]">
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-zinc-950 leading-[1.05]">
             {settings.tagline}
           </h1>
 
-          <p className="mx-auto max-w-2xl text-base sm:text-lg text-zinc-400 leading-relaxed">
+          <p className="mx-auto max-w-2xl text-base sm:text-lg text-zinc-600 leading-relaxed">
             {settings.aboutText}
           </p>
 
@@ -321,7 +321,7 @@ export function LandingClient({
             <a href="#book" className="w-full sm:w-auto">
               <Button
                 size="lg"
-                className="w-full sm:w-auto rounded-full bg-white text-black hover:bg-zinc-200 px-8 h-12 text-sm font-semibold"
+                className="w-full sm:w-auto rounded-full bg-black text-white hover:bg-zinc-800 px-8 h-12 text-sm font-semibold"
               >
                 Book Service Now
                 <ArrowUpRight className="h-4 w-4" />
@@ -331,7 +331,7 @@ export function LandingClient({
               <Button
                 size="lg"
                 variant="outline"
-                className="w-full sm:w-auto rounded-full h-12 px-6 border-white/15 bg-white/5 text-white hover:bg-white/10 text-sm gap-2"
+                className="w-full sm:w-auto rounded-full h-12 px-6 border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-100 text-sm gap-2"
               >
                 <Phone className="h-4 w-4" />
                 {settings.phone}
@@ -341,7 +341,7 @@ export function LandingClient({
               <Button
                 size="lg"
                 variant="ghost"
-                className="w-full sm:w-auto rounded-full h-12 px-6 text-sm text-zinc-300 hover:text-white hover:bg-white/5 gap-2"
+                className="w-full sm:w-auto rounded-full h-12 px-6 text-sm text-zinc-700 hover:text-black hover:bg-zinc-100 gap-2"
               >
                 <MessageCircle className="h-4 w-4" />
                 WhatsApp
@@ -352,7 +352,7 @@ export function LandingClient({
       </section>
 
       {/* Minimal Value Strip */}
-      <section id="about" className="border-y border-white/10 bg-zinc-950/60">
+      <section id="about" className="border-y border-zinc-200 bg-zinc-50">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {[
             {
@@ -379,11 +379,11 @@ export function LandingClient({
             const Icon = item.icon;
             return (
               <div key={item.title} className="space-y-2.5">
-                <Icon className="h-5 w-5 text-white" />
-                <h3 className="font-semibold text-white text-sm tracking-tight">
+                <Icon className="h-5 w-5 text-black" />
+                <h3 className="font-semibold text-zinc-950 text-sm tracking-tight">
                   {item.title}
                 </h3>
-                <p className="text-xs text-zinc-400 leading-relaxed">{item.desc}</p>
+                <p className="text-xs text-zinc-600 leading-relaxed">{item.desc}</p>
               </div>
             );
           })}
@@ -394,10 +394,10 @@ export function LandingClient({
       <section id="services" className="mx-auto max-w-6xl px-4 sm:px-6 py-20 space-y-10">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-1.5">
-            <p className="text-xs font-semibold uppercase tracking-widest text-zinc-400">
+            <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
               Workshop Services
             </p>
-            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white">
+            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-zinc-950">
               Precision Care for Every Bike
             </h2>
           </div>
@@ -408,14 +408,14 @@ export function LandingClient({
           {services.map((s) => (
             <div
               key={s.id}
-              className="group rounded-2xl border border-white/10 bg-zinc-950 p-6 transition-all duration-300 hover:border-white/30 hover:bg-zinc-900/60"
+              className="group rounded-2xl border border-zinc-200 bg-white p-6 transition-all duration-300 hover:border-zinc-900 hover:shadow-sm"
             >
               <div className="flex items-start justify-between gap-4">
                 <div className="space-y-2">
-                  <h3 className="font-semibold text-white text-lg tracking-tight">
+                  <h3 className="font-semibold text-zinc-950 text-lg tracking-tight">
                     {s.title}
                   </h3>
-                  <p className="text-sm text-zinc-400 leading-relaxed">
+                  <p className="text-sm text-zinc-600 leading-relaxed">
                     {s.description}
                   </p>
                 </div>
@@ -423,7 +423,7 @@ export function LandingClient({
                   <span className="text-[10px] uppercase tracking-wider text-zinc-500 block">
                     From
                   </span>
-                  <span className="text-lg font-bold text-white tabular-nums">
+                  <span className="text-lg font-bold text-zinc-950 tabular-nums">
                     {formatBdt(s.startingPricePaisa)}
                   </span>
                 </div>
@@ -434,24 +434,24 @@ export function LandingClient({
       </section>
 
       {/* Parts Catalog */}
-      <section id="parts" className="border-t border-white/10 bg-zinc-950/40 py-20 px-4 sm:px-6">
+      <section id="parts" className="border-t border-zinc-200 bg-zinc-50 py-20 px-4 sm:px-6">
         <div className="mx-auto max-w-6xl space-y-8">
           <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
             <div className="space-y-1.5">
-              <p className="text-xs font-semibold uppercase tracking-widest text-zinc-400">
+              <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
                 Genuine Store
               </p>
-              <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white">
+              <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-zinc-950">
                 Spare Parts &amp; Lubricants
               </h2>
             </div>
             <div className="relative w-full md:w-72">
-              <Search className="absolute left-3.5 top-3 h-4 w-4 text-zinc-500" />
+              <Search className="absolute left-3.5 top-3 h-4 w-4 text-zinc-400" />
               <Input
                 placeholder="Search part or bike model..."
                 value={partSearch}
                 onChange={(e) => setPartSearch(e.target.value)}
-                className="pl-10 rounded-full border-white/15 bg-black h-10 text-sm text-white focus-visible:ring-white"
+                className="pl-10 rounded-full border-zinc-300 bg-white h-10 text-sm text-zinc-950 placeholder:text-zinc-400 focus-visible:ring-black"
               />
             </div>
           </div>
@@ -463,8 +463,8 @@ export function LandingClient({
               onClick={() => setPartCat("ALL")}
               className={`rounded-full px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                 partCat === "ALL"
-                  ? "bg-white text-black"
-                  : "border border-white/15 bg-transparent text-zinc-400 hover:text-white"
+                  ? "bg-black text-white"
+                  : "border border-zinc-300 bg-white text-zinc-600 hover:text-black"
               }`}
             >
               All
@@ -476,8 +476,8 @@ export function LandingClient({
                 onClick={() => setPartCat(c.id)}
                 className={`rounded-full px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                   partCat === c.id
-                    ? "bg-white text-black"
-                    : "border border-white/15 bg-transparent text-zinc-400 hover:text-white"
+                    ? "bg-black text-white"
+                    : "border border-zinc-300 bg-white text-zinc-600 hover:text-black"
                 }`}
               >
                 {c.name}
@@ -489,7 +489,7 @@ export function LandingClient({
             {filteredParts.map((p) => (
               <div
                 key={p.id}
-                className="rounded-2xl border border-white/10 bg-zinc-950 p-5 flex flex-col justify-between gap-4 hover:border-white/30 transition-colors"
+                className="rounded-2xl border border-zinc-200 bg-white p-5 flex flex-col justify-between gap-4 hover:border-zinc-900 transition-colors"
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2 text-[11px]">
@@ -498,18 +498,18 @@ export function LandingClient({
                     </span>
                     <span
                       className={`inline-flex items-center gap-1.5 font-medium ${
-                        p.inStock ? "text-white" : "text-zinc-500"
+                        p.inStock ? "text-zinc-950" : "text-zinc-400"
                       }`}
                     >
                       <span
                         className={`h-1.5 w-1.5 rounded-full ${
-                          p.inStock ? "bg-white" : "bg-zinc-600"
+                          p.inStock ? "bg-black" : "bg-zinc-300"
                         }`}
                       />
                       {p.inStock ? "In Stock" : "Out of Stock"}
                     </span>
                   </div>
-                  <h3 className="font-semibold text-white text-base leading-snug">
+                  <h3 className="font-semibold text-zinc-950 text-base leading-snug">
                     {p.name}
                   </h3>
                   {p.compatibleModels.length > 0 && (
@@ -519,15 +519,15 @@ export function LandingClient({
                   )}
                 </div>
 
-                <div className="pt-3 border-t border-white/10 flex items-center justify-between">
-                  <span className="text-lg font-bold text-white tabular-nums">
+                <div className="pt-3 border-t border-zinc-100 flex items-center justify-between">
+                  <span className="text-lg font-bold text-zinc-950 tabular-nums">
                     {formatBdt(p.sellingPricePaisa)}
                   </span>
                   <a href={waHref} target="_blank" rel="noreferrer">
                     <Button
                       size="sm"
                       variant="ghost"
-                      className="rounded-full text-xs text-white hover:bg-white/10"
+                      className="rounded-full text-xs text-zinc-900 hover:bg-zinc-100"
                     >
                       Inquire
                       <ArrowUpRight className="h-3.5 w-3.5" />
@@ -542,23 +542,23 @@ export function LandingClient({
 
       {/* Gallery */}
       {gallery.length > 0 && (
-        <section className="border-t border-white/10 py-20 px-4 sm:px-6">
+        <section className="border-t border-zinc-200 py-20 px-4 sm:px-6 bg-white">
           <div className="mx-auto max-w-6xl space-y-8">
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950">
               Inside the Workshop
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
               {gallery.map((g) => (
                 <div
                   key={g.id}
-                  className="overflow-hidden rounded-2xl border border-white/10 bg-zinc-950"
+                  className="overflow-hidden rounded-2xl border border-zinc-200 bg-white"
                 >
                   <img
                     src={g.imageUrl}
                     alt={g.title}
                     className="h-48 w-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
                   />
-                  <p className="p-3 text-xs text-zinc-300">{g.title}</p>
+                  <p className="p-3 text-xs text-zinc-700">{g.title}</p>
                 </div>
               ))}
             </div>
@@ -568,13 +568,13 @@ export function LandingClient({
 
       {/* Reviews */}
       {reviews.length > 0 && (
-        <section id="reviews" className="border-t border-white/10 py-20 px-4 sm:px-6">
+        <section id="reviews" className="border-t border-zinc-200 py-20 px-4 sm:px-6 bg-white">
           <div className="mx-auto max-w-6xl space-y-10">
             <div className="space-y-1.5">
-              <p className="text-xs font-semibold uppercase tracking-widest text-zinc-400">
+              <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
                 Rider Feedback
               </p>
-              <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white">
+              <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-zinc-950">
                 Trusted by Daily Riders
               </h2>
             </div>
@@ -583,20 +583,20 @@ export function LandingClient({
               {reviews.map((r) => (
                 <div
                   key={r.id}
-                  className="rounded-2xl border border-white/10 bg-zinc-950 p-6 flex flex-col justify-between gap-4"
+                  className="rounded-2xl border border-zinc-200 bg-zinc-50/70 p-6 flex flex-col justify-between gap-4"
                 >
                   <div className="space-y-3">
-                    <div className="flex gap-1 text-white">
+                    <div className="flex gap-1 text-black">
                       {Array.from({ length: r.rating }).map((_, i) => (
                         <Star key={i} className="h-3.5 w-3.5 fill-current" />
                       ))}
                     </div>
-                    <p className="text-sm text-zinc-300 leading-relaxed">
+                    <p className="text-sm text-zinc-700 leading-relaxed">
                       &ldquo;{r.comment}&rdquo;
                     </p>
                   </div>
-                  <div className="text-xs text-zinc-500 pt-3 border-t border-white/10">
-                    <span className="font-semibold text-white">{r.customerName}</span>
+                  <div className="text-xs text-zinc-500 pt-3 border-t border-zinc-200">
+                    <span className="font-semibold text-zinc-950">{r.customerName}</span>
                     {r.bikeModel ? ` • ${r.bikeModel}` : ""}
                   </div>
                 </div>
@@ -608,17 +608,17 @@ export function LandingClient({
 
       {/* FAQ */}
       {faqs.length > 0 && (
-        <section id="faq" className="border-t border-white/10 py-20 px-4 sm:px-6">
+        <section id="faq" className="border-t border-zinc-200 py-20 px-4 sm:px-6 bg-white">
           <div className="mx-auto max-w-3xl space-y-8">
             <div className="text-center space-y-1.5">
-              <p className="text-xs font-semibold uppercase tracking-widest text-zinc-400">
+              <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
                 FAQ
               </p>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950">
                 Common Questions
               </h2>
             </div>
-            <div className="divide-y divide-white/10 border-y border-white/10">
+            <div className="divide-y divide-zinc-200 border-y border-zinc-200">
               {faqs.map((f) => {
                 const open = openFaq === f.id;
                 return (
@@ -626,17 +626,17 @@ export function LandingClient({
                     <button
                       type="button"
                       onClick={() => setOpenFaq(open ? null : f.id)}
-                      className="w-full flex items-center justify-between py-5 text-left font-medium text-white text-sm sm:text-base cursor-pointer hover:text-zinc-300 transition-colors"
+                      className="w-full flex items-center justify-between py-5 text-left font-medium text-zinc-950 text-sm sm:text-base cursor-pointer hover:text-zinc-600 transition-colors"
                     >
                       <span>{f.question}</span>
                       <ChevronDown
-                        className={`h-4 w-4 text-zinc-500 shrink-0 transition-transform duration-200 ${
-                          open ? "rotate-180 text-white" : ""
+                        className={`h-4 w-4 text-zinc-400 shrink-0 transition-transform duration-200 ${
+                          open ? "rotate-180 text-black" : ""
                         }`}
                       />
                     </button>
                     {open && (
-                      <div className="pb-5 text-sm text-zinc-400 leading-relaxed">
+                      <div className="pb-5 text-sm text-zinc-600 leading-relaxed">
                         {f.answer}
                       </div>
                     )}
@@ -649,32 +649,32 @@ export function LandingClient({
       )}
 
       {/* Booking & Contact Split Section */}
-      <section id="book" className="border-t border-white/10 bg-zinc-950/60 py-20 px-4 sm:px-6">
+      <section id="book" className="border-t border-zinc-200 bg-zinc-50 py-20 px-4 sm:px-6">
         <div className="mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Booking Form */}
-          <div className="lg:col-span-7 rounded-2xl border border-white/15 bg-black p-6 sm:p-8">
+          <div className="lg:col-span-7 rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 shadow-sm">
             <div className="space-y-1.5 mb-6">
-              <p className="text-xs font-semibold uppercase tracking-widest text-zinc-400">
+              <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
                 Online Reservation
               </p>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950">
                 Book Your Service Slot
               </h2>
-              <p className="text-sm text-zinc-400">
+              <p className="text-sm text-zinc-600">
                 Skip the queue. Tell us your bike model and preferred date.
               </p>
             </div>
 
             {submitted ? (
-              <div className="rounded-xl border border-white/20 bg-white/5 p-6 text-center space-y-3">
-                <CheckCircle2 className="mx-auto h-10 w-10 text-white" />
-                <p className="font-semibold text-white">Booking Request Received!</p>
-                <p className="text-sm text-zinc-300">
+              <div className="rounded-xl border border-zinc-300 bg-zinc-50 p-6 text-center space-y-3">
+                <CheckCircle2 className="mx-auto h-10 w-10 text-black" />
+                <p className="font-semibold text-zinc-950">Booking Request Received!</p>
+                <p className="text-sm text-zinc-600">
                   Our team will call you shortly to confirm your slot.
                 </p>
                 <Button
                   variant="outline"
-                  className="rounded-full border-white/20 text-white hover:bg-white/10"
+                  className="rounded-full border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-100"
                   onClick={() => setSubmitted(false)}
                 >
                   Book Another Bike
@@ -695,66 +695,66 @@ export function LandingClient({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <Label className="text-xs text-zinc-300">Your Name *</Label>
+                    <Label className="text-xs text-zinc-700">Your Name *</Label>
                     <Input
                       value={bName}
                       onChange={(e) => setBName(e.target.value)}
                       required
                       placeholder="Arif Rahman"
-                      className="bg-zinc-950 border-white/15 focus-visible:ring-white"
+                      className="bg-white border-zinc-300 text-zinc-950 placeholder:text-zinc-400 focus-visible:ring-black"
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <Label className="text-xs text-zinc-300">Phone / WhatsApp *</Label>
+                    <Label className="text-xs text-zinc-700">Phone / WhatsApp *</Label>
                     <Input
                       value={bPhone}
                       onChange={(e) => setBPhone(e.target.value)}
                       required
                       placeholder="01711-000000"
-                      className="bg-zinc-950 border-white/15 focus-visible:ring-white"
+                      className="bg-white border-zinc-300 text-zinc-950 placeholder:text-zinc-400 focus-visible:ring-black"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <Label className="text-xs text-zinc-300">Bike Model *</Label>
+                    <Label className="text-xs text-zinc-700">Bike Model *</Label>
                     <Input
                       value={bModel}
                       onChange={(e) => setBModel(e.target.value)}
                       required
                       placeholder="Yamaha R15 V4"
-                      className="bg-zinc-950 border-white/15 focus-visible:ring-white"
+                      className="bg-white border-zinc-300 text-zinc-950 placeholder:text-zinc-400 focus-visible:ring-black"
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <Label className="text-xs text-zinc-300">Preferred Date *</Label>
+                    <Label className="text-xs text-zinc-700">Preferred Date *</Label>
                     <Input
                       type="date"
                       min={todayStr}
                       value={bDate}
                       onChange={(e) => setBDate(e.target.value)}
                       required
-                      className="bg-zinc-950 border-white/15 focus-visible:ring-white"
+                      className="bg-white border-zinc-300 text-zinc-950 focus-visible:ring-black"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label className="text-xs text-zinc-300">Problem / Service Needed *</Label>
+                  <Label className="text-xs text-zinc-700">Problem / Service Needed *</Label>
                   <Textarea
                     value={bProblem}
                     onChange={(e) => setBProblem(e.target.value)}
                     required
                     placeholder="Master service + engine oil change + brake check"
-                    className="bg-zinc-950 border-white/15 focus-visible:ring-white"
+                    className="bg-white border-zinc-300 text-zinc-950 placeholder:text-zinc-400 focus-visible:ring-black"
                   />
                 </div>
 
                 <Button
                   type="submit"
                   size="lg"
-                  className="w-full rounded-full h-12 bg-white text-black hover:bg-zinc-200 font-semibold"
+                  className="w-full rounded-full h-12 bg-black text-white hover:bg-zinc-800 font-semibold"
                   disabled={submitting}
                 >
                   {submitting ? "Submitting..." : "Confirm Booking Request"}
@@ -765,41 +765,41 @@ export function LandingClient({
 
           {/* Contact & Map */}
           <div id="contact" className="lg:col-span-5 space-y-6">
-            <div className="rounded-2xl border border-white/15 bg-black p-6 space-y-5">
-              <h3 className="text-xl font-bold text-white tracking-tight">
+            <div className="rounded-2xl border border-zinc-200 bg-white p-6 space-y-5 shadow-sm">
+              <h3 className="text-xl font-bold text-zinc-950 tracking-tight">
                 Visit the Workshop
               </h3>
-              <div className="space-y-3.5 text-sm text-zinc-300">
+              <div className="space-y-3.5 text-sm text-zinc-700">
                 <p className="flex items-start gap-3">
-                  <MapPin className="h-4 w-4 text-white shrink-0 mt-0.5" />
+                  <MapPin className="h-4 w-4 text-black shrink-0 mt-0.5" />
                   <span>{settings.address}</span>
                 </p>
                 <p className="flex items-center gap-3">
-                  <Clock className="h-4 w-4 text-white shrink-0" />
+                  <Clock className="h-4 w-4 text-black shrink-0" />
                   <span>{settings.openingHours}</span>
                 </p>
                 <p className="flex items-center gap-3">
-                  <Phone className="h-4 w-4 text-white shrink-0" />
-                  <a href={telHref} className="hover:underline font-medium text-white">
+                  <Phone className="h-4 w-4 text-black shrink-0" />
+                  <a href={telHref} className="hover:underline font-medium text-zinc-950">
                     {settings.phone}
                   </a>
                 </p>
               </div>
               <div className="flex gap-2.5 pt-1">
                 <a href={telHref} className="flex-1">
-                  <Button variant="outline" className="w-full rounded-full border-white/20 bg-transparent text-white hover:bg-white/10 gap-2 text-xs">
+                  <Button variant="outline" className="w-full rounded-full border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-100 gap-2 text-xs">
                     <Phone className="h-3.5 w-3.5" /> Call Now
                   </Button>
                 </a>
                 <a href={waHref} target="_blank" rel="noreferrer" className="flex-1">
-                  <Button className="w-full rounded-full bg-white text-black hover:bg-zinc-200 gap-2 text-xs font-semibold">
+                  <Button className="w-full rounded-full bg-black text-white hover:bg-zinc-800 gap-2 text-xs font-semibold">
                     <MessageCircle className="h-3.5 w-3.5" /> WhatsApp
                   </Button>
                 </a>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-white/15 bg-black overflow-hidden h-56 flex items-center justify-center text-sm text-zinc-500">
+            <div className="rounded-2xl border border-zinc-200 bg-white overflow-hidden h-56 flex items-center justify-center text-sm text-zinc-500">
               {settings.mapEmbedUrl ? (
                 <iframe
                   src={settings.mapEmbedUrl}
@@ -809,8 +809,8 @@ export function LandingClient({
                 />
               ) : (
                 <div className="text-center p-6 space-y-1.5">
-                  <MapPin className="mx-auto h-6 w-6 text-white" />
-                  <p className="text-zinc-300 text-xs font-medium">{settings.address}</p>
+                  <MapPin className="mx-auto h-6 w-6 text-black" />
+                  <p className="text-zinc-900 text-xs font-medium">{settings.address}</p>
                   <p className="text-[11px] text-zinc-500">
                     Add Google Maps embed URL in Admin → Settings
                   </p>
@@ -822,18 +822,18 @@ export function LandingClient({
       </section>
 
       {/* Minimal Footer */}
-      <footer className="border-t border-white/10 py-8 px-4 sm:px-6 text-xs text-zinc-500">
+      <footer className="border-t border-zinc-200 bg-white py-8 px-4 sm:px-6 text-xs text-zinc-500">
         <div className="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-3">
           <p>
             © {new Date().getFullYear()} {settings.name}. Crafted for riders.
           </p>
           <div className="flex items-center gap-4">
-            <Link href="/portal" className="hover:text-white">
+            <Link href="/portal" className="hover:text-black">
               Customer Portal
             </Link>
             <Link
               href="/login"
-              className="inline-flex items-center gap-1 hover:text-white"
+              className="inline-flex items-center gap-1 hover:text-black"
             >
               <Lock className="h-3 w-3" />
               Staff Login
