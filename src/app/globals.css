@@ -18,6 +18,47 @@ html {
   scrollbar-width: none;
 }
 
+/* Light-mode surface normalization for admin dashboard */
+.admin-light h1,
+.admin-light h2,
+.admin-light h3,
+.admin-light .text-white:not(button):not([class*="bg-zinc-9"]):not([class*="bg-red-"]):not([class*="bg-emerald-"]):not([class*="bg-orange-"]) {
+  color: #09090b;
+}
+.admin-light .text-zinc-300 {
+  color: #3f3f46;
+}
+.admin-light .text-zinc-400 {
+  color: #52525b;
+}
+.admin-light .bg-zinc-950,
+.admin-light .bg-zinc-950\/60,
+.admin-light .bg-zinc-950\/70 {
+  background-color: #fafafa;
+}
+.admin-light .bg-zinc-900 {
+  background-color: #ffffff;
+}
+.admin-light .border-zinc-800,
+.admin-light .divide-zinc-800 > :not(:last-child) {
+  border-color: #e4e4e7;
+}
+.admin-light .text-orange-400 {
+  color: #09090b;
+}
+.admin-light .text-emerald-400 {
+  color: #047857;
+}
+.admin-light .text-amber-400 {
+  color: #b45309;
+}
+.admin-light .text-red-400 {
+  color: #b91c1c;
+}
+.admin-light .text-sky-400 {
+  color: #0369a1;
+}
+
 @media print {
   * {
     box-shadow: none !important;

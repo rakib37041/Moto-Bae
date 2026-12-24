@@ -35,11 +35,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${notoBengali.variable} dark h-full antialiased`}
+      className={`${inter.variable} ${notoBengali.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-zinc-950 text-zinc-100 font-sans selection:bg-orange-500/30 selection:text-orange-200">
+      <body className="min-h-full flex flex-col bg-white text-zinc-950 font-sans selection:bg-zinc-900/10 selection:text-zinc-950">
         {children}
-        <Toaster position="top-right" richColors theme="dark" />
+        <Toaster position="top-right" richColors theme="light" />
       </body>
     </html>
   );

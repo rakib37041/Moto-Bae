@@ -88,30 +88,30 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-zinc-950 p-4">
+    <div className="min-h-screen flex flex-col items-center justify-center bg-zinc-50 text-zinc-950 p-4">
       <div className="w-full max-w-md space-y-6">
         <div className="flex flex-col items-center text-center">
-          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-500/15 border border-orange-500/30 text-orange-500 mb-3">
+          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-zinc-950 text-white mb-3">
             <Bike className="h-7 w-7" />
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-white">
+          <h1 className="text-2xl font-bold tracking-tight text-zinc-950">
             Moto Bae Garage
           </h1>
-          <p className="text-sm text-zinc-400 mt-1">
+          <p className="text-sm text-zinc-500 mt-1">
             Customer Portal &amp; Staff Management
           </p>
         </div>
 
         <Card>
           <CardHeader>
-            <div className="grid grid-cols-2 gap-2 rounded-lg bg-zinc-950 p-1 border border-zinc-800 mb-2">
+            <div className="grid grid-cols-2 gap-2 rounded-lg bg-zinc-100 p-1 border border-zinc-200 mb-2">
               <button
                 type="button"
                 onClick={() => setMode("signin")}
                 className={`rounded-md py-2 text-sm font-medium transition-colors cursor-pointer ${
                   mode === "signin"
-                    ? "bg-orange-500 text-white"
-                    : "text-zinc-400 hover:text-white"
+                    ? "bg-zinc-950 text-white"
+                    : "text-zinc-600 hover:text-zinc-950"
                 }`}
               >
                 Sign In
@@ -121,8 +121,8 @@ export default function LoginPage() {
                 onClick={() => setMode("signup")}
                 className={`rounded-md py-2 text-sm font-medium transition-colors cursor-pointer ${
                   mode === "signup"
-                    ? "bg-orange-500 text-white"
-                    : "text-zinc-400 hover:text-white"
+                    ? "bg-zinc-950 text-white"
+                    : "text-zinc-600 hover:text-zinc-950"
                 }`}
               >
                 Create Account

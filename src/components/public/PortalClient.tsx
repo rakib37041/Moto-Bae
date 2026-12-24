@@ -89,16 +89,16 @@ export function PortalClient({
   }
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100">
-      <header className="sticky top-0 z-40 border-b border-zinc-800 bg-zinc-900/95 backdrop-blur">
+    <div className="admin-light min-h-screen bg-zinc-50 text-zinc-950">
+      <header className="sticky top-0 z-40 border-b border-zinc-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
           <Link href="/" className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-orange-500 text-white">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-zinc-950 text-white">
               <Bike className="h-5 w-5" />
             </div>
             <div>
-              <p className="font-bold text-sm text-white">{garageName}</p>
-              <p className="text-[11px] text-orange-400">Customer Portal</p>
+              <p className="font-bold text-sm text-zinc-950">{garageName}</p>
+              <p className="text-[11px] text-zinc-500">Customer Portal</p>
             </div>
           </Link>
 

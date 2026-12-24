@@ -75,16 +75,16 @@ export function AdminShell({
   }
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col md:flex-row">
+    <div className="min-h-screen bg-zinc-50 text-zinc-950 flex flex-col md:flex-row">
       {/* Desktop Sidebar */}
-      <aside className="no-print hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 border-r border-zinc-800 bg-zinc-900/95">
-        <div className="flex h-16 items-center gap-3 px-5 border-b border-zinc-800">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-orange-500 text-white">
+      <aside className="no-print hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 border-r border-zinc-200 bg-white">
+        <div className="flex h-16 items-center gap-3 px-5 border-b border-zinc-200">
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-zinc-950 text-white">
             <Bike className="h-5 w-5" />
           </div>
           <div className="min-w-0">
-            <p className="truncate text-sm font-bold text-white">{garageName}</p>
-            <p className="text-xs text-orange-400 font-medium">{user.role}</p>
+            <p className="truncate text-sm font-bold text-zinc-950">{garageName}</p>
+            <p className="text-xs text-zinc-500 font-medium">{user.role}</p>
           </div>
         </div>
 
@@ -102,8 +102,8 @@ export function AdminShell({
                 className={cn(
                   "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
                   active
-                    ? "bg-orange-500 text-white shadow-sm"
-                    : "text-zinc-300 hover:bg-zinc-800 hover:text-white"
+                    ? "bg-zinc-950 text-white shadow-xs"
+                    : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950"
                 )}
               >
                 <Icon className="h-5 w-5 shrink-0" />
@@ -113,24 +113,24 @@ export function AdminShell({
           })}
         </nav>
 
-        <div className="border-t border-zinc-800 p-3 space-y-2">
+        <div className="border-t border-zinc-200 p-3 space-y-2">
           <Link
             href="/"
             target="_blank"
-            className="flex items-center gap-2 rounded-lg px-3 py-2 text-xs text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200"
+            className="flex items-center gap-2 rounded-lg px-3 py-2 text-xs text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950"
           >
             <ExternalLink className="h-4 w-4" />
             View Public Site
           </Link>
-          <div className="flex items-center justify-between rounded-lg bg-zinc-950/70 px-3 py-2">
+          <div className="flex items-center justify-between rounded-lg bg-zinc-100 px-3 py-2">
             <div className="min-w-0">
-              <p className="truncate text-xs font-medium text-zinc-200">{user.name}</p>
+              <p className="truncate text-xs font-medium text-zinc-900">{user.name}</p>
               <p className="truncate text-[11px] text-zinc-500">{user.email}</p>
             </div>
             <button
               onClick={handleSignOut}
               title="Sign Out"
-              className="p-1.5 text-zinc-400 hover:text-red-400 cursor-pointer"
+              className="p-1.5 text-zinc-500 hover:text-red-600 cursor-pointer"
             >
               <LogOut className="h-4 w-4" />
             </button>
@@ -139,18 +139,18 @@ export function AdminShell({
       </aside>
 
       {/* Mobile Top Bar */}
-      <header className="no-print md:hidden sticky top-0 z-40 flex h-12 items-center justify-between border-b border-zinc-800 bg-zinc-950/90 px-4 backdrop-blur">
+      <header className="no-print md:hidden sticky top-0 z-40 flex h-12 items-center justify-between border-b border-zinc-200 bg-white/95 px-4 backdrop-blur">
         <div className="flex items-center gap-2">
-          <div className="flex h-7 w-7 items-center justify-center rounded-md bg-orange-500 text-white">
+          <div className="flex h-7 w-7 items-center justify-center rounded-md bg-zinc-950 text-white">
             <Bike className="h-3.5 w-3.5" />
           </div>
-          <span className="font-semibold text-sm text-white truncate max-w-[200px]">
+          <span className="font-semibold text-sm text-zinc-950 truncate max-w-[200px]">
             {garageName}
           </span>
         </div>
         <button
           onClick={() => setMobileMenuOpen(true)}
-          className="rounded-full border border-zinc-800 bg-zinc-900 p-1.5 text-zinc-200"
+          className="rounded-full border border-zinc-200 bg-zinc-50 p-1.5 text-zinc-900"
           aria-label="Open Menu"
         >
           <Menu className="h-4 w-4" />
@@ -159,15 +159,15 @@ export function AdminShell({
 
       {/* Mobile Full Drawer */}
       {mobileMenuOpen && (
-        <div className="no-print fixed inset-0 z-50 bg-zinc-950/95 p-4 flex flex-col md:hidden">
-          <div className="flex items-center justify-between pb-4 border-b border-zinc-800">
+        <div className="no-print fixed inset-0 z-50 bg-white p-4 flex flex-col md:hidden">
+          <div className="flex items-center justify-between pb-4 border-b border-zinc-200">
             <div>
-              <p className="font-bold text-white">{user.name}</p>
-              <p className="text-xs text-orange-400">{user.role}</p>
+              <p className="font-bold text-zinc-950">{user.name}</p>
+              <p className="text-xs text-zinc-500">{user.role}</p>
             </div>
             <button
               onClick={() => setMobileMenuOpen(false)}
-              className="rounded-lg bg-zinc-800 p-2 text-zinc-300"
+              className="rounded-lg bg-zinc-100 p-2 text-zinc-700"
             >
               <X className="h-5 w-5" />
             </button>
@@ -188,8 +188,8 @@ export function AdminShell({
                   className={cn(
                     "flex flex-col items-center justify-center gap-2 rounded-xl border p-4 text-center text-sm font-medium",
                     active
-                      ? "border-orange-500 bg-orange-500/15 text-orange-400"
-                      : "border-zinc-800 bg-zinc-900 text-zinc-300"
+                      ? "border-zinc-950 bg-zinc-950 text-white"
+                      : "border-zinc-200 bg-zinc-50 text-zinc-700"
                   )}
                 >
                   <Icon className="h-6 w-6" />
@@ -199,17 +199,17 @@ export function AdminShell({
             })}
           </nav>
 
-          <div className="pt-4 border-t border-zinc-800 flex gap-3">
+          <div className="pt-4 border-t border-zinc-200 flex gap-3">
             <Link
               href="/"
-              className="flex-1 flex items-center justify-center gap-2 rounded-lg border border-zinc-700 py-3 text-sm text-zinc-300"
+              className="flex-1 flex items-center justify-center gap-2 rounded-lg border border-zinc-300 py-3 text-sm text-zinc-800"
             >
               <ExternalLink className="h-4 w-4" />
               Public Site
             </Link>
             <button
               onClick={handleSignOut}
-              className="flex-1 flex items-center justify-center gap-2 rounded-lg bg-red-600/20 border border-red-600/40 py-3 text-sm font-medium text-red-400"
+              className="flex-1 flex items-center justify-center gap-2 rounded-lg bg-red-50 border border-red-200 py-3 text-sm font-medium text-red-700"
             >
               <LogOut className="h-4 w-4" />
               Sign Out
@@ -219,12 +219,12 @@ export function AdminShell({
       )}
 
       {/* Main Content */}
-      <main className="flex-1 md:pl-64 pb-20 md:pb-8">
+      <main className="admin-light flex-1 md:pl-64 pb-20 md:pb-8 bg-zinc-50">
         <div className="mx-auto max-w-7xl p-4 md:p-6">{children}</div>
       </main>
 
       {/* Mobile Bottom Navigation */}
-      <nav className="no-print md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-zinc-800 bg-zinc-950/95 backdrop-blur grid grid-cols-5 h-14">
+      <nav className="no-print md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-zinc-200 bg-white/95 backdrop-blur grid grid-cols-5 h-14">
         {bottomItems.map((item) => {
           const Icon = item.icon;
           const active =
@@ -237,7 +237,7 @@ export function AdminShell({
               href={item.href}
               className={cn(
                 "flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium",
-                active ? "text-orange-400" : "text-zinc-500"
+                active ? "text-zinc-950 font-semibold" : "text-zinc-500"
               )}
             >
               <Icon className="h-4 w-4" />
